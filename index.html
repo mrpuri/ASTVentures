@@ -502,6 +502,54 @@
     </div>
   </div>
 </section>
+
+<!-- ============ LEAD POPUP ============
+  Google Form connection — fill in, then rebuild:
+    data-gform  : the form's formResponse URL,
+                  e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+    data-e-name / data-e-phone / data-e-interest : the entry.NNNN ids of the three questions
+                  (open the form → ⋮ → "Get pre-filled link", fill dummy answers, copy the link —
+                   the ids appear in it as entry.123456789=...)
+  Until data-gform is set, a submission opens WhatsApp with the details pre-filled instead,
+  so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
+  hides it for 7 days, submitting hides it for good.
+-->
+<div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
+     data-gform=""
+     data-e-name="" data-e-phone="" data-e-interest=""
+     data-wa="919711668999">
+  <div class="lead-pop-backdrop" data-close></div>
+  <div class="lead-pop-card">
+    <button class="lead-pop-x" type="button" aria-label="Close" data-close>&times;</button>
+    <span class="eyebrow"><span class="dot"></span> Course enquiry</span>
+    <h2 id="lead-pop-title">Want to learn AI?</h2>
+    <p class="lead-pop-sub">Leave your details and our team will call you about the right course.</p>
+    <form class="lead-pop-form" novalidate>
+      <div class="field"><label for="lp-name">Name</label><input id="lp-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
+      <div class="field"><label for="lp-phone">Mobile number</label><input id="lp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number" pattern="(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}"></div>
+      <div class="field"><label for="lp-interest">Interested in</label>
+        <select id="lp-interest" name="interest" required>
+          <option value="" selected disabled>Choose a course</option>
+          <option>Agentic &amp; Generative AI webinar (₹499)</option>
+          <option>Online AI course</option>
+          <option>Offline AI course (Morinda)</option>
+          <option>AI Career Program (graduates)</option>
+          <option>Young AI Innovators (school students)</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <p class="lead-pop-err" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit" style="width:100%">Request a call back <span class="arrow">&rarr;</span></button>
+      <p class="form-note">We'll only use your number to contact you about AST courses.</p>
+    </form>
+    <div class="lead-pop-done" hidden>
+      <h3>Thanks &mdash; we'll call you soon.</h3>
+      <p>Meanwhile, book the live Agentic &amp; Generative AI webinar for &#8377;499 &mdash; adjustable in your course fee.</p>
+      <a class="btn btn-primary btn-sm" href="webinar.html">See the webinar <span class="arrow">&rarr;</span></a>
+    </div>
+    <a class="lead-pop-link" href="webinar.html">Or book the live webinar &mdash; &#8377;499 &rarr;</a>
+  </div>
+</div>
 </main>
 <footer class="footer">
   <div class="wrap">
@@ -516,6 +564,7 @@
         <a href="colleges.html">Colleges</a>
         <a href="universities.html">Universities</a>
         <a href="programs.html">Students &amp; Parents</a>
+        <a href="webinar.html">Live webinar &middot; &#8377;499</a>
       </div>
       <div>
         <h5>Industry</h5>

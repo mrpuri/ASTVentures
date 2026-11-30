@@ -29,7 +29,7 @@
   // captioned tile underneath. Add the real file at the src path and it appears.
   // (Without JS the images simply show as normal — see .js rules in styles.css.)
   document.documentElement.classList.add('js');
-  document.querySelectorAll('.person-photo img, .shot-img img, .video-thumb img').forEach(function (img) {
+  document.querySelectorAll('.person-photo img, .shot-img img, .video-thumb img, .wb-qr-img img').forEach(function (img) {
     function fail() {
       // video thumbs carry a smaller YouTube size to fall back to before giving up
       var alt = img.getAttribute('data-fallback');
@@ -149,6 +149,115 @@
       if (!group.contains(e.target)) set(false);
     });
   });
+
+  // storage can be blocked (private mode, strict settings) — never let that break the page
+  function store(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
+    catch (e) { return null; }
+  }
+
+  // ---------- lead popup (home page) ----------
+  var pop = document.getElementById('lead-pop');
+  if (pop) {
+    var KEY = 'ast-lead-pop', WEEK = 7 * 864e5;
+    var state = store(KEY);   // 'done' | dismissal timestamp
+    var eligible = state !== 'done' && !(state && Date.now() - Number(state) < WEEK);
+    var form = pop.querySelector('form'), err = pop.querySelector('.lead-pop-err');
+    var lastFocus = null, shown = false;
+
+    function open() {
+      if (shown || !eligible) return;
+      shown = true;
+      lastFocus = document.activeElement;
+      pop.hidden = false;
+      document.documentElement.classList.add('pop-open');
+      requestAnimationFrame(function () { pop.classList.add('is-open'); });
+      setTimeout(function () { pop.querySelector('input').focus(); }, 60);
+    }
+    function close(remember) {
+      pop.classList.remove('is-open');
+      document.documentElement.classList.remove('pop-open');
+      setTimeout(function () { pop.hidden = true; }, 250);
+      if (remember) store(KEY, String(Date.now()));
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    pop.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', function () { close(true); });
+    });
+    pop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(true); return; }
+      if (e.key !== 'Tab') return;   // keep focus inside the dialog
+      var f = [].filter.call(pop.querySelectorAll('a[href],button,input,select'),
+        function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+
+    // trigger: 12 seconds in, or half-way down the page — whichever comes first
+    if (eligible) {
+      setTimeout(open, 12000);
+      window.addEventListener('scroll', function onS() {
+        var h = document.documentElement.scrollHeight - innerHeight;
+        if (h > 0 && scrollY / h > 0.5) { window.removeEventListener('scroll', onS); open(); }
+      }, { passive: true });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var name = form.querySelector('#lp-name').value.trim(),
+          phone = form.querySelector('#lp-phone').value.trim(),
+          interest = form.querySelector('#lp-interest').value;
+      var msg = !name ? 'Please enter your name.'
+        : !/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(phone) ? 'Please enter a valid 10-digit mobile number.'
+        : !interest ? 'Please choose a course.' : '';
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+
+      var d = pop.dataset;
+      if (d.gform && d.eName && d.ePhone && d.eInterest) {
+        // Google Forms accepts a plain POST; no-cors means we can't read the reply, so we
+        // treat a sent request as success and only a network failure as an error
+        var body = new URLSearchParams();
+        body.append(d.eName, name); body.append(d.ePhone, phone); body.append(d.eInterest, interest);
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true;
+        fetch(d.gform, { method: 'POST', mode: 'no-cors', body: body })
+          .then(done)
+          .catch(function () {
+            btn.disabled = false;
+            err.textContent = 'Could not send — please check your connection and try again.';
+            err.hidden = false;
+          });
+      } else {
+        // not connected to a Google Form yet: hand the enquiry over on WhatsApp instead
+        var text = 'Hi AST, I would like to know about your AI courses.\nName: ' + name +
+                   '\nMobile: ' + phone + '\nInterested in: ' + interest;
+        window.open('https://wa.me/' + d.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        done();
+      }
+    });
+    function done() {
+      store(KEY, 'done');
+      form.hidden = true;
+      pop.querySelector('.lead-pop-link').hidden = true;
+      pop.querySelector('.lead-pop-sub').hidden = true;
+      pop.querySelector('.lead-pop-done').hidden = false;
+    }
+  }
+
+  // ---------- webinar: one-tap UPI button, only once a UPI ID is configured ----------
+  var pay = document.getElementById('webinar-pay');
+  if (pay && pay.dataset.upi) {
+    var upi = 'upi://pay?pa=' + encodeURIComponent(pay.dataset.upi) +
+              '&pn=' + encodeURIComponent(pay.dataset.payee || '') +
+              '&am=' + encodeURIComponent(pay.dataset.amount) + '&cu=INR' +
+              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+    var ub = pay.querySelector('.wb-upi-btn');
+    ub.href = upi; ub.hidden = false;
+    pay.querySelector('[data-upi-text]').textContent = pay.dataset.upi;
+    pay.querySelector('.wb-upi').hidden = false;
+  }
 
   // savings estimator — every figure derives from the visible inputs
   document.querySelectorAll('[data-estimator]').forEach(function (est) {

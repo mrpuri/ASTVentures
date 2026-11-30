@@ -1,0 +1,161 @@
+<!--
+  ============ WEBINAR CONFIG — edit these, then rebuild ============
+  Payment QR image  : assets/webinar/payment-qr.png   (drop the file in; a placeholder shows until then)
+  UPI ID            : data-upi on #webinar-pay below   (enables the one-tap "Pay with UPI app" button on phones)
+  Date / time       : the three <span data-wb="..."> values in the hero details box
+  WhatsApp number   : 97116 68999 — screenshots only, never payments
+  ====================================================================
+-->
+<section class="pagehero wb-hero">
+  <div class="wrap wb-hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Live online webinar</span>
+      <h1>Agentic &amp; Generative&nbsp;AI<br><span class="grad">Live Webinar</span></h1>
+      <p class="lead">A live session for students on how generative AI works, how AI agents plan and act on their own, and the skills employers now hire for. Join from your phone or laptop.</p>
+      <div class="wb-fee">
+        <span class="wb-price">&#8377;499</span>
+        <span class="wb-fee-note"><b>Fully adjustable</b> in your course fee &mdash; online or offline, whichever course you choose.</span>
+      </div>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-primary" href="#book">Pay &#8377;499 &amp; book your seat <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#learn">What you'll learn</a>
+      </div>
+    </div>
+    <div class="wb-details reveal">
+      <h4>Webinar details</h4>
+      <div class="row"><span class="k">Topic</span><span class="v">Agentic &amp; Generative AI</span></div>
+      <div class="row"><span class="k">Format</span><span class="v">Live, online</span></div>
+      <!-- TODO: set the date, time and duration -->
+      <div class="row"><span class="k">Date</span><span class="v" data-wb="date">To be announced</span></div>
+      <div class="row"><span class="k">Time</span><span class="v" data-wb="time">To be announced</span></div>
+      <div class="row"><span class="k">Fee</span><span class="v">&#8377;499 &middot; adjustable in course fee</span></div>
+      <div class="row"><span class="k">Joining link</span><span class="v">Sent on WhatsApp after booking</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING STEPS ============ -->
+<section class="section anchor" id="book">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Book your seat</span>
+      <h2>Three steps, two minutes</h2>
+    </div>
+
+    <div class="wb-steps" style="margin-top:44px">
+      <!-- Step 1 — pay -->
+      <div class="wb-step reveal" id="webinar-pay" data-upi="" data-payee="AST Ventures" data-amount="499">
+        <span class="wb-n">1</span>
+        <h3>Scan &amp; pay &#8377;499</h3>
+        <p>Scan the QR code with any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
+        <div class="wb-qr">
+          <span class="wb-qr-img" data-label="Payment QR">
+            <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code for AST Ventures — ₹499" loading="lazy">
+          </span>
+          <p class="wb-upi" hidden>UPI ID: <b data-upi-text></b></p>
+        </div>
+        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
+        <p class="wb-tip">On your phone? Take a screenshot of the QR, then open your UPI app and choose <em>Scan from gallery</em>.</p>
+      </div>
+
+      <!-- Step 2 — send screenshot -->
+      <div class="wb-step reveal">
+        <span class="wb-n">2</span>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Send your payment screenshot, with your name, to <b class="nowrap">+91 97116 68999</b>.</p>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/919711668999?text=Hi%2C%20I%27ve%20paid%20%E2%82%B9499%20for%20the%20Agentic%20%26%20Generative%20AI%20webinar.%20Sending%20my%20payment%20screenshot.%0AName%3A%20" target="_blank" rel="noopener">{{icon:chat}}Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note">
+          <b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only by scanning the QR code in step 1.
+        </div>
+      </div>
+
+      <!-- Step 3 — confirmed -->
+      <div class="wb-step reveal">
+        <span class="wb-n">3</span>
+        <h3>Get your seat confirmed</h3>
+        <p>Once we've checked your payment, we confirm your seat and send the joining link on WhatsApp.</p>
+        <ul class="checklist" style="margin-top:14px">
+          <li>Seat confirmation</li>
+          <li>Joining link before the session</li>
+          <li>Your &#8377;499 noted against your course fee</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU'LL LEARN ============ -->
+<section class="section section--sky-solid anchor" id="learn">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> What you'll learn</span>
+      <h2>From using AI to building with it</h2>
+      <p class="lead">No coding or maths background needed. You'll see real tools working live, not slides about them.</p>
+    </div>
+    <div class="grid g3" style="margin-top:44px">
+      <div class="card reveal">{{icon:spark}}<h3>Generative AI, explained</h3><p>What large language models actually do, where they're strong, and where they get things wrong.</p></div>
+      <div class="card reveal">{{icon:chat}}<h3>Prompting that works</h3><p>How to get reliable, useful output &mdash; for study, projects and work &mdash; instead of generic answers.</p></div>
+      <div class="card reveal">{{icon:network}}<h3>Agentic AI</h3><p>AI agents that plan, use tools and complete multi-step tasks on their own &mdash; the biggest shift happening right now.</p></div>
+      <div class="card reveal">{{icon:chip}}<h3>Live demos</h3><p>Watch an AI agent take on a real task end to end, and see what it takes to build one.</p></div>
+      <div class="card reveal">{{icon:growth}}<h3>Careers in AI</h3><p>The roles opening up, the skills employers are hiring for, and how students in Punjab can get there.</p></div>
+      <div class="card reveal">{{icon:book}}<h3>Your next step</h3><p>How the online and offline courses continue from here &mdash; and how your &#8377;499 counts towards them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEE + COURSES ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> Your &#8377;499 isn't spent</span>
+        <h2>It counts towards your course.</h2>
+        <p class="lead">If you join an AST course after the webinar, the full &#8377;499 is adjusted in your course fee &mdash; whichever format you pick.</p>
+        <div class="wb-formats">
+          <div class="wb-format">{{icon:globe}}<div><b>Online course</b><span>Learn live from anywhere.</span></div></div>
+          <div class="wb-format">{{icon:school}}<div><b>Offline course</b><span>Classroom batches at our Morinda centre.</span></div></div>
+        </div>
+      </div>
+      <div class="media-box reveal">
+        <h3 style="margin-bottom:6px">Offline centre</h3>
+        <p class="wb-address">SCO 67, Opp. Darpan Enclave,<br>Near Morinda &ndash; Chunni Bypass,<br>Morinda (Ropar), Punjab</p>
+        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener">Open in Google Maps <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--sky-solid">
+  <div class="wrap" style="max-width:900px">
+    <div class="center reveal">
+      <span class="eyebrow"><span class="dot"></span> Questions</span>
+      <h2>Before you book</h2>
+    </div>
+    <div class="faq reveal" style="margin-top:36px">
+      <details open><summary>How do I pay?</summary><div class="body"><p>Only by scanning the QR code on this page with any UPI app. The WhatsApp number is for sending your screenshot &mdash; never send money to it.</p></div></details>
+      <details><summary>How is my seat confirmed?</summary><div class="body"><p>Send your payment screenshot and your name on WhatsApp to +91 97116 68999. Once the payment is checked, we confirm your seat and send the joining link there.</p></div></details>
+      <details><summary>How does the &#8377;499 adjustment work?</summary><div class="body"><p>If you enrol in an AST course &mdash; online or offline &mdash; the &#8377;499 you paid for the webinar is adjusted in your course fee. Keep your payment screenshot as a record.</p></div></details>
+      <details><summary>Do I need a laptop or any coding knowledge?</summary><div class="body"><p>No. A phone with a good internet connection is enough to join, and no coding background is needed.</p></div></details>
+      <details><summary>I've paid but haven't heard back.</summary><div class="body"><p>Message us on WhatsApp at +91 97116 68999 with your screenshot and we'll sort it out.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Scan. Pay. Send your screenshot. You're in.</h2>
+      <p>&#8377;499, fully adjustable in your course fee &mdash; online or offline.</p>
+      <div class="btn-row btn-row--center" style="margin-top:26px">
+        <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sticky booking bar for phones -->
+<div class="wb-sticky" aria-hidden="true">
+  <span><b>&#8377;499</b> &middot; adjustable in course fee</span>
+  <a class="btn btn-primary btn-sm" href="#book" tabindex="-1">Book seat</a>
+</div>

@@ -41,6 +41,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;font-family:'InterAST',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -422,8 +423,8 @@ p{margin:0 0 1.1em}
 .person-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* with JS on, a photo only appears once it has really loaded — so a missing
    file shows the placeholder underneath rather than a broken-image flash */
-.js .person-photo img,.js .shot-img img,.js .video-thumb img{opacity:0;transition:opacity .35s var(--ease)}
-.js .person-photo img.is-loaded,.js .shot-img img.is-loaded,.js .video-thumb img.is-loaded{opacity:1}
+.js .person-photo img,.js .shot-img img,.js .video-thumb img,.js .wb-qr-img img{opacity:0;transition:opacity .35s var(--ease)}
+.js .person-photo img.is-loaded,.js .shot-img img.is-loaded,.js .video-thumb img.is-loaded,.js .wb-qr-img img.is-loaded{opacity:1}
 .person-photo--lg{width:104px;height:104px;font-size:1.62rem;margin-bottom:20px}
 /* row variant — inside the project team panel */
 .person--row{flex-direction:row;align-items:center;text-align:left;gap:14px;background:transparent;
@@ -602,6 +603,90 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .est-result--hero .est-n{font-size:clamp(2rem,3.4vw,2.5rem)}
 .est-l{font-size:.88rem;color:#C6DAFB;margin-top:3px}
 .est-note{font-size:.8rem;color:#A9C4EC;margin:4px 0 6px;line-height:1.55}
+
+/* ---------- webinar landing page ---------- */
+.nowrap{white-space:nowrap}
+.wb-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media(max-width:900px){.wb-hero-grid{grid-template-columns:1fr}}
+.wb-hero h1{font-size:clamp(2.1rem,4vw,3.15rem)}
+.wb-hero h1 .grad{background:linear-gradient(100deg,var(--blue-light),var(--blue) 45%,var(--blue-dark));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.wb-fee{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 20px;max-width:520px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid #12A05F;border-radius:14px;box-shadow:var(--shadow-sm)}
+.wb-price{font-family:'Jakarta',sans-serif;font-weight:800;font-size:2.3rem;color:var(--navy);letter-spacing:-.03em;line-height:1}
+.wb-fee-note{font-size:.93rem;color:var(--muted);line-height:1.45}
+.wb-fee-note b{color:#0C6E43}
+.wb-details{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow-md)}
+.wb-details h4{margin-bottom:8px}
+.wb-details .row{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--sky);font-size:.93rem}
+.wb-details .row:first-of-type{border-top:0}
+.wb-details .k{font-family:'Jakarta',sans-serif;font-weight:700;color:var(--navy);min-width:100px}
+.wb-details .v{margin-left:auto;text-align:right;color:var(--muted)}
+
+.wb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+@media(max-width:940px){.wb-steps{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+.wb-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm)}
+.wb-step h3{margin-bottom:6px}
+.wb-step>p{color:var(--muted);font-size:.95rem}
+.wb-n{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;margin-bottom:16px;
+  font-family:'Jakarta',sans-serif;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--blue-light),var(--blue-dark))}
+.wb-qr{margin:6px 0 14px}
+.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:240px;aspect-ratio:1;margin:0 auto;
+  border-radius:14px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--sky-2) 0 10px,#fff 10px 20px);
+  border:1.5px dashed #B9D0F3}
+.wb-qr-img::before{content:attr(data-label);font-family:'Jakarta',sans-serif;font-size:.74rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wb-qr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.wb-qr-img:has(img.is-loaded){border-style:solid}
+.wb-upi{text-align:center;font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.wb-upi b{color:var(--navy);user-select:all}
+.wb-upi-btn{width:100%;margin-bottom:6px}
+.wb-tip{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.btn-wa{background:#1FA855;color:#fff;box-shadow:0 10px 26px rgba(31,168,85,.28);width:100%}
+.btn-wa:hover{background:#178f48}
+.btn-wa .ico{display:inline-grid;margin:0}
+.btn-wa .ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wb-warn{margin-top:16px;padding:13px 15px;border-radius:12px;background:#FFF4E5;border:1px solid #F6D3A1;
+  color:#7A4A06;font-size:.87rem;line-height:1.5}
+.wb-warn b{color:#6B3D00}
+.wb-formats{display:grid;gap:12px;margin-top:22px}
+.wb-format{display:flex;gap:14px;align-items:center;padding:16px 18px;background:var(--sky-2);border:1px solid var(--line);border-radius:14px}
+.wb-format .ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff}
+.wb-format .ico svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wb-format b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
+.wb-format span{font-size:.9rem;color:var(--muted)}
+.wb-address{font-size:1.02rem;color:var(--text);line-height:1.6;margin:10px 0 18px}
+.wb-sticky{display:none}
+@media(max-width:700px){
+  .wb-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;justify-content:space-between;
+    gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,33,69,.08);font-size:.88rem;color:var(--muted)}
+  .wb-sticky b{color:var(--navy);font-family:'Jakarta',sans-serif;font-size:1.05rem}
+  body:has(.wb-sticky) .footer{padding-bottom:90px}
+}
+
+/* ---------- lead popup ---------- */
+.lead-pop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.lead-pop[hidden]{display:none}
+.lead-pop-backdrop{position:absolute;inset:0;background:rgba(10,33,69,.55);opacity:0;transition:opacity .25s}
+.lead-pop-card{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 36px);overflow:auto;
+  background:#fff;border-radius:var(--radius-lg);padding:30px 28px 22px;box-shadow:0 30px 80px rgba(10,33,69,.35);
+  opacity:0;transform:translateY(14px) scale(.98);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.lead-pop.is-open .lead-pop-backdrop{opacity:1}
+.lead-pop.is-open .lead-pop-card{opacity:1;transform:none}
+.lead-pop-card h2{font-size:1.65rem;margin-bottom:6px}
+.lead-pop-card .eyebrow{margin-bottom:14px}
+.lead-pop-sub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.lead-pop-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--sky-2);color:var(--navy);font-size:1.5rem;line-height:1}
+.lead-pop-x:hover{background:var(--sky)}
+.lead-pop-form .field{margin-bottom:14px}
+.lead-pop-err{background:#FDECEC;border:1px solid #F5C2C2;color:#8A1C1C;border-radius:10px;padding:10px 13px;font-size:.88rem;margin:0 0 14px}
+.lead-pop-done h3{margin-bottom:8px}
+.lead-pop-done p{color:var(--muted);font-size:.95rem}
+.lead-pop-link{display:block;text-align:center;margin-top:14px;font-family:'Jakarta',sans-serif;font-weight:700;font-size:.9rem}
+html.pop-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.lead-pop-card,.lead-pop-backdrop{transition:none}}
 
 /* misc */
 .note{background:var(--sky-2);border:1px solid var(--line);border-left:3px solid var(--blue);
@@ -1099,6 +1184,54 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     </div>
   </div>
 </section>
+
+<!-- ============ LEAD POPUP ============
+  Google Form connection — fill in, then rebuild:
+    data-gform  : the form's formResponse URL,
+                  e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+    data-e-name / data-e-phone / data-e-interest : the entry.NNNN ids of the three questions
+                  (open the form → ⋮ → "Get pre-filled link", fill dummy answers, copy the link —
+                   the ids appear in it as entry.123456789=...)
+  Until data-gform is set, a submission opens WhatsApp with the details pre-filled instead,
+  so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
+  hides it for 7 days, submitting hides it for good.
+-->
+<div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
+     data-gform=""
+     data-e-name="" data-e-phone="" data-e-interest=""
+     data-wa="919711668999">
+  <div class="lead-pop-backdrop" data-close></div>
+  <div class="lead-pop-card">
+    <button class="lead-pop-x" type="button" aria-label="Close" data-close>&times;</button>
+    <span class="eyebrow"><span class="dot"></span> Course enquiry</span>
+    <h2 id="lead-pop-title">Want to learn AI?</h2>
+    <p class="lead-pop-sub">Leave your details and our team will call you about the right course.</p>
+    <form class="lead-pop-form" novalidate>
+      <div class="field"><label for="lp-name">Name</label><input id="lp-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
+      <div class="field"><label for="lp-phone">Mobile number</label><input id="lp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number" pattern="(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}"></div>
+      <div class="field"><label for="lp-interest">Interested in</label>
+        <select id="lp-interest" name="interest" required>
+          <option value="" selected disabled>Choose a course</option>
+          <option>Agentic &amp; Generative AI webinar (₹499)</option>
+          <option>Online AI course</option>
+          <option>Offline AI course (Morinda)</option>
+          <option>AI Career Program (graduates)</option>
+          <option>Young AI Innovators (school students)</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <p class="lead-pop-err" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit" style="width:100%">Request a call back <span class="arrow">&rarr;</span></button>
+      <p class="form-note">We'll only use your number to contact you about AST courses.</p>
+    </form>
+    <div class="lead-pop-done" hidden>
+      <h3>Thanks &mdash; we'll call you soon.</h3>
+      <p>Meanwhile, book the live Agentic &amp; Generative AI webinar for &#8377;499 &mdash; adjustable in your course fee.</p>
+      <a class="btn btn-primary btn-sm" href="webinar.html">See the webinar <span class="arrow">&rarr;</span></a>
+    </div>
+    <a class="lead-pop-link" href="webinar.html">Or book the live webinar &mdash; &#8377;499 &rarr;</a>
+  </div>
+</div>
 </div><div class="page" data-page="schools.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; For Schools</div>
@@ -1610,6 +1743,167 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     </div>
   </div>
 </section>
+</div><div class="page" data-page="webinar.html" hidden><!--
+  ============ WEBINAR CONFIG — edit these, then rebuild ============
+  Payment QR image  : assets/webinar/payment-qr.png   (drop the file in; a placeholder shows until then)
+  UPI ID            : data-upi on #webinar-pay below   (enables the one-tap "Pay with UPI app" button on phones)
+  Date / time       : the three <span data-wb="..."> values in the hero details box
+  WhatsApp number   : 97116 68999 — screenshots only, never payments
+  ====================================================================
+-->
+<section class="pagehero wb-hero">
+  <div class="wrap wb-hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Live online webinar</span>
+      <h1>Agentic &amp; Generative&nbsp;AI<br><span class="grad">Live Webinar</span></h1>
+      <p class="lead">A live session for students on how generative AI works, how AI agents plan and act on their own, and the skills employers now hire for. Join from your phone or laptop.</p>
+      <div class="wb-fee">
+        <span class="wb-price">&#8377;499</span>
+        <span class="wb-fee-note"><b>Fully adjustable</b> in your course fee &mdash; online or offline, whichever course you choose.</span>
+      </div>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-primary" href="#book">Pay &#8377;499 &amp; book your seat <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#learn">What you'll learn</a>
+      </div>
+    </div>
+    <div class="wb-details reveal">
+      <h4>Webinar details</h4>
+      <div class="row"><span class="k">Topic</span><span class="v">Agentic &amp; Generative AI</span></div>
+      <div class="row"><span class="k">Format</span><span class="v">Live, online</span></div>
+      <!-- TODO: set the date, time and duration -->
+      <div class="row"><span class="k">Date</span><span class="v" data-wb="date">To be announced</span></div>
+      <div class="row"><span class="k">Time</span><span class="v" data-wb="time">To be announced</span></div>
+      <div class="row"><span class="k">Fee</span><span class="v">&#8377;499 &middot; adjustable in course fee</span></div>
+      <div class="row"><span class="k">Joining link</span><span class="v">Sent on WhatsApp after booking</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING STEPS ============ -->
+<section class="section anchor" id="book">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Book your seat</span>
+      <h2>Three steps, two minutes</h2>
+    </div>
+
+    <div class="wb-steps" style="margin-top:44px">
+      <!-- Step 1 — pay -->
+      <div class="wb-step reveal" id="webinar-pay" data-upi="" data-payee="AST Ventures" data-amount="499">
+        <span class="wb-n">1</span>
+        <h3>Scan &amp; pay &#8377;499</h3>
+        <p>Scan the QR code with any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
+        <div class="wb-qr">
+          <span class="wb-qr-img" data-label="Payment QR">
+            <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code for AST Ventures — ₹499" loading="lazy">
+          </span>
+          <p class="wb-upi" hidden>UPI ID: <b data-upi-text></b></p>
+        </div>
+        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
+        <p class="wb-tip">On your phone? Take a screenshot of the QR, then open your UPI app and choose <em>Scan from gallery</em>.</p>
+      </div>
+
+      <!-- Step 2 — send screenshot -->
+      <div class="wb-step reveal">
+        <span class="wb-n">2</span>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Send your payment screenshot, with your name, to <b class="nowrap">+91 97116 68999</b>.</p>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/919711668999?text=Hi%2C%20I%27ve%20paid%20%E2%82%B9499%20for%20the%20Agentic%20%26%20Generative%20AI%20webinar.%20Sending%20my%20payment%20screenshot.%0AName%3A%20" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note">
+          <b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only by scanning the QR code in step 1.
+        </div>
+      </div>
+
+      <!-- Step 3 — confirmed -->
+      <div class="wb-step reveal">
+        <span class="wb-n">3</span>
+        <h3>Get your seat confirmed</h3>
+        <p>Once we've checked your payment, we confirm your seat and send the joining link on WhatsApp.</p>
+        <ul class="checklist" style="margin-top:14px">
+          <li>Seat confirmation</li>
+          <li>Joining link before the session</li>
+          <li>Your &#8377;499 noted against your course fee</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU'LL LEARN ============ -->
+<section class="section section--sky-solid anchor" id="learn">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> What you'll learn</span>
+      <h2>From using AI to building with it</h2>
+      <p class="lead">No coding or maths background needed. You'll see real tools working live, not slides about them.</p>
+    </div>
+    <div class="grid g3" style="margin-top:44px">
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span><h3>Generative AI, explained</h3><p>What large language models actually do, where they're strong, and where they get things wrong.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><h3>Prompting that works</h3><p>How to get reliable, useful output &mdash; for study, projects and work &mdash; instead of generic answers.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><h3>Agentic AI</h3><p>AI agents that plan, use tools and complete multi-step tasks on their own &mdash; the biggest shift happening right now.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Live demos</h3><p>Watch an AI agent take on a real task end to end, and see what it takes to build one.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><h3>Careers in AI</h3><p>The roles opening up, the skills employers are hiring for, and how students in Punjab can get there.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><h3>Your next step</h3><p>How the online and offline courses continue from here &mdash; and how your &#8377;499 counts towards them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEE + COURSES ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> Your &#8377;499 isn't spent</span>
+        <h2>It counts towards your course.</h2>
+        <p class="lead">If you join an AST course after the webinar, the full &#8377;499 is adjusted in your course fee &mdash; whichever format you pick.</p>
+        <div class="wb-formats">
+          <div class="wb-format"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6S14.3 18.2 12 20.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4Z"/></svg></span><div><b>Online course</b><span>Learn live from anywhere.</span></div></div>
+          <div class="wb-format"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.4V17c0 1.2 2.2 2.4 5 2.4s5-1.2 5-2.4v-4.6"/><path d="M21 9.5V15"/></svg></span><div><b>Offline course</b><span>Classroom batches at our Morinda centre.</span></div></div>
+        </div>
+      </div>
+      <div class="media-box reveal">
+        <h3 style="margin-bottom:6px">Offline centre</h3>
+        <p class="wb-address">SCO 67, Opp. Darpan Enclave,<br>Near Morinda &ndash; Chunni Bypass,<br>Morinda (Ropar), Punjab</p>
+        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener">Open in Google Maps <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--sky-solid">
+  <div class="wrap" style="max-width:900px">
+    <div class="center reveal">
+      <span class="eyebrow"><span class="dot"></span> Questions</span>
+      <h2>Before you book</h2>
+    </div>
+    <div class="faq reveal" style="margin-top:36px">
+      <details open><summary>How do I pay?</summary><div class="body"><p>Only by scanning the QR code on this page with any UPI app. The WhatsApp number is for sending your screenshot &mdash; never send money to it.</p></div></details>
+      <details><summary>How is my seat confirmed?</summary><div class="body"><p>Send your payment screenshot and your name on WhatsApp to +91 97116 68999. Once the payment is checked, we confirm your seat and send the joining link there.</p></div></details>
+      <details><summary>How does the &#8377;499 adjustment work?</summary><div class="body"><p>If you enrol in an AST course &mdash; online or offline &mdash; the &#8377;499 you paid for the webinar is adjusted in your course fee. Keep your payment screenshot as a record.</p></div></details>
+      <details><summary>Do I need a laptop or any coding knowledge?</summary><div class="body"><p>No. A phone with a good internet connection is enough to join, and no coding background is needed.</p></div></details>
+      <details><summary>I've paid but haven't heard back.</summary><div class="body"><p>Message us on WhatsApp at +91 97116 68999 with your screenshot and we'll sort it out.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Scan. Pay. Send your screenshot. You're in.</h2>
+      <p>&#8377;499, fully adjustable in your course fee &mdash; online or offline.</p>
+      <div class="btn-row btn-row--center" style="margin-top:26px">
+        <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sticky booking bar for phones -->
+<div class="wb-sticky" aria-hidden="true">
+  <span><b>&#8377;499</b> &middot; adjustable in course fee</span>
+  <a class="btn btn-primary btn-sm" href="#book" tabindex="-1">Book seat</a>
+</div>
 </div><div class="page" data-page="intellistudio.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Intellistudio</div>
@@ -2362,7 +2656,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   // captioned tile underneath. Add the real file at the src path and it appears.
   // (Without JS the images simply show as normal — see .js rules in styles.css.)
   document.documentElement.classList.add('js');
-  document.querySelectorAll('.person-photo img, .shot-img img, .video-thumb img').forEach(function (img) {
+  document.querySelectorAll('.person-photo img, .shot-img img, .video-thumb img, .wb-qr-img img').forEach(function (img) {
     function fail() {
       // video thumbs carry a smaller YouTube size to fall back to before giving up
       var alt = img.getAttribute('data-fallback');
@@ -2482,6 +2776,115 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
       if (!group.contains(e.target)) set(false);
     });
   });
+
+  // storage can be blocked (private mode, strict settings) — never let that break the page
+  function store(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
+    catch (e) { return null; }
+  }
+
+  // ---------- lead popup (home page) ----------
+  var pop = document.getElementById('lead-pop');
+  if (pop) {
+    var KEY = 'ast-lead-pop', WEEK = 7 * 864e5;
+    var state = store(KEY);   // 'done' | dismissal timestamp
+    var eligible = state !== 'done' && !(state && Date.now() - Number(state) < WEEK);
+    var form = pop.querySelector('form'), err = pop.querySelector('.lead-pop-err');
+    var lastFocus = null, shown = false;
+
+    function open() {
+      if (shown || !eligible) return;
+      shown = true;
+      lastFocus = document.activeElement;
+      pop.hidden = false;
+      document.documentElement.classList.add('pop-open');
+      requestAnimationFrame(function () { pop.classList.add('is-open'); });
+      setTimeout(function () { pop.querySelector('input').focus(); }, 60);
+    }
+    function close(remember) {
+      pop.classList.remove('is-open');
+      document.documentElement.classList.remove('pop-open');
+      setTimeout(function () { pop.hidden = true; }, 250);
+      if (remember) store(KEY, String(Date.now()));
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    pop.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', function () { close(true); });
+    });
+    pop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(true); return; }
+      if (e.key !== 'Tab') return;   // keep focus inside the dialog
+      var f = [].filter.call(pop.querySelectorAll('a[href],button,input,select'),
+        function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+
+    // trigger: 12 seconds in, or half-way down the page — whichever comes first
+    if (eligible) {
+      setTimeout(open, 12000);
+      window.addEventListener('scroll', function onS() {
+        var h = document.documentElement.scrollHeight - innerHeight;
+        if (h > 0 && scrollY / h > 0.5) { window.removeEventListener('scroll', onS); open(); }
+      }, { passive: true });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var name = form.querySelector('#lp-name').value.trim(),
+          phone = form.querySelector('#lp-phone').value.trim(),
+          interest = form.querySelector('#lp-interest').value;
+      var msg = !name ? 'Please enter your name.'
+        : !/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(phone) ? 'Please enter a valid 10-digit mobile number.'
+        : !interest ? 'Please choose a course.' : '';
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+
+      var d = pop.dataset;
+      if (d.gform && d.eName && d.ePhone && d.eInterest) {
+        // Google Forms accepts a plain POST; no-cors means we can't read the reply, so we
+        // treat a sent request as success and only a network failure as an error
+        var body = new URLSearchParams();
+        body.append(d.eName, name); body.append(d.ePhone, phone); body.append(d.eInterest, interest);
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true;
+        fetch(d.gform, { method: 'POST', mode: 'no-cors', body: body })
+          .then(done)
+          .catch(function () {
+            btn.disabled = false;
+            err.textContent = 'Could not send — please check your connection and try again.';
+            err.hidden = false;
+          });
+      } else {
+        // not connected to a Google Form yet: hand the enquiry over on WhatsApp instead
+        var text = 'Hi AST, I would like to know about your AI courses.\nName: ' + name +
+                   '\nMobile: ' + phone + '\nInterested in: ' + interest;
+        window.open('https://wa.me/' + d.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        done();
+      }
+    });
+    function done() {
+      store(KEY, 'done');
+      form.hidden = true;
+      pop.querySelector('.lead-pop-link').hidden = true;
+      pop.querySelector('.lead-pop-sub').hidden = true;
+      pop.querySelector('.lead-pop-done').hidden = false;
+    }
+  }
+
+  // ---------- webinar: one-tap UPI button, only once a UPI ID is configured ----------
+  var pay = document.getElementById('webinar-pay');
+  if (pay && pay.dataset.upi) {
+    var upi = 'upi://pay?pa=' + encodeURIComponent(pay.dataset.upi) +
+              '&pn=' + encodeURIComponent(pay.dataset.payee || '') +
+              '&am=' + encodeURIComponent(pay.dataset.amount) + '&cu=INR' +
+              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+    var ub = pay.querySelector('.wb-upi-btn');
+    ub.href = upi; ub.hidden = false;
+    pay.querySelector('[data-upi-text]').textContent = pay.dataset.upi;
+    pay.querySelector('.wb-upi').hidden = false;
+  }
 
   // savings estimator — every figure derives from the visible inputs
   document.querySelectorAll('[data-estimator]').forEach(function (est) {

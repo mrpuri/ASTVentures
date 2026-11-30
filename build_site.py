@@ -113,6 +113,7 @@ FOOTER = f"""</main>
         <a href="colleges.html">Colleges</a>
         <a href="universities.html">Universities</a>
         <a href="programs.html">Students &amp; Parents</a>
+        <a href="webinar.html">Live webinar &middot; &#8377;499</a>
       </div>
       <div>
         <h5>Industry</h5>
@@ -159,6 +160,8 @@ PAGES = [
      "An industry-grade Centre for Applied AI on your campus, badged with your institution. Curriculum, labs, faculty enablement and placement-ready student projects."),
     ("programs.html", "AI Career Program &amp; Young AI Innovators | AST Ventures",
      "Learn at the AST flagship in Jalandhar: a 6-month AI Career Program for graduates and Young AI Innovators weekend batches for school students."),
+    ("webinar.html", "Agentic &amp; Generative AI Live Webinar — ₹499 | AST Ventures",
+     "Join AST Ventures' live online webinar on Agentic and Generative AI for ₹499 — fully adjustable in your online or offline course fee. Scan the QR, pay and book your seat on WhatsApp."),
     ("intellistudio.html", "Intellistudio — the AI company brain for manufacturers | AST Ventures",
      "Intellistudio connects a manufacturer's systems and automates the repetitive work across production, sales, procurement, finance and running account bills. Estimate the hours and money it would save your plant."),
     ("gcc.html", "Start a GCC in Punjab | AST Ventures",
