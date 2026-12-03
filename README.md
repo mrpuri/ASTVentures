@@ -171,7 +171,11 @@ Each row also records the page and the ad that brought the visitor (`utm_source`
 `utm_campaign`, remembered from the first page they landed on), and starts with Status **New**.
 The **Summary** tab counts leads by day, course interest and status on its own.
 
-One-time setup (the instructions are also at the top of the .gs file):
+**Status: live.** The script is deployed (web app URL in `data-sheet` on `#lead-pop`) and was
+tested end to end on 3 Dec 2026. New rows show the time as dd/mm/yyyy hh:mm:ss — that is
+Apps Script's own date style for `appendRow`, and it is still in IST.
+
+One-time setup, for reference or a fresh deployment (also at the top of the .gs file):
 open the sheet → Extensions → Apps Script → paste the file → Deploy → Web app
 (Execute as *Me*, access *Anyone*) → copy the `/exec` URL into `data-sheet` on `#lead-pop` in
 `parts/index.html` → rebuild → push. Until `data-sheet` is set, submissions open WhatsApp to
