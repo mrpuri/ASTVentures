@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-sheet="https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hRegAD8zaxQMGwQ8yRylNpz8Kr4B034bQZvpN7r09_Bj/exec">
 <header class="header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="AST Ventures home"><img src="assets/logo.svg" alt="AST Ventures — AI Skills &amp; Training"></a>
@@ -34,6 +34,7 @@
   UPI ID        : data-upi on #webinar-pay — powers the one-tap "Pay with UPI app" button
   Date & slots  : data-slots on #wb-countdown (ISO times, IST) + the slot chips/radios
   WhatsApp      : 97116 68999 — screenshots only, never payments
+  Reserve form  : #wb-reserve (step 1) → "Leads" tab of the sheet, before payment
   Source        : "AST 30-Day AI Course: Master Reference (Dec 2026)". Items that PDF lists as
                   still open (coach names, 1:1 session counts, mock-interview terms, refund and
                   recording policy, NASSCOM option, competitor prices) are deliberately NOT stated.
@@ -595,8 +596,29 @@
     </div>
 
     <div class="wb-steps" style="margin-top:44px">
-      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+      <div class="wb-step reveal" id="wb-reserve-step">
         <span class="wb-n">1</span>
+        <h3>Reserve your seat</h3>
+        <p>Your name, mobile and slot &mdash; so we can hold a seat and reach you if anything goes wrong with the payment.</p>
+        <!-- → "Leads" tab of the Webinar-responses sheet, Follow-up notes: "Seat reserved · slot · payment not yet checked" -->
+        <form class="wb-reserve" id="wb-reserve" novalidate>
+          <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label for="wr-name">Name</label><input id="wr-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
+          <div class="field"><label for="wr-phone">Mobile (WhatsApp)</label><input id="wr-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number"></div>
+          <div class="slot-pick" role="radiogroup" aria-label="Your slot">
+            <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
+            <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
+          </div>
+          <p class="form-err" role="alert" hidden></p>
+          <button class="btn btn-primary btn-sm" type="submit" style="width:100%">Hold my seat <span class="arrow">&rarr;</span></button>
+        </form>
+        <div class="wb-held" hidden>
+          <b>Seat held, <span data-held-name></span>.</b> <span data-held-slot></span> IST slot. Now pay &#8377;499 in step 2 to confirm it.
+        </div>
+      </div>
+
+      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+        <span class="wb-n">2</span>
         <h3>Scan &amp; pay &#8377;499</h3>
         <p>Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
         <div class="wb-qr">
@@ -609,24 +631,14 @@
       </div>
 
       <div class="wb-step reveal">
-        <span class="wb-n">2</span>
-        <h3>Send the screenshot on WhatsApp</h3>
-        <p>Pick your slot, then send your payment screenshot and name to <b class="nowrap">+91 97116 68999</b>.</p>
-        <div class="slot-pick" role="radiogroup" aria-label="Your slot">
-          <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
-          <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
-        </div>
-        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
-        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 1.</div>
-      </div>
-
-      <div class="wb-step reveal">
         <span class="wb-n">3</span>
-        <h3>You're in</h3>
-        <p>Once your payment is checked, we confirm your seat and send the joining link on WhatsApp.</p>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Send your payment screenshot to <b class="nowrap">+91 97116 68999</b> &mdash; the button below fills in your name and slot for you.</p>
+        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 2.</div>
         <ul class="checklist" style="margin-top:14px">
-          <li>Seat confirmed for your slot</li>
-          <li>Joining link before the session</li>
+          <li>Seat confirmed once your payment is checked</li>
+          <li>Joining link on WhatsApp before the session</li>
           <li>&#8377;499 noted as credit against your course fee</li>
         </ul>
       </div>
@@ -643,7 +655,7 @@
     </div>
     <div class="faq reveal" style="margin-top:36px">
       <details open><summary>When is the webinar?</summary><div class="body"><p>Saturday, 12 December 2026, with two slots: 12:00 PM or 8:00 PM IST. Choose one when you book; it's the same session either way.</p></div></details>
-      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
+      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Enter your name, mobile and slot to hold a seat, then scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
       <details><summary>How does the &#8377;499 credit work?</summary><div class="body"><p>If you enrol in the 30-Day AI Course, the full &#8377;499 is credited against the fee: you pay &#8377;7,500 for the online batch instead of &#8377;7,999, or &#8377;13,001 for the offline batch instead of &#8377;13,500. Keep your payment screenshot.</p></div></details>
       <details><summary>Which track should I choose?</summary><div class="body"><p>Track A, Generative &amp; Agentic AI, if you want to build AI agents and RAG systems in Python. Track B, Full Stack with AI, if you want to build complete web apps with AI features. The webinar covers this in detail, and you can ask in the Q&amp;A.</p></div></details>
       <details><summary>Do I need to know programming?</summary><div class="body"><p>Not for the webinar. For the course: Track A needs any programming language &mdash; C is enough, and Python is taught from Class 1. Track B needs basic programming in any language and no web experience. First-years and BCA students get a 6-hour bridge pack before Class 1.</p></div></details>
@@ -659,7 +671,7 @@
   <div class="wrap">
     <div class="cta reveal">
       <h2>Saturday, 12 December. Two slots. &#8377;499.</h2>
-      <p>Scan, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
+      <p>Hold your seat, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
         <a class="btn btn-outline-light" href="#curriculum">See the curriculum</a>

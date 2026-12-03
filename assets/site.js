@@ -106,19 +106,43 @@
     stats.forEach(function (el) { so.observe(el); });
   }
 
-  // enquiry forms — front-end only demo handling
+  // enquiry forms (schools, colleges, universities, programs, Intellistudio, GCC, contact)
+  // → each to its own tab of the Webinar-responses sheet; data-enquiry names the form
   document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
+    // honeypot: hidden from people, filled in by bots; the sheet script drops those
+    var hp = document.createElement('div');
+    hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
+    hp.innerHTML = '<input name="website" tabindex="-1" autocomplete="off">';
+    form.insertBefore(hp, form.firstChild);
+    var box = form.querySelector('.form-success') ||
+              (form.parentElement && form.parentElement.querySelector('.form-success'));
+    var err = document.createElement('p');
+    err.className = 'form-err'; err.setAttribute('role', 'alert'); err.hidden = true;
+    var btn = form.querySelector('button[type=submit]');
+    form.insertBefore(err, btn);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      err.hidden = true;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var box = form.querySelector('.form-success') ||
-                (form.parentElement && form.parentElement.querySelector('.form-success'));
-      if (box) {
-        box.classList.add('show');
-        box.textContent = 'Thanks — your enquiry has been recorded. The AST team will get back to you within two working days.';
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      form.reset();
+      var fields = { form: form.dataset.enquiry };
+      new FormData(form).forEach(function (v, k) { fields[k] = v; });
+      // older script versions only read name / phone / interest — keep the lead either way
+      fields.interest = 'Enquiry: ' + form.dataset.enquiry;
+      btn.disabled = true;
+      sendToSheet(fields).then(function () {
+        btn.disabled = false;
+        if (box) {
+          box.classList.add('show');
+          box.textContent = 'Thanks — your enquiry has been received. The AST team will get back to you within two working days.';
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        form.reset();
+      }, function () {
+        btn.disabled = false;
+        err.textContent = 'Could not send — please check your connection and try again, or call +91 97116 68999.';
+        err.hidden = false;
+      });
     });
   });
 
@@ -167,6 +191,20 @@
     }
     try { utm = JSON.parse(store('ast-utm')) || utm; } catch (e) {}
   })();
+
+  // Every form posts to the Apps Script web app named on <body data-sheet> (SHEET_URL in
+  // build_site.py). no-cors means the reply can't be read, so a request that goes out counts as
+  // success and only a network failure rejects. With no URL set it resolves straight away.
+  var SHEET = document.body.getAttribute('data-sheet') || '';
+  function sendToSheet(fields) {
+    if (!SHEET) return Promise.resolve();
+    var body = new URLSearchParams();
+    Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });
+    body.append('page', location.pathname.split('/').pop() || 'index.html');
+    body.append('utm_source', utm.source || '');
+    body.append('utm_campaign', utm.campaign || '');
+    return fetch(SHEET, { method: 'POST', mode: 'no-cors', body: body });
+  }
 
   // ---------- lead popup (home page) ----------
   var pop = document.getElementById('lead-pop');
@@ -227,25 +265,19 @@
       if (msg) { err.textContent = msg; err.hidden = false; return; }
 
       var d = pop.dataset;
-      if (d.sheet) {
-        // Apps Script web app → "Leads" tab. no-cors means the reply can't be read, so a sent
-        // request counts as success and only a network failure is shown as an error.
-        var body = new URLSearchParams();
-        body.append('name', name); body.append('phone', phone); body.append('interest', interest);
-        body.append('page', location.pathname.split('/').pop() || 'index.html');
-        body.append('utm_source', utm.source || ''); body.append('utm_campaign', utm.campaign || '');
-        body.append('website', form.querySelector('#lp-website').value);   // honeypot
+      if (SHEET) {
+        // → "Leads" tab
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        fetch(d.sheet, { method: 'POST', mode: 'no-cors', body: body })
-          .then(done)
-          .catch(function () {
+        sendToSheet({ name: name, phone: phone, interest: interest,
+                      website: form.querySelector('#lp-website').value })   // honeypot
+          .then(done, function () {
             btn.disabled = false;
             err.textContent = 'Could not send — please check your connection and try again.';
             err.hidden = false;
           });
       } else {
-        // not connected to a Google Form yet: hand the enquiry over on WhatsApp instead
+        // no sheet configured: hand the enquiry over on WhatsApp instead
         var text = 'Hi AST, I would like to know about your AI courses.\nName: ' + name +
                    '\nMobile: ' + phone + '\nInterested in: ' + interest;
         window.open('https://wa.me/' + d.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
@@ -347,17 +379,54 @@
     });
   });
 
-  // ---------- webinar: WhatsApp message carries the chosen slot ----------
+  // ---------- webinar: reserve a seat (→ Leads tab), then WhatsApp carries name + slot ----------
   var wa = document.getElementById('wb-wa');
+  var reserve = document.getElementById('wb-reserve');
+  var held = { name: '', phone: '' };
+  function slotNow() { return (document.querySelector('input[name=wb-slot]:checked') || {}).value || ''; }
+  function setWa() {
+    if (!wa) return;
+    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+               'Slot: ' + slotNow() + ' IST\nName: ' + held.name +
+               (held.phone ? '\nMobile: ' + held.phone : '') + '\n(Payment screenshot attached)';
+    wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
+  }
   if (wa) {
-    var setWa = function () {
-      var slot = (document.querySelector('input[name=wb-slot]:checked') || {}).value || '';
-      var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
-                 'Slot: ' + slot + ' IST\nName: \n(Payment screenshot attached)';
-      wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
-    };
     document.querySelectorAll('input[name=wb-slot]').forEach(function (r) { r.addEventListener('change', setWa); });
     setWa();
+  }
+  if (reserve) {
+    var rErr = reserve.querySelector('.form-err'), rBtn = reserve.querySelector('button[type=submit]');
+    var step = document.getElementById('wb-reserve-step');
+    reserve.addEventListener('submit', function (e) {
+      e.preventDefault();
+      rErr.hidden = true;
+      var name = reserve.querySelector('#wr-name').value.trim(),
+          phone = reserve.querySelector('#wr-phone').value.trim();
+      var msg = !name ? 'Please enter your name.'
+        : !/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(phone) ? 'Please enter a valid 10-digit mobile number.' : '';
+      if (msg) { rErr.textContent = msg; rErr.hidden = false; return; }
+      rBtn.disabled = true;
+      sendToSheet({ form: 'webinar', name: name, phone: phone, slot: slotNow(),
+                    interest: 'Agentic & Generative AI webinar (₹499)',
+                    website: reserve.querySelector('[name=website]').value })   // honeypot
+        .then(function () {
+          held = { name: name, phone: phone };
+          setWa();
+          store('ast-lead-pop', 'done');   // they've given their number — no home-page popup later
+          step.querySelector('[data-held-name]').textContent = name.split(' ')[0];
+          step.querySelector('[data-held-slot]').textContent = slotNow();
+          reserve.hidden = true;
+          step.querySelector('.wb-held').hidden = false;
+          step.classList.add('is-held');
+          var pay = document.getElementById('webinar-pay');
+          if (pay && innerWidth < 941) pay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, function () {
+          rBtn.disabled = false;
+          rErr.textContent = 'Could not send — check your connection and try again. You can still pay and send the screenshot below.';
+          rErr.hidden = false;
+        });
+    });
   }
 
   // savings estimator — every figure derives from the visible inputs

@@ -7,6 +7,10 @@ EMAIL = "akshiya@astventures.in"
 PHONE = "+91 97116 68999"
 ADDRESS = "Jalandhar, Punjab 144001, India"
 
+# Every form on the site posts here: the Apps Script web app on the Webinar-responses sheet
+# (integrations/leads-to-sheet.gs). Leave it empty and forms fall back to WhatsApp / a thank-you note.
+SHEET_URL = "https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hRegAD8zaxQMGwQ8yRylNpz8Kr4B034bQZvpN7r09_Bj/exec"
+
 NAV = [
     ("Education", [
         ("schools.html", "Schools", "AI labs, curriculum and teachers"),
@@ -83,7 +87,7 @@ def head(title, desc, page):
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-sheet="{SHEET_URL}">
 <header class="header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="AST Ventures home"><img src="assets/logo.svg" alt="AST Ventures — AI Skills &amp; Training"></a>

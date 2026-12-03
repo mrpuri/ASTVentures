@@ -127,10 +127,7 @@ if the type ever changes. Minimum clear space around the lockup = the height of 
 ## Before you publish — replace these placeholders
 
 1. **Address** — `Jalandhar, Punjab 144001, India`
-2. **Forms** — currently front-end only: they validate and show a confirmation
-   message but do not send anywhere. Point each `<form data-enquiry="...">` at your
-   handler (Formspree, Google Forms, your CRM endpoint) by adding `action` and `method`,
-   then delete the `data-enquiry` attribute so `site.js` stops intercepting the submit.
+2. **Forms** — all connected to the Google Sheet (see *Where form submissions go* below).
 3. **NASSCOM wording** — the site says certification is available "in select areas under a
    signed memorandum of understanding". Confirm this matches the executed MoU before
    going live.
@@ -165,24 +162,44 @@ if the type ever changes. Minimum clear space around the lockup = the height of 
   are deliberately not on the page. Add them once they are confirmed.
 - WhatsApp **+91 97116 68999** is for screenshots only; the page says so in three places.
 
-**Home-page popup → Google Sheet** — name, mobile and course interest go to the **Leads** tab of
-the *Webinar-responses* sheet, through the Apps Script in `integrations/leads-to-sheet.gs`.
-Each row also records the page and the ad that brought the visitor (`utm_source` /
-`utm_campaign`, remembered from the first page they landed on), and starts with Status **New**.
-The **Summary** tab counts leads by day, course interest and status on its own.
+## Where form submissions go
 
-**Status: live.** The script is deployed (web app URL in `data-sheet` on `#lead-pop`) and was
-tested end to end on 3 Dec 2026. New rows show the time as dd/mm/yyyy hh:mm:ss — that is
-Apps Script's own date style for `appendRow`, and it is still in IST.
+Every form on the site writes a row to the **Webinar-responses** Google Sheet through the Apps
+Script in `integrations/leads-to-sheet.gs`. The web-app URL lives in one place — `SHEET_URL` in
+`build_site.py` — and is put on every page's `<body data-sheet>`.
 
-One-time setup, for reference or a fresh deployment (also at the top of the .gs file):
-open the sheet → Extensions → Apps Script → paste the file → Deploy → Web app
-(Execute as *Me*, access *Anyone*) → copy the `/exec` URL into `data-sheet` on `#lead-pop` in
-`parts/index.html` → rebuild → push. Until `data-sheet` is set, submissions open WhatsApp to
-97116 68999 with the details pre-filled, so nothing is lost.
+| Form | Page | Sheet tab |
+|---|---|---|
+| Course enquiry popup (name, mobile, course) | `index.html` | **Leads** |
+| Webinar step 1 — *Reserve your seat* (name, mobile, slot) | `webinar.html` | **Leads** — notes say "Seat reserved · slot · payment not yet checked" |
+| School enquiry | `schools.html` | **Schools** |
+| College enquiry | `colleges.html` | **Colleges** |
+| University enquiry | `universities.html` | **Universities** |
+| Student application | `programs.html` | **Student applications** |
+| Intellistudio walkthrough | `intellistudio.html` | **Intellistudio** |
+| GCC feasibility note | `gcc.html` | **GCC enquiries** |
+| Contact form | `contact.html` | **Contact** |
 
-The popup carries a hidden honeypot field and the script validates the mobile number and
-neutralises spreadsheet formulas, so spam and injected formulas don't reach the sheet.
+Every row also records the page and the ad that brought the visitor (`utm_source` /
+`utm_campaign`, remembered from the first page they landed on) and starts with Status **New**.
+The **Summary** tab counts leads by day, course and status, and enquiries per form.
+Don't rename the tabs — the script writes to them by name (it recreates a missing one).
+
+Webinar payments still happen by QR + WhatsApp screenshot; the reserve step just captures the
+student's number first, so anyone who doesn't finish paying can be called back.
+
+Spam and safety: every form carries a hidden honeypot field, the script validates names, mobile
+numbers and emails, and neutralises anything a spreadsheet would run as a formula.
+
+**Updating the script** — paste the new `integrations/leads-to-sheet.gs` into the sheet's
+Extensions → Apps Script, Save, then Deploy → Manage deployments → pencil → Version: *New
+version* → Deploy. The `/exec` URL stays the same. Visiting the URL shows
+`{"ok":true,"service":"AST leads endpoint","version":2}` once version 2 is live. A brand-new
+deployment (new URL) means updating `SHEET_URL` in `build_site.py`, rebuilding and pushing.
+If `SHEET_URL` is empty, the popup falls back to WhatsApp and other forms only show a thank-you note.
+
+New rows show the time as dd/mm/yyyy hh:mm:ss — that is Apps Script's own date style for
+`appendRow`, and it is in IST.
 
 ## Editing
 

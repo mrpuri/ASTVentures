@@ -513,15 +513,14 @@
 
 <!-- ============ LEAD POPUP ============
   Sends name, mobile and course interest to the "Leads" tab of the Webinar-responses Google Sheet,
-  through the Apps Script in integrations/leads-to-sheet.gs (setup steps are at the top of that file).
-    data-sheet : the Apps Script web-app URL, ending in /exec
+  through the Apps Script in integrations/leads-to-sheet.gs. The web-app URL is SHEET_URL in
+  build_site.py (shared by every form on the site).
   Each row also records the page and, for ad traffic, utm_source / utm_campaign.
-  Until data-sheet is set, a submission opens WhatsApp with the details pre-filled instead,
+  If SHEET_URL is empty, a submission opens WhatsApp with the details pre-filled instead,
   so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
   hides it for 7 days, submitting hides it for good.
 -->
 <div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
-     data-sheet="https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hRegAD8zaxQMGwQ8yRylNpz8Kr4B034bQZvpN7r09_Bj/exec"
      data-wa="919711668999">
   <div class="lead-pop-backdrop" data-close></div>
   <div class="lead-pop-card">

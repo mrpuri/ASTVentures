@@ -895,6 +895,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .wb-upi b{color:var(--navy);user-select:all}
 .wb-upi-btn{width:100%;margin-bottom:6px}
 .wb-tip{font-size:.8rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.wb-reserve{margin-top:14px}
+.wb-reserve .field{margin-bottom:12px}
+.wb-reserve .field input{padding-top:10px;padding-bottom:10px}
+.wb-held{margin-top:14px;background:#E6F7EE;border:1px solid #A7E3C4;color:#0C6D42;border-radius:12px;padding:12px 14px;font-size:.92rem}
+.wb-step.is-held{box-shadow:0 0 0 2px var(--mint),0 20px 50px rgba(0,0,0,.3)}
 .slot-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
 .slot-pick label{cursor:pointer}
 .slot-pick input{position:absolute;opacity:0;pointer-events:none}
@@ -933,7 +938,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   background:var(--sky-2);color:var(--navy);font-size:1.5rem;line-height:1}
 .lead-pop-x:hover{background:var(--sky)}
 .lead-pop-form .field{margin-bottom:14px}
-.lead-pop-err{background:#FDECEC;border:1px solid #F5C2C2;color:#8A1C1C;border-radius:10px;padding:10px 13px;font-size:.88rem;margin:0 0 14px}
+.lead-pop-err,.form-err{background:#FDECEC;border:1px solid #F5C2C2;color:#8A1C1C;border-radius:10px;padding:10px 13px;font-size:.88rem;margin:0 0 14px}
 .lead-pop-done h3{margin-bottom:8px}
 .lead-pop-done p{color:var(--muted);font-size:.95rem}
 .lead-pop-link{display:block;text-align:center;margin-top:14px;font-family:'Jakarta',sans-serif;font-weight:700;font-size:.9rem}
@@ -1478,15 +1483,14 @@ html.pop-open{overflow:hidden}
 
 <!-- ============ LEAD POPUP ============
   Sends name, mobile and course interest to the "Leads" tab of the Webinar-responses Google Sheet,
-  through the Apps Script in integrations/leads-to-sheet.gs (setup steps are at the top of that file).
-    data-sheet : the Apps Script web-app URL, ending in /exec
+  through the Apps Script in integrations/leads-to-sheet.gs. The web-app URL is SHEET_URL in
+  build_site.py (shared by every form on the site).
   Each row also records the page and, for ad traffic, utm_source / utm_campaign.
-  Until data-sheet is set, a submission opens WhatsApp with the details pre-filled instead,
+  If SHEET_URL is empty, a submission opens WhatsApp with the details pre-filled instead,
   so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
   hides it for 7 days, submitting hides it for good.
 -->
 <div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
-     data-sheet="https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hRegAD8zaxQMGwQ8yRylNpz8Kr4B034bQZvpN7r09_Bj/exec"
      data-wa="919711668999">
   <div class="lead-pop-backdrop" data-close></div>
   <div class="lead-pop-card">
@@ -2039,6 +2043,7 @@ html.pop-open{overflow:hidden}
   UPI ID        : data-upi on #webinar-pay — powers the one-tap "Pay with UPI app" button
   Date & slots  : data-slots on #wb-countdown (ISO times, IST) + the slot chips/radios
   WhatsApp      : 97116 68999 — screenshots only, never payments
+  Reserve form  : #wb-reserve (step 1) → "Leads" tab of the sheet, before payment
   Source        : "AST 30-Day AI Course: Master Reference (Dec 2026)". Items that PDF lists as
                   still open (coach names, 1:1 session counts, mock-interview terms, refund and
                   recording policy, NASSCOM option, competitor prices) are deliberately NOT stated.
@@ -2600,8 +2605,29 @@ html.pop-open{overflow:hidden}
     </div>
 
     <div class="wb-steps" style="margin-top:44px">
-      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+      <div class="wb-step reveal" id="wb-reserve-step">
         <span class="wb-n">1</span>
+        <h3>Reserve your seat</h3>
+        <p>Your name, mobile and slot &mdash; so we can hold a seat and reach you if anything goes wrong with the payment.</p>
+        <!-- → "Leads" tab of the Webinar-responses sheet, Follow-up notes: "Seat reserved · slot · payment not yet checked" -->
+        <form class="wb-reserve" id="wb-reserve" novalidate>
+          <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label for="wr-name">Name</label><input id="wr-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
+          <div class="field"><label for="wr-phone">Mobile (WhatsApp)</label><input id="wr-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number"></div>
+          <div class="slot-pick" role="radiogroup" aria-label="Your slot">
+            <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
+            <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
+          </div>
+          <p class="form-err" role="alert" hidden></p>
+          <button class="btn btn-primary btn-sm" type="submit" style="width:100%">Hold my seat <span class="arrow">&rarr;</span></button>
+        </form>
+        <div class="wb-held" hidden>
+          <b>Seat held, <span data-held-name></span>.</b> <span data-held-slot></span> IST slot. Now pay &#8377;499 in step 2 to confirm it.
+        </div>
+      </div>
+
+      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+        <span class="wb-n">2</span>
         <h3>Scan &amp; pay &#8377;499</h3>
         <p>Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
         <div class="wb-qr">
@@ -2614,24 +2640,14 @@ html.pop-open{overflow:hidden}
       </div>
 
       <div class="wb-step reveal">
-        <span class="wb-n">2</span>
-        <h3>Send the screenshot on WhatsApp</h3>
-        <p>Pick your slot, then send your payment screenshot and name to <b class="nowrap">+91 97116 68999</b>.</p>
-        <div class="slot-pick" role="radiogroup" aria-label="Your slot">
-          <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
-          <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
-        </div>
-        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
-        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 1.</div>
-      </div>
-
-      <div class="wb-step reveal">
         <span class="wb-n">3</span>
-        <h3>You're in</h3>
-        <p>Once your payment is checked, we confirm your seat and send the joining link on WhatsApp.</p>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Send your payment screenshot to <b class="nowrap">+91 97116 68999</b> &mdash; the button below fills in your name and slot for you.</p>
+        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 2.</div>
         <ul class="checklist" style="margin-top:14px">
-          <li>Seat confirmed for your slot</li>
-          <li>Joining link before the session</li>
+          <li>Seat confirmed once your payment is checked</li>
+          <li>Joining link on WhatsApp before the session</li>
           <li>&#8377;499 noted as credit against your course fee</li>
         </ul>
       </div>
@@ -2648,7 +2664,7 @@ html.pop-open{overflow:hidden}
     </div>
     <div class="faq reveal" style="margin-top:36px">
       <details open><summary>When is the webinar?</summary><div class="body"><p>Saturday, 12 December 2026, with two slots: 12:00 PM or 8:00 PM IST. Choose one when you book; it's the same session either way.</p></div></details>
-      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
+      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Enter your name, mobile and slot to hold a seat, then scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
       <details><summary>How does the &#8377;499 credit work?</summary><div class="body"><p>If you enrol in the 30-Day AI Course, the full &#8377;499 is credited against the fee: you pay &#8377;7,500 for the online batch instead of &#8377;7,999, or &#8377;13,001 for the offline batch instead of &#8377;13,500. Keep your payment screenshot.</p></div></details>
       <details><summary>Which track should I choose?</summary><div class="body"><p>Track A, Generative &amp; Agentic AI, if you want to build AI agents and RAG systems in Python. Track B, Full Stack with AI, if you want to build complete web apps with AI features. The webinar covers this in detail, and you can ask in the Q&amp;A.</p></div></details>
       <details><summary>Do I need to know programming?</summary><div class="body"><p>Not for the webinar. For the course: Track A needs any programming language &mdash; C is enough, and Python is taught from Class 1. Track B needs basic programming in any language and no web experience. First-years and BCA students get a 6-hour bridge pack before Class 1.</p></div></details>
@@ -2664,7 +2680,7 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="cta reveal">
       <h2>Saturday, 12 December. Two slots. &#8377;499.</h2>
-      <p>Scan, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
+      <p>Hold your seat, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
         <a class="btn btn-outline-light" href="#curriculum">See the curriculum</a>
@@ -3509,19 +3525,43 @@ html.pop-open{overflow:hidden}
     stats.forEach(function (el) { so.observe(el); });
   }
 
-  // enquiry forms — front-end only demo handling
+  // enquiry forms (schools, colleges, universities, programs, Intellistudio, GCC, contact)
+  // → each to its own tab of the Webinar-responses sheet; data-enquiry names the form
   document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
+    // honeypot: hidden from people, filled in by bots; the sheet script drops those
+    var hp = document.createElement('div');
+    hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
+    hp.innerHTML = '<input name="website" tabindex="-1" autocomplete="off">';
+    form.insertBefore(hp, form.firstChild);
+    var box = form.querySelector('.form-success') ||
+              (form.parentElement && form.parentElement.querySelector('.form-success'));
+    var err = document.createElement('p');
+    err.className = 'form-err'; err.setAttribute('role', 'alert'); err.hidden = true;
+    var btn = form.querySelector('button[type=submit]');
+    form.insertBefore(err, btn);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      err.hidden = true;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var box = form.querySelector('.form-success') ||
-                (form.parentElement && form.parentElement.querySelector('.form-success'));
-      if (box) {
-        box.classList.add('show');
-        box.textContent = 'Thanks — your enquiry has been recorded. The AST team will get back to you within two working days.';
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      form.reset();
+      var fields = { form: form.dataset.enquiry };
+      new FormData(form).forEach(function (v, k) { fields[k] = v; });
+      // older script versions only read name / phone / interest — keep the lead either way
+      fields.interest = 'Enquiry: ' + form.dataset.enquiry;
+      btn.disabled = true;
+      sendToSheet(fields).then(function () {
+        btn.disabled = false;
+        if (box) {
+          box.classList.add('show');
+          box.textContent = 'Thanks — your enquiry has been received. The AST team will get back to you within two working days.';
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        form.reset();
+      }, function () {
+        btn.disabled = false;
+        err.textContent = 'Could not send — please check your connection and try again, or call +91 97116 68999.';
+        err.hidden = false;
+      });
     });
   });
 
@@ -3570,6 +3610,20 @@ html.pop-open{overflow:hidden}
     }
     try { utm = JSON.parse(store('ast-utm')) || utm; } catch (e) {}
   })();
+
+  // Every form posts to the Apps Script web app named on <body data-sheet> (SHEET_URL in
+  // build_site.py). no-cors means the reply can't be read, so a request that goes out counts as
+  // success and only a network failure rejects. With no URL set it resolves straight away.
+  var SHEET = document.body.getAttribute('data-sheet') || '';
+  function sendToSheet(fields) {
+    if (!SHEET) return Promise.resolve();
+    var body = new URLSearchParams();
+    Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });
+    body.append('page', location.pathname.split('/').pop() || 'index.html');
+    body.append('utm_source', utm.source || '');
+    body.append('utm_campaign', utm.campaign || '');
+    return fetch(SHEET, { method: 'POST', mode: 'no-cors', body: body });
+  }
 
   // ---------- lead popup (home page) ----------
   var pop = document.getElementById('lead-pop');
@@ -3630,25 +3684,19 @@ html.pop-open{overflow:hidden}
       if (msg) { err.textContent = msg; err.hidden = false; return; }
 
       var d = pop.dataset;
-      if (d.sheet) {
-        // Apps Script web app → "Leads" tab. no-cors means the reply can't be read, so a sent
-        // request counts as success and only a network failure is shown as an error.
-        var body = new URLSearchParams();
-        body.append('name', name); body.append('phone', phone); body.append('interest', interest);
-        body.append('page', location.pathname.split('/').pop() || 'index.html');
-        body.append('utm_source', utm.source || ''); body.append('utm_campaign', utm.campaign || '');
-        body.append('website', form.querySelector('#lp-website').value);   // honeypot
+      if (SHEET) {
+        // → "Leads" tab
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        fetch(d.sheet, { method: 'POST', mode: 'no-cors', body: body })
-          .then(done)
-          .catch(function () {
+        sendToSheet({ name: name, phone: phone, interest: interest,
+                      website: form.querySelector('#lp-website').value })   // honeypot
+          .then(done, function () {
             btn.disabled = false;
             err.textContent = 'Could not send — please check your connection and try again.';
             err.hidden = false;
           });
       } else {
-        // not connected to a Google Form yet: hand the enquiry over on WhatsApp instead
+        // no sheet configured: hand the enquiry over on WhatsApp instead
         var text = 'Hi AST, I would like to know about your AI courses.\nName: ' + name +
                    '\nMobile: ' + phone + '\nInterested in: ' + interest;
         window.open('https://wa.me/' + d.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
@@ -3750,17 +3798,54 @@ html.pop-open{overflow:hidden}
     });
   });
 
-  // ---------- webinar: WhatsApp message carries the chosen slot ----------
+  // ---------- webinar: reserve a seat (→ Leads tab), then WhatsApp carries name + slot ----------
   var wa = document.getElementById('wb-wa');
+  var reserve = document.getElementById('wb-reserve');
+  var held = { name: '', phone: '' };
+  function slotNow() { return (document.querySelector('input[name=wb-slot]:checked') || {}).value || ''; }
+  function setWa() {
+    if (!wa) return;
+    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+               'Slot: ' + slotNow() + ' IST\nName: ' + held.name +
+               (held.phone ? '\nMobile: ' + held.phone : '') + '\n(Payment screenshot attached)';
+    wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
+  }
   if (wa) {
-    var setWa = function () {
-      var slot = (document.querySelector('input[name=wb-slot]:checked') || {}).value || '';
-      var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
-                 'Slot: ' + slot + ' IST\nName: \n(Payment screenshot attached)';
-      wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
-    };
     document.querySelectorAll('input[name=wb-slot]').forEach(function (r) { r.addEventListener('change', setWa); });
     setWa();
+  }
+  if (reserve) {
+    var rErr = reserve.querySelector('.form-err'), rBtn = reserve.querySelector('button[type=submit]');
+    var step = document.getElementById('wb-reserve-step');
+    reserve.addEventListener('submit', function (e) {
+      e.preventDefault();
+      rErr.hidden = true;
+      var name = reserve.querySelector('#wr-name').value.trim(),
+          phone = reserve.querySelector('#wr-phone').value.trim();
+      var msg = !name ? 'Please enter your name.'
+        : !/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(phone) ? 'Please enter a valid 10-digit mobile number.' : '';
+      if (msg) { rErr.textContent = msg; rErr.hidden = false; return; }
+      rBtn.disabled = true;
+      sendToSheet({ form: 'webinar', name: name, phone: phone, slot: slotNow(),
+                    interest: 'Agentic & Generative AI webinar (₹499)',
+                    website: reserve.querySelector('[name=website]').value })   // honeypot
+        .then(function () {
+          held = { name: name, phone: phone };
+          setWa();
+          store('ast-lead-pop', 'done');   // they've given their number — no home-page popup later
+          step.querySelector('[data-held-name]').textContent = name.split(' ')[0];
+          step.querySelector('[data-held-slot]').textContent = slotNow();
+          reserve.hidden = true;
+          step.querySelector('.wb-held').hidden = false;
+          step.classList.add('is-held');
+          var pay = document.getElementById('webinar-pay');
+          if (pay && innerWidth < 941) pay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, function () {
+          rBtn.disabled = false;
+          rErr.textContent = 'Could not send — check your connection and try again. You can still pay and send the screenshot below.';
+          rErr.hidden = false;
+        });
+    });
   }
 
   // savings estimator — every figure derives from the visible inputs
