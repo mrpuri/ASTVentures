@@ -1,125 +1,604 @@
 <!--
   ============ WEBINAR CONFIG — edit these, then rebuild ============
-  Payment QR image  : assets/webinar/payment-qr.png   (drop the file in; a placeholder shows until then)
-  UPI ID            : data-upi on #webinar-pay below   (enables the one-tap "Pay with UPI app" button on phones)
-  Date / time       : the three <span data-wb="..."> values in the hero details box
-  WhatsApp number   : 97116 68999 — screenshots only, never payments
+  Payment QR    : assets/webinar/payment-qr.jpg (decodes to upi://pay?pa=9876000018@hdfc)
+  UPI ID        : data-upi on #webinar-pay — powers the one-tap "Pay with UPI app" button
+  Date & slots  : data-slots on #wb-countdown (ISO times, IST) + the slot chips/radios
+  WhatsApp      : 97116 68999 — screenshots only, never payments
+  Source        : "AST 30-Day AI Course: Master Reference (Dec 2026)". Items that PDF lists as
+                  still open (coach names, 1:1 session counts, mock-interview terms, refund and
+                  recording policy, NASSCOM option, competitor prices) are deliberately NOT stated.
   ====================================================================
 -->
-<section class="pagehero wb-hero">
-  <div class="wrap wb-hero-grid">
+
+<!-- ============ HERO (dark) ============ -->
+<section class="wb-hero2">
+  <div class="wrap wb-hero2-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span> Live online webinar</span>
-      <h1>Agentic &amp; Generative&nbsp;AI<br><span class="grad">Live Webinar</span></h1>
-      <p class="lead">A live session for students on how generative AI works, how AI agents plan and act on their own, and the skills employers now hire for. Join from your phone or laptop.</p>
-      <div class="wb-fee">
-        <span class="wb-price">&#8377;499</span>
-        <span class="wb-fee-note"><b>Fully adjustable</b> in your course fee &mdash; online or offline, whichever course you choose.</span>
+      <span class="wb-pill"><span class="wb-live"></span> Live webinar &middot; Sat 12 Dec 2026</span>
+      <h1>Learn AI by <span class="wb-hl">building&nbsp;it</span>.<br>Then explain it in any interview.</h1>
+      <p class="wb-hero2-lead">A live webinar on <b>Agentic &amp; Generative AI</b> for BTech and BCA students &mdash; what AI agents really are, a live build, and the 30-day course that turns it into four deployed projects.</p>
+
+      <div class="wb-slots" role="group" aria-label="Choose a slot">
+        <span class="wb-slot"><b>12:00 PM</b> IST</span>
+        <span class="wb-slot-or">or</span>
+        <span class="wb-slot"><b>8:00 PM</b> IST</span>
       </div>
-      <div class="btn-row" style="margin-top:24px">
-        <a class="btn btn-primary" href="#book">Pay &#8377;499 &amp; book your seat <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-ghost" href="#learn">What you'll learn</a>
+
+      <div class="wb-hero2-cta">
+        <a class="btn btn-mint" href="#book">Book my seat &mdash; &#8377;499 <span class="arrow">&rarr;</span></a>
+        <span class="wb-credit">{{icon:shield}}<span><b>&#8377;499 credited in full</b> to your course fee</span></span>
+      </div>
+
+      <div class="wb-count" id="wb-countdown" data-slots="2026-12-12T12:00:00+05:30,2026-12-12T20:00:00+05:30" aria-live="polite">
+        <span class="wb-count-label">Next slot starts in</span>
+        <span class="wb-count-cells">
+          <span><b data-cd="d">--</b>days</span><span><b data-cd="h">--</b>hrs</span><span><b data-cd="m">--</b>min</span><span><b data-cd="s">--</b>sec</span>
+        </span>
       </div>
     </div>
-    <div class="wb-details reveal">
-      <h4>Webinar details</h4>
-      <div class="row"><span class="k">Topic</span><span class="v">Agentic &amp; Generative AI</span></div>
-      <div class="row"><span class="k">Format</span><span class="v">Live, online</span></div>
-      <!-- TODO: set the date, time and duration -->
-      <div class="row"><span class="k">Date</span><span class="v" data-wb="date">To be announced</span></div>
-      <div class="row"><span class="k">Time</span><span class="v" data-wb="time">To be announced</span></div>
-      <div class="row"><span class="k">Fee</span><span class="v">&#8377;499 &middot; adjustable in course fee</span></div>
-      <div class="row"><span class="k">Joining link</span><span class="v">Sent on WhatsApp after booking</span></div>
+
+    <!-- interactive "terminal": what an AI agent does — the same build students do in Track A -->
+    <div class="term reveal" data-term>
+      <div class="term-bar"><span></span><span></span><span></span><em>ast-agent &middot; campus-helper.run</em></div>
+      <div class="term-body" aria-live="polite">
+        <p class="term-q">$ <span data-term-cmd>/ask</span></p>
+        <div data-term-out></div>
+      </div>
+      <p class="term-hint"><span class="wb-live"></span> Tap a step &middot; this is the agent you build in week 3</p>
+      <div class="term-keys">
+        <button type="button" data-step="0" class="on">/ask</button>
+        <button type="button" data-step="1">/retrieve</button>
+        <button type="button" data-step="2">/tool</button>
+        <button type="button" data-step="3">/answer</button>
+        <button type="button" data-step="4">/approve</button>
+        <button type="button" data-step="5">/deploy</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ BOOKING STEPS ============ -->
-<section class="section anchor" id="book">
+<!-- ============ PROOF STRIP ============ -->
+<section class="wb-strip">
+  <div class="wrap wb-strip-in">
+    <span class="wb-strip-k">Led by Dr. Harman Puri</span>
+    <ul>
+      <li>TEDx speaker</li>
+      <li>Author, <i>Why Blockchain</i></li>
+      <li>Launched the NASSCOM metaverse report</li>
+      <li>Builds AI &amp; blockchain solutions for Fortune 500 companies</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EVOLUTION ============ -->
+<section class="section">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Book your seat</span>
-      <h2>Three steps, two minutes</h2>
+      <span class="eyebrow"><span class="dot"></span> Where students are with AI</span>
+      <h2>Three ways students use AI.<br>Only one gets you hired.</h2>
+    </div>
+    <div class="evo" style="margin-top:46px">
+      <div class="evo-card reveal">
+        <span class="evo-tag">Stage 1</span>
+        <h3>The copy-paster</h3>
+        <p>Asks ChatGPT, pastes the answer, submits. Fast &mdash; until someone asks how it works.</p>
+        <div class="evo-bar"><span style="width:95%" class="evo-ai"></span></div>
+        <div class="evo-legend"><span>AI does it</span><b>you can't explain it</b></div>
+      </div>
+      <div class="evo-card reveal">
+        <span class="evo-tag">Stage 2</span>
+        <h3>The prompt user</h3>
+        <p>Better prompts, better answers. Still using someone else's app &mdash; nothing of your own to show.</p>
+        <div class="evo-bar"><span style="width:60%" class="evo-ai"></span><span style="width:40%" class="evo-you"></span></div>
+        <div class="evo-legend"><span>AI + you</span><b>nothing you built</b></div>
+      </div>
+      <div class="evo-card evo-card--win reveal">
+        <span class="evo-tag">Stage 3 &middot; where this course takes you</span>
+        <h3>The AI builder</h3>
+        <p>Builds agents that read documents, use tools and act &mdash; deploys them &mdash; and can defend every decision.</p>
+        <div class="evo-bar"><span style="width:100%" class="evo-build"></span></div>
+        <div class="evo-legend"><span>you direct, AI executes</span><b>4 live projects to show</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICEBERG ============ -->
+<section class="section wb-dark">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Build it, then explain it</span>
+        <h2>Interviewers don't ask what AI is.<br>They ask what you built.</h2>
+        <p class="lead">Definitions and certificates are the tip everyone can see. What gets you through an interview is underneath: projects that run, code on GitHub, and the judgement to explain why you built it that way.</p>
+        <p class="lead">That's what the course is made of. Every class ends with code pushed to GitHub.</p>
+      </div>
+      <div class="reveal">
+        <svg class="iceberg" viewBox="0 0 420 430" role="img" aria-labelledby="ice-t">
+          <title id="ice-t">Iceberg: definitions and certificates above the water; projects, GitHub, RAG, agents, deployment and a defended demo below</title>
+          <defs>
+            <linearGradient id="ice-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#B9D3FA"/></linearGradient>
+            <linearGradient id="ice-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B86F7" stop-opacity=".6"/><stop offset="1" stop-color="#123A8F" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="ice-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6FEB" stop-opacity=".22"/><stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect x="0" y="118" width="420" height="312" fill="url(#ice-water)"/>
+          <g transform="translate(64 0)">
+            <path d="M150 118 L188 52 L214 70 L236 34 L276 118 Z" fill="url(#ice-top)"/>
+            <path d="M150 118 L276 118 L332 214 L318 318 L252 396 L170 404 L104 330 L92 214 Z" fill="url(#ice-deep)"/>
+            <g class="ice-list">
+              <text x="212" y="182" text-anchor="middle">deployed projects</text>
+              <text x="212" y="214" text-anchor="middle">GitHub, 25+ commits</text>
+              <text x="212" y="246" text-anchor="middle">RAG &amp; evaluation</text>
+              <text x="212" y="278" text-anchor="middle">agents &amp; tools</text>
+              <text x="212" y="310" text-anchor="middle">deployment</text>
+              <text x="212" y="342" text-anchor="middle">a demo you can defend</text>
+            </g>
+          </g>
+          <path d="M0 118 Q35 110 70 118 T140 118 T210 118 T280 118 T350 118 T420 118" stroke="#6EE7B7" stroke-width="2" fill="none"/>
+          <text x="8" y="44" class="ice-n">15%</text>
+          <text x="8" y="66" class="ice-s">what everyone sees</text>
+          <text x="8" y="86" class="ice-s ice-s--dim">definitions, certificates</text>
+          <text x="8" y="160" class="ice-n ice-n--deep">85%</text>
+          <text x="8" y="182" class="ice-s">what interviews</text>
+          <text x="8" y="200" class="ice-s">actually test</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE WEBINAR ============ -->
+<section class="section anchor" id="webinar">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> The webinar &middot; &#8377;499</span>
+        <h2>What happens on 12 December</h2>
+        <p class="lead">One live session, two slots &mdash; pick the one that suits you. Join from a phone or a laptop; no prior AI knowledge needed.</p>
+        <ol class="agenda">
+          <li><b>What AI is, and what the course builds</b><span>with one live demo</span></li>
+          <li><b>Which track suits you</b><span>Generative &amp; Agentic AI, or Full Stack with AI</span></li>
+          <li><b>How the support works</b><span>interview support, 1:1 coaching and the Discord community</span></li>
+          <li><b>Fees, the &#8377;499 credit and how to enrol</b></li>
+          <li><b>Open Q&amp;A</b><span>ask anything</span></li>
+        </ol>
+      </div>
+      <div class="slots2 reveal">
+        <div class="slot2">
+          <span class="slot2-ic">&#9728;&#65039;</span>
+          <div><b>Afternoon slot</b><span>Sat 12 Dec &middot; 12:00 PM IST</span></div>
+        </div>
+        <div class="slot2">
+          <span class="slot2-ic">&#127769;</span>
+          <div><b>Evening slot</b><span>Sat 12 Dec &middot; 8:00 PM IST</span></div>
+        </div>
+        <div class="slot2 slot2--fee">
+          <span class="slot2-ic">&#8377;</span>
+          <div><b>&#8377;499 to join</b><span>credited in full when you enrol in the online or offline course</span></div>
+        </div>
+        <a class="btn btn-primary" href="#book" style="width:100%">Book my slot <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSE AT A GLANCE ============ -->
+<section class="section section--sky-solid anchor" id="course">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> After the webinar</span>
+      <h2>The AST 30-Day AI Course</h2>
+      <p class="lead">A project-first crash course in AI for BTech (any branch) and BCA students, any year. It keeps one rhythm all month: learn, build, ship, review.</p>
     </div>
 
-    <div class="wb-steps" style="margin-top:44px">
-      <!-- Step 1 — pay -->
-      <div class="wb-step reveal" id="webinar-pay" data-upi="" data-payee="AST Ventures" data-amount="499">
-        <span class="wb-n">1</span>
-        <h3>Scan &amp; pay &#8377;499</h3>
-        <p>Scan the QR code with any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
-        <div class="wb-qr">
-          <span class="wb-qr-img" data-label="Payment QR">
-            <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code for AST Ventures — ₹499" loading="lazy">
-          </span>
-          <p class="wb-upi" hidden>UPI ID: <b data-upi-text></b></p>
-        </div>
-        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
-        <p class="wb-tip">On your phone? Take a screenshot of the QR, then open your UPI app and choose <em>Scan from gallery</em>.</p>
-      </div>
+    <div class="kpis reveal" style="margin-top:40px">
+      <div class="kpi"><b>30</b><span>days, starting on a Monday</span></div>
+      <div class="kpi"><b>60</b><span>hours in total</span></div>
+      <div class="kpi"><b>22</b><span>live 2-hour classes</span></div>
+      <div class="kpi"><b>4</b><span>deployed projects</span></div>
+      <div class="kpi"><b>25+</b><span>GitHub commits</span></div>
+    </div>
 
-      <!-- Step 2 — send screenshot -->
-      <div class="wb-step reveal">
-        <span class="wb-n">2</span>
-        <h3>Send the screenshot on WhatsApp</h3>
-        <p>Send your payment screenshot, with your name, to <b class="nowrap">+91 97116 68999</b>.</p>
-        <a class="btn btn-wa btn-sm" href="https://wa.me/919711668999?text=Hi%2C%20I%27ve%20paid%20%E2%82%B9499%20for%20the%20Agentic%20%26%20Generative%20AI%20webinar.%20Sending%20my%20payment%20screenshot.%0AName%3A%20" target="_blank" rel="noopener">{{icon:chat}}Send screenshot on WhatsApp</a>
-        <div class="wb-warn" role="note">
-          <b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only by scanning the QR code in step 1.
+    <div class="glance" style="margin-top:26px">
+      <!-- 60-hour donut -->
+      <div class="glance-card reveal">
+        <h3>Where the 60 hours go</h3>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="44 hours live classes, 6 hours Saturday labs, 10 hours project work">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#E4EEFC" stroke-width="16"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#1F6FEB" stroke-width="16" stroke-dasharray="211.95 289.03" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#12A05F" stroke-width="16" stroke-dasharray="28.90 289.03" stroke-dashoffset="-211.95" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="16" stroke-dasharray="48.17 289.03" stroke-dashoffset="-240.85" transform="rotate(-90 60 60)"/>
+            <text x="60" y="57" text-anchor="middle" class="donut-n">60</text>
+            <text x="60" y="72" text-anchor="middle" class="donut-l">hours</text>
+          </svg>
+          <ul class="donut-key">
+            <li><i style="background:#1F6FEB"></i><b>44 h</b> live classes <span>22 &times; 2 h</span></li>
+            <li><i style="background:#12A05F"></i><b>6 h</b> Saturday labs <span>2 &times; 3 h, with mentors</span></li>
+            <li><i style="background:#F59E0B"></i><b>10 h</b> guided project work <span>3 projects</span></li>
+          </ul>
         </div>
       </div>
-
-      <!-- Step 3 — confirmed -->
-      <div class="wb-step reveal">
-        <span class="wb-n">3</span>
-        <h3>Get your seat confirmed</h3>
-        <p>Once we've checked your payment, we confirm your seat and send the joining link on WhatsApp.</p>
-        <ul class="checklist" style="margin-top:14px">
-          <li>Seat confirmation</li>
-          <li>Joining link before the session</li>
-          <li>Your &#8377;499 noted against your course fee</li>
+      <!-- inside a class -->
+      <div class="glance-card reveal">
+        <h3>Inside every 2-hour class</h3>
+        <div class="cls-bar" role="img" aria-label="10 minute standup, 35 minute concept and demo, 55 minute guided lab, 15 minute ship and show, 5 minute exit ticket">
+          <span style="flex:10;background:#93B9F7" title="Standup"></span>
+          <span style="flex:35;background:#3B86F7" title="Concept + live demo"></span>
+          <span style="flex:55;background:#123A8F" title="Guided lab"></span>
+          <span style="flex:15;background:#12A05F" title="Ship &amp; show"></span>
+          <span style="flex:5;background:#F59E0B" title="Exit ticket"></span>
+        </div>
+        <ul class="cls-key">
+          <li><i style="background:#93B9F7"></i><b>10 min</b> standup</li>
+          <li><i style="background:#3B86F7"></i><b>35 min</b> concept, with one live demo</li>
+          <li><i style="background:#123A8F"></i><b>55 min</b> guided lab, in pairs</li>
+          <li><i style="background:#12A05F"></i><b>15 min</b> ship &amp; show &mdash; code pushed to GitHub</li>
+          <li><i style="background:#F59E0B"></i><b>5 min</b> exit ticket + a 10-minute pre-read</li>
         </ul>
       </div>
     </div>
+
+    <!-- 30-day timeline -->
+    <div class="tl reveal" style="margin-top:26px">
+      <h3>Your 30 days</h3>
+      <ol class="tl-track">
+        <li><span class="tl-w">Week 1</span><b>Classes 1&ndash;5</b><em>Project 1 on the weekend</em></li>
+        <li><span class="tl-w">Week 2</span><b>Classes 6&ndash;10</b><em class="tl-lab">Build Lab 1 &middot; Sat, Day 13</em></li>
+        <li><span class="tl-w">Week 3</span><b>Classes 11&ndash;15</b><em>Project 2 on the weekend</em></li>
+        <li><span class="tl-w">Week 4</span><b>Classes 16&ndash;20</b><em class="tl-lab">Capstone Lab &middot; Sat, Day 27</em></li>
+        <li class="tl-end"><span class="tl-w">Days 29&ndash;30</span><b>Harden &amp; prepare</b><em class="tl-demo">&#127942; Demo Day</em></li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<!-- ============ WHAT YOU'LL LEARN ============ -->
-<section class="section section--sky-solid anchor" id="learn">
+<!-- ============ TRACKS + CURRICULUM ============ -->
+<section class="section anchor" id="curriculum">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> What you'll learn</span>
-      <h2>From using AI to building with it</h2>
-      <p class="lead">No coding or maths background needed. You'll see real tools working live, not slides about them.</p>
+      <span class="eyebrow"><span class="dot"></span> Two tracks &middot; the full curriculum</span>
+      <h2>Pick your track</h2>
+      <p class="lead">Same 30 days, same rhythm, different things you build. Not sure which? That's what the webinar is for.</p>
     </div>
-    <div class="grid g3" style="margin-top:44px">
-      <div class="card reveal">{{icon:spark}}<h3>Generative AI, explained</h3><p>What large language models actually do, where they're strong, and where they get things wrong.</p></div>
-      <div class="card reveal">{{icon:chat}}<h3>Prompting that works</h3><p>How to get reliable, useful output &mdash; for study, projects and work &mdash; instead of generic answers.</p></div>
-      <div class="card reveal">{{icon:network}}<h3>Agentic AI</h3><p>AI agents that plan, use tools and complete multi-step tasks on their own &mdash; the biggest shift happening right now.</p></div>
-      <div class="card reveal">{{icon:chip}}<h3>Live demos</h3><p>Watch an AI agent take on a real task end to end, and see what it takes to build one.</p></div>
-      <div class="card reveal">{{icon:growth}}<h3>Careers in AI</h3><p>The roles opening up, the skills employers are hiring for, and how students in Punjab can get there.</p></div>
-      <div class="card reveal">{{icon:book}}<h3>Your next step</h3><p>How the online and offline courses continue from here &mdash; and how your &#8377;499 counts towards them.</p></div>
+
+    <div class="tabs reveal" data-tabs style="margin-top:36px">
+      <div class="tab-list" role="tablist">
+        <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" type="button"><span>Track A</span>Generative &amp; Agentic AI</button>
+        <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" type="button" tabindex="-1"><span>Track B</span>Full Stack with AI</button>
+      </div>
+
+      <!-- Track A -->
+      <div class="tab-panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+        <div class="track-head">
+          <p class="track-pitch">From a first API call to a deployed AI agent that reads documents, uses tools and acts.</p>
+          <p class="track-pre"><b>You need:</b> any programming language &mdash; C is enough. Python is taught from Class 1.</p>
+          <div class="chips"><span>Python</span><span>Gemini / OpenAI / Claude APIs</span><span>LangChain</span><span>ChromaDB</span><span>LangGraph</span><span>CrewAI</span><span>MCP</span><span>Streamlit</span><span>FastAPI</span></div>
+        </div>
+        <div class="acc">
+          <details open><summary><span class="acc-w">Week 1</span>LLMs, Python and prompting<span class="acc-n">5 classes + Project 1</span></summary>
+            <ol class="acc-list">
+              <li><b>How LLMs work</b><span>Same prompt on 3 models, temperature sweep</span></li>
+              <li><b>Python for AI</b><span>Command-line chatbot on the Gemini API</span></li>
+              <li><b>Prompt engineering</b><span>Prompt test sheet, 10 variants scored</span></li>
+              <li><b>Structured outputs</b><span>Resume-to-JSON extractor</span></li>
+              <li><b>Tools and memory</b><span>Bot with calculator, weather and SQL tools</span></li>
+              <li class="acc-proj"><b>Project 1 &middot; Campus Helpdesk Bot</b><span>Solo, 2 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 2</span>Embeddings and RAG<span class="acc-n">5 classes + Build Lab 1</span></summary>
+            <ol class="acc-list" start="6">
+              <li><b>Embeddings</b><span>Embed 50 sentences, find nearest neighbours</span></li>
+              <li><b>Chunking and vector DBs</b><span>Ingest the college syllabus PDFs (ChromaDB)</span></li>
+              <li><b>The RAG pipeline</b><span>Manual RAG, then a syllabus Q&amp;A bot (LangChain)</span></li>
+              <li><b>Better retrieval</b><span>Before/after hit-rate comparison</span></li>
+              <li><b>Evaluating RAG</b><span>20-question eval report (Ragas)</span></li>
+              <li class="acc-lab"><b>Build Lab 1 &middot; Ask My Notes</b><span>Upload PDFs, get cited answers, live link</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 3</span>AI agents<span class="acc-n">5 classes + Project 2</span></summary>
+            <ol class="acc-list" start="11">
+              <li><b>What an agent is</b><span>ReAct loop in plain Python</span></li>
+              <li><b>LangGraph</b><span>Research agent: search, summarise, verify</span></li>
+              <li><b>Human-in-the-loop</b><span>Email agent that stops for approval</span></li>
+              <li><b>Model Context Protocol</b><span>MCP server for the class timetable</span></li>
+              <li><b>Multi-agent teams</b><span>Researcher, writer and editor agents (CrewAI)</span></li>
+              <li class="acc-proj"><b>Project 2 &middot; Placement Prep Agent</b><span>Solo or pair, 3 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 4</span>Production: safety, cost, deployment<span class="acc-n">5 classes + Capstone Lab</span></summary>
+            <ol class="acc-list" start="16">
+              <li><b>Guardrails and safety</b><span>Add guards to your agent</span></li>
+              <li><b>Observability and cost</b><span>Cut cost per run by 30%, with evidence</span></li>
+              <li><b>Open models</b><span>Swap your app to a local model (Hugging Face, Ollama)</span></li>
+              <li><b>Deployment</b><span>Agent deployed with a public URL (FastAPI, Docker)</span></li>
+              <li><b>Capstone kickoff</b><span>Architecture one-pager signed off</span></li>
+              <li class="acc-lab"><b>Capstone Lab</b><span>End-to-end capstone demo deployed</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Days 29&ndash;30</span>Harden and Demo Day<span class="acc-n">Class 21 + Demo Day</span></summary>
+            <ol class="acc-list" start="21">
+              <li><b>Harden and prepare</b><span>Eval report v2, red-team another team, mock interviews</span></li>
+              <li class="acc-demo"><b>Demo Day</b><span>7-minute demo + 3-minute Q&amp;A before a panel</span></li>
+            </ol></details>
+        </div>
+      </div>
+
+      <!-- Track B -->
+      <div class="tab-panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+        <div class="track-head">
+          <p class="track-pitch">Build and deploy a real web app with login, a database and AI features &mdash; coding with AI tools the way working developers do.</p>
+          <p class="track-pre"><b>You need:</b> basic programming in any language. No web experience needed.</p>
+          <div class="chips"><span>HTML &amp; CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>PostgreSQL (Supabase)</span><span>Prisma</span><span>Auth</span><span>Vercel AI SDK</span><span>pgvector</span></div>
+        </div>
+        <div class="acc">
+          <details open><summary><span class="acc-w">Week 1</span>The web, JavaScript and AI assistants<span class="acc-n">5 classes + Project 1</span></summary>
+            <ol class="acc-list">
+              <li><b>How the web works; semantic HTML; Git</b><span>Profile page, first commit</span></li>
+              <li><b>CSS and responsive design</b><span>Responsive college-event page</span></li>
+              <li><b>JavaScript essentials</b><span>Vanilla-JS to-do list</span></li>
+              <li><b>DOM, events and APIs</b><span>Weather app on a public API</span></li>
+              <li><b>Coding with AI assistants</b><span>Quiz app with Copilot; fix 3 planted bugs without AI</span></li>
+              <li class="acc-proj"><b>Project 1 &middot; Portfolio Website</b><span>Solo, 2 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 2</span>TypeScript, React and Next.js<span class="acc-n">5 classes + Build Lab 1</span></summary>
+            <ol class="acc-list" start="6">
+              <li><b>TypeScript essentials</b><span>Typed expense calculator</span></li>
+              <li><b>React core</b><span>Movie search app with loading and error states</span></li>
+              <li><b>React patterns and UI</b><span>Task manager UI (React Hook Form, Zod, Tailwind, shadcn/ui)</span></li>
+              <li><b>Next.js App Router</b><span>Multi-page blog</span></li>
+              <li><b>Next.js on the server</b><span>Contact form through an API route</span></li>
+              <li class="acc-lab"><b>Build Lab 1 &middot; Campus Marketplace</b><span>Front end, live on Vercel</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 3</span>Databases, APIs and auth<span class="acc-n">5 classes + Project 2</span></summary>
+            <ol class="acc-list" start="11">
+              <li><b>SQL and PostgreSQL</b><span>Marketplace schema and 10 queries (Supabase)</span></li>
+              <li><b>Prisma ORM</b><span>Marketplace reading and writing Postgres</span></li>
+              <li><b>REST API design</b><span>Book API with automated tests</span></li>
+              <li><b>Authentication and security</b><span>Login, sign-up, protected routes</span></li>
+              <li><b>Files, secrets and caching</b><span>Image upload for listings</span></li>
+              <li class="acc-proj"><b>Project 2 &middot; Full-stack Campus Marketplace</b><span>Solo or pair, 3 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 4</span>AI inside the app, and shipping<span class="acc-n">5 classes + Capstone Lab</span></summary>
+            <ol class="acc-list" start="16">
+              <li><b>LLMs inside an app</b><span>AI description writer and chat helper</span></li>
+              <li><b>RAG in a web app</b><span>Smart search over listings (pgvector)</span></li>
+              <li><b>Tool calling in the app</b><span>Shopping assistant that runs real database queries</span></li>
+              <li><b>Shipping</b><span>CI pipeline green on every push (GitHub Actions)</span></li>
+              <li><b>Capstone kickoff</b><span>Architecture one-pager signed off</span></li>
+              <li class="acc-lab"><b>Capstone Lab</b><span>End-to-end capstone demo deployed</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Days 29&ndash;30</span>Harden and Demo Day<span class="acc-n">Class 21 + Demo Day</span></summary>
+            <ol class="acc-list" start="21">
+              <li><b>Harden and prepare</b><span>Final release tagged; resume and GitHub review</span></li>
+              <li class="acc-demo"><b>Demo Day</b><span>7-minute demo + 3-minute Q&amp;A before a panel</span></li>
+            </ol></details>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FEE + COURSES ============ -->
+<!-- ============ CAPSTONES ============ -->
+<section class="section section--sky">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> The capstone</span>
+      <h2>Solve a real problem, for a real user</h2>
+      <p class="lead">In teams of three &mdash; at least one junior and one senior &mdash; you build, deploy and defend a product on Demo Day. Some of the themes:</p>
+    </div>
+    <div class="themes reveal" style="margin-top:36px">
+      <span class="theme">&#127806; Punjabi / Hindi crop-advisory bot</span>
+      <span class="theme">&#127891; Admissions helpdesk agent</span>
+      <span class="theme">&#129534; MSME invoice &amp; GST helper</span>
+      <span class="theme">&#9878;&#65039; Legal-aid FAQ agent</span>
+      <span class="theme">&#128188; Placement-cell assistant</span>
+      <span class="theme">&#127968; Hostel complaint tracker with AI triage</span>
+      <span class="theme">&#128200; Mandi price board with AI summaries</span>
+      <span class="theme">&#129309; Alumni mentoring platform</span>
+      <span class="theme">&#127973; Clinic booking with an AI FAQ</span>
+      <span class="theme">&#127915; Fest ticketing</span>
+      <span class="theme theme--own">&#10024; &hellip;or your own problem, with a real user</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Every year, one cohort</span>
+      <h2>Built for first-years and final-years alike</h2>
+      <p class="lead">Everyone follows the same 30 days. What changes is the lab tier you aim for and your role in the capstone team.</p>
+    </div>
+    <div class="tiers reveal" style="margin-top:36px">
+      <div class="tier-key">
+        <span><i class="t-core"></i><b>Core</b> what every student ships</span>
+        <span><i class="t-plus"></i><b>Plus</b> adds one real-world feature</span>
+        <span><i class="t-pro"></i><b>Pro</b> adds tests, evals, cost or security</span>
+      </div>
+      <div class="years">
+        <div class="year"><b>1st year</b><span>C or basic Python</span><em>6-hour bridge pack before Class 1, paired with a senior in labs</em><i class="t-core">Core</i></div>
+        <div class="year"><b>2nd year</b><span>Some programming, DSA in progress</span><em>Standard track</em><i class="t-plus">Core &rarr; Plus</i></div>
+        <div class="year"><b>3rd year</b><span>Has built projects</span><em>Plus labs and extras: hybrid retrieval, Docker, CI</em><i class="t-plus">Plus / Pro</i></div>
+        <div class="year"><b>Final year</b><span>Placement season</span><em>Pro labs, leads a capstone team, extra mock interviews</em><i class="t-pro">Pro</i></div>
+        <div class="year"><b>BCA / non-CS</b><span>Varies</span><em>Same bridge pack and diagnostic as 1st years</em><i class="t-plus">Core &rarr; Plus</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="section wb-dark">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Not a video course</span>
+      <h2>A person who answers</h2>
+      <p class="lead">Beyond the 60 hours, you get the things a self-paced video course can't give you.</p>
+    </div>
+    <div class="grid g4" style="margin-top:44px">
+      <div class="sup reveal">{{icon:chat}}<h3>Interview support</h3><p>Coaching so you answer AI questions from your own project experience, not memorised definitions.</p></div>
+      <div class="sup reveal">{{icon:clock}}<h3>1:1 coaching</h3><p>Book a slot on a dedicated calendar link and get guidance on what you're stuck on.</p></div>
+      <div class="sup reveal">{{icon:teacher}}<h3>Mentors who build</h3><p>Coaches are industry professionals building products themselves &mdash; not just teaching about it.</p></div>
+      <div class="sup reveal">{{icon:network}}<h3>Lifetime project support</h3><p>A Discord community to keep building better projects and ask for guidance, long after Demo Day.</p></div>
+    </div>
+    <div class="ratio reveal">
+      <span><b>30&ndash;40</b> students per batch</span>
+      <span><b>1 trainer + 1 TA</b> for every 20 students</span>
+      <span><b>Same ratios</b> online and offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSESSMENT ============ -->
 <section class="section">
   <div class="wrap">
     <div class="split">
       <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span> Your &#8377;499 isn't spent</span>
-        <h2>It counts towards your course.</h2>
-        <p class="lead">If you join an AST course after the webinar, the full &#8377;499 is adjusted in your course fee &mdash; whichever format you pick.</p>
-        <div class="wb-formats">
-          <div class="wb-format">{{icon:globe}}<div><b>Online course</b><span>Learn live from anywhere.</span></div></div>
-          <div class="wb-format">{{icon:school}}<div><b>Offline course</b><span>Classroom batches at our Morinda centre.</span></div></div>
+        <span class="eyebrow"><span class="dot"></span> Assessment &amp; certificate</span>
+        <h2>No written exam. Every mark is shipped work.</h2>
+        <p class="lead">100 marks, all earned from things you built and deployed &mdash; including Demo Day, where you name your design's own weaknesses honestly.</p>
+        <div class="certs">
+          <div class="cert cert--d"><b>Distinction</b><span>90+ marks</span></div>
+          <div class="cert cert--m"><b>Merit</b><span>75&ndash;89 marks</span></div>
+          <div class="cert cert--c"><b>Completion</b><span>60&ndash;74 marks, capstone deployed, 80% attendance</span></div>
         </div>
       </div>
-      <div class="media-box reveal">
-        <h3 style="margin-bottom:6px">Offline centre</h3>
-        <p class="wb-address">SCO 67, Opp. Darpan Enclave,<br>Near Morinda &ndash; Chunni Bypass,<br>Morinda (Ropar), Punjab</p>
-        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener">Open in Google Maps <span class="arrow">&rarr;</span></a>
+      <div class="marks reveal">
+        <h3>How the 100 marks split</h3>
+        <div class="mk"><span>Daily labs &mdash; one commit per class</span><b>20</b><i style="width:100%"></i></div>
+        <div class="mk"><span>Projects 1 and 2</span><b>20</b><i style="width:100%"></i></div>
+        <div class="mk"><span>Capstone product</span><b>15</b><i style="width:75%"></i></div>
+        <div class="mk"><span>Exit tickets &amp; participation</span><b>15</b><i style="width:75%"></i></div>
+        <div class="mk"><span>Build Lab 1 project</span><b>10</b><i style="width:50%"></i></div>
+        <div class="mk"><span>Capstone engineering</span><b>10</b><i style="width:50%"></i></div>
+        <div class="mk"><span>Demo Day defence</span><b>10</b><i style="width:50%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section--sky-solid anchor" id="pricing">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Fees</span>
+      <h2>Start with &#8377;499. It counts towards your course.</h2>
+      <p class="lead">Everyone enters through the webinar. If you enrol, the full &#8377;499 is credited against your course fee.</p>
+    </div>
+    <div class="prices" style="margin-top:44px">
+      <div class="price price--entry reveal">
+        <span class="price-tag">Step 1 &middot; everyone</span>
+        <h3>Live webinar</h3>
+        <div class="price-n">&#8377;499</div>
+        <p class="price-sub">12 Dec &middot; 12 PM or 8 PM IST</p>
+        <ul class="checklist">
+          <li>Live demo of what the course builds</li>
+          <li>Which track suits you</li>
+          <li>Open Q&amp;A</li>
+          <li>&#8377;499 credited to your course fee</li>
+        </ul>
+        <a class="btn btn-primary" href="#book" style="width:100%">Book my seat <span class="arrow">&rarr;</span></a>
+      </div>
+      <div class="price reveal">
+        <span class="price-tag">Step 2 &middot; online batch</span>
+        <h3>30-Day AI Course &mdash; Online</h3>
+        <div class="price-n">&#8377;7,999</div>
+        <p class="price-sub"><b>&#8377;7,500</b> after your &#8377;499 webinar credit</p>
+        <ul class="checklist">
+          <li>Your choice of Track A or Track B</li>
+          <li>4 deployed projects + Demo Day</li>
+          <li>Interview support &amp; 1:1 coaching link</li>
+          <li>Lifetime Discord project support</li>
+          <li>Join from your own device</li>
+        </ul>
+      </div>
+      <div class="price reveal">
+        <span class="price-tag">Step 2 &middot; offline batch</span>
+        <h3>30-Day AI Course &mdash; Offline</h3>
+        <div class="price-n">&#8377;13,500</div>
+        <p class="price-sub"><b>&#8377;13,001</b> after your &#8377;499 webinar credit</p>
+        <ul class="checklist">
+          <li>Everything in the online batch</li>
+          <li>In-person labs at our Morinda centre</li>
+          <li>Mentor clinics on campus</li>
+          <li>Personal attention, in the room</li>
+        </ul>
+        <a class="price-map" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener">{{icon:globe}}SCO 67, Opp. Darpan Enclave, Near Morinda&ndash;Chunni Bypass, Morinda (Ropar)</a>
+      </div>
+    </div>
+    <p class="price-next reveal">Want to go deeper afterwards? The course leads into AST's 4-month <b>Generative &amp; Agentic AI</b> and <b>Full Stack Development with AI</b> programmes.</p>
+  </div>
+</section>
+
+<!-- ============ SPEAKER ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="speaker reveal">
+      <div class="speaker-photo">
+        <!-- Drop a square headshot at assets/people/harman-puri.jpg — the initials show until then -->
+        <span class="person-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harman Puri" loading="lazy"></span>
+      </div>
+      <div class="speaker-body">
+        <span class="eyebrow"><span class="dot"></span> Your webinar host</span>
+        <h2>Dr. Harman Puri</h2>
+        <p class="lead">TEDx speaker and thought leader who builds AI and blockchain solutions for Fortune 500 companies &mdash; and teaches students to do the same.</p>
+        <div class="creds">
+          <span>&#127908; TEDx speaker</span>
+          <span>&#128214; Author, <i>Why Blockchain</i></span>
+          <span>&#128202; Launched the NASSCOM metaverse report</span>
+          <span>&#128250; Featured on 3.0 TV</span>
+          <span>&#127897;&#65039; Podcast host</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="wb-photo reveal">
+      <img src="assets/sessions/gulzar-ggi.jpg" alt="AST Ventures session at Gulzar Group of Institutes" loading="lazy" width="1100" height="1100">
+      <figcaption><b>From a recent session</b> &mdash; AI careers and the NASSCOM FutureSkills platform, with students at Gulzar Group of Institutes. AST has signed an MOU with DAV University, runs programs at DAVIET and Sant Baba Bhag Singh University, is training 100 teachers from 19 Chief Khalsa Diwan schools, and has taught at Atria University, NIT Patna, NIFT Panchkula, GNA University and LPU.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ BOOK ============ -->
+<section class="section wb-dark anchor" id="book">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Book your seat</span>
+      <h2>Three steps, two minutes</h2>
+    </div>
+
+    <div class="wb-steps" style="margin-top:44px">
+      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+        <span class="wb-n">1</span>
+        <h3>Scan &amp; pay &#8377;499</h3>
+        <p>Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
+        <div class="wb-qr">
+          <span class="wb-qr-img" data-label="Payment QR">
+            <img src="assets/webinar/payment-qr.jpg" alt="UPI payment QR code — UPI ID 9876000018@hdfc" loading="lazy">
+          </span>
+        </div>
+        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
+        <p class="wb-tip">On your phone? Tap the button above, or screenshot the QR and use <em>Scan from gallery</em> in your UPI app. Check the amount is <b>&#8377;499</b> before you pay.</p>
+      </div>
+
+      <div class="wb-step reveal">
+        <span class="wb-n">2</span>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Pick your slot, then send your payment screenshot and name to <b class="nowrap">+91 97116 68999</b>.</p>
+        <div class="slot-pick" role="radiogroup" aria-label="Your slot">
+          <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
+          <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
+        </div>
+        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener">{{icon:chat}}Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 1.</div>
+      </div>
+
+      <div class="wb-step reveal">
+        <span class="wb-n">3</span>
+        <h3>You're in</h3>
+        <p>Once your payment is checked, we confirm your seat and send the joining link on WhatsApp.</p>
+        <ul class="checklist" style="margin-top:14px">
+          <li>Seat confirmed for your slot</li>
+          <li>Joining link before the session</li>
+          <li>&#8377;499 noted as credit against your course fee</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -130,13 +609,17 @@
   <div class="wrap" style="max-width:900px">
     <div class="center reveal">
       <span class="eyebrow"><span class="dot"></span> Questions</span>
-      <h2>Before you book</h2>
+      <h2>Frequently asked</h2>
     </div>
     <div class="faq reveal" style="margin-top:36px">
-      <details open><summary>How do I pay?</summary><div class="body"><p>Only by scanning the QR code on this page with any UPI app. The WhatsApp number is for sending your screenshot &mdash; never send money to it.</p></div></details>
-      <details><summary>How is my seat confirmed?</summary><div class="body"><p>Send your payment screenshot and your name on WhatsApp to +91 97116 68999. Once the payment is checked, we confirm your seat and send the joining link there.</p></div></details>
-      <details><summary>How does the &#8377;499 adjustment work?</summary><div class="body"><p>If you enrol in an AST course &mdash; online or offline &mdash; the &#8377;499 you paid for the webinar is adjusted in your course fee. Keep your payment screenshot as a record.</p></div></details>
-      <details><summary>Do I need a laptop or any coding knowledge?</summary><div class="body"><p>No. A phone with a good internet connection is enough to join, and no coding background is needed.</p></div></details>
+      <details open><summary>When is the webinar?</summary><div class="body"><p>Saturday, 12 December 2026, with two slots: 12:00 PM or 8:00 PM IST. Choose one when you book; it's the same session either way.</p></div></details>
+      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
+      <details><summary>How does the &#8377;499 credit work?</summary><div class="body"><p>If you enrol in the 30-Day AI Course, the full &#8377;499 is credited against the fee: you pay &#8377;7,500 for the online batch instead of &#8377;7,999, or &#8377;13,001 for the offline batch instead of &#8377;13,500. Keep your payment screenshot.</p></div></details>
+      <details><summary>Which track should I choose?</summary><div class="body"><p>Track A, Generative &amp; Agentic AI, if you want to build AI agents and RAG systems in Python. Track B, Full Stack with AI, if you want to build complete web apps with AI features. The webinar covers this in detail, and you can ask in the Q&amp;A.</p></div></details>
+      <details><summary>Do I need to know programming?</summary><div class="body"><p>Not for the webinar. For the course: Track A needs any programming language &mdash; C is enough, and Python is taught from Class 1. Track B needs basic programming in any language and no web experience. First-years and BCA students get a 6-hour bridge pack before Class 1.</p></div></details>
+      <details><summary>Is 30 days enough?</summary><div class="body"><p>It's a crash course: AI basics, four deployed projects and interview readiness. Depth comes afterwards, in the 4-month programmes it leads into.</p></div></details>
+      <details><summary>Why does the offline batch cost more?</summary><div class="body"><p>The offline batch pays for infrastructure and personal attention: in-person labs and mentor clinics at our Morinda centre. The curriculum, projects and assessment are the same in both.</p></div></details>
+      <details><summary>Is there an exam?</summary><div class="body"><p>No written exam. All 100 marks come from shipped work &mdash; daily labs, projects, the capstone and your Demo Day defence. Your certificate level (Distinction, Merit or Completion) follows from those marks.</p></div></details>
       <details><summary>I've paid but haven't heard back.</summary><div class="body"><p>Message us on WhatsApp at +91 97116 68999 with your screenshot and we'll sort it out.</p></div></details>
     </div>
   </div>
@@ -145,17 +628,17 @@
 <section class="section--tight">
   <div class="wrap">
     <div class="cta reveal">
-      <h2>Scan. Pay. Send your screenshot. You're in.</h2>
-      <p>&#8377;499, fully adjustable in your course fee &mdash; online or offline.</p>
+      <h2>Saturday, 12 December. Two slots. &#8377;499.</h2>
+      <p>Scan, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-outline-light" href="#curriculum">See the curriculum</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- sticky booking bar for phones -->
 <div class="wb-sticky" aria-hidden="true">
-  <span><b>&#8377;499</b> &middot; adjustable in course fee</span>
+  <span><b>&#8377;499</b> &middot; 12 Dec &middot; credited to course fee</span>
   <a class="btn btn-primary btn-sm" href="#book" tabindex="-1">Book seat</a>
 </div>

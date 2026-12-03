@@ -61,8 +61,12 @@
 <!-- ============ DELIVERED AT ============ -->
 <section class="strip">
   <div class="wrap">
-    <p class="strip-label">Training and programs delivered at</p>
+    <p class="strip-label">Programs, partnerships and training with</p>
     <ul class="strip-list">
+      <li>DAV University</li>
+      <li>DAVIET</li>
+      <li>Sant Baba Bhag Singh University</li>
+      <li>Chief Khalsa Diwan</li>
       <li>Atria University, Bengaluru</li>
       <li>Gulzar Group of Institutes</li>
       <li>NIT Patna</li>
@@ -262,6 +266,36 @@
         <a class="btn btn-ghost btn-sm" href="contact.html" style="margin-top:20px">Run this at your campus <span class="arrow">&rarr;</span></a>
       </div>
     </div>
+
+    <div class="projects-more">
+      <div class="pm pm--wide reveal">
+        <div class="project-head">
+          <span class="project-status"><span class="pulse"></span> In progress</span>
+          <span class="project-meta">Faculty development &middot; Amritsar</span>
+        </div>
+        <h3>Faculty Development Program with Chief Khalsa Diwan</h3>
+        <p>A faculty development program for teachers from 19 schools of the Chief Khalsa Diwan group in Amritsar.</p>
+        <div class="pm-stats">
+          <span><b>100</b>teachers</span>
+          <span><b>19</b>schools</span>
+        </div>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Started</span>
+        <h3>Programs at DAVIET</h3>
+        <p>AST programs now running at DAV Institute of Engineering &amp; Technology.</p>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Started</span>
+        <h3>Programs at Sant Baba Bhag Singh University</h3>
+        <p>AST programs now running for the university's students.</p>
+      </div>
+      <div class="pm pm--mou reveal">
+        <span class="pm-tag">MOU signed</span>
+        <h3>DAV University</h3>
+        <p>A memorandum of understanding to bring AST programs to the university.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -377,7 +411,11 @@
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Talks &amp; media</span>
       <h2>Where our work shows up</h2>
-      <p class="lead">Our founder, Harman Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
+      <p class="lead">Our founder, Dr. Harman Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
+      <div class="founder">
+        <span class="person-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harman Puri" loading="lazy"></span>
+        <span><b>Dr. Harman Puri</b>Founder &middot; TEDx speaker &middot; author of <i>Why Blockchain</i></span>
+      </div>
     </div>
 
     <div class="videos" style="margin-top:46px">
@@ -504,19 +542,16 @@
 </section>
 
 <!-- ============ LEAD POPUP ============
-  Google Form connection — fill in, then rebuild:
-    data-gform  : the form's formResponse URL,
-                  e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
-    data-e-name / data-e-phone / data-e-interest : the entry.NNNN ids of the three questions
-                  (open the form → ⋮ → "Get pre-filled link", fill dummy answers, copy the link —
-                   the ids appear in it as entry.123456789=...)
-  Until data-gform is set, a submission opens WhatsApp with the details pre-filled instead,
+  Sends name, mobile and course interest to the "Leads" tab of the Webinar-responses Google Sheet,
+  through the Apps Script in integrations/leads-to-sheet.gs (setup steps are at the top of that file).
+    data-sheet : the Apps Script web-app URL, ending in /exec
+  Each row also records the page and, for ad traffic, utm_source / utm_campaign.
+  Until data-sheet is set, a submission opens WhatsApp with the details pre-filled instead,
   so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
   hides it for 7 days, submitting hides it for good.
 -->
 <div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
-     data-gform=""
-     data-e-name="" data-e-phone="" data-e-interest=""
+     data-sheet=""
      data-wa="919711668999">
   <div class="lead-pop-backdrop" data-close></div>
   <div class="lead-pop-card">
@@ -525,6 +560,8 @@
     <h2 id="lead-pop-title">Want to learn AI?</h2>
     <p class="lead-pop-sub">Leave your details and our team will call you about the right course.</p>
     <form class="lead-pop-form" novalidate>
+      <!-- honeypot: hidden from people, filled in by bots; the sheet script ignores those -->
+      <div class="hp" aria-hidden="true"><label for="lp-website">Website</label><input id="lp-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label for="lp-name">Name</label><input id="lp-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
       <div class="field"><label for="lp-phone">Mobile number</label><input id="lp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number" pattern="(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}"></div>
       <div class="field"><label for="lp-interest">Interested in</label>
@@ -583,8 +620,8 @@
       </div>
       <div>
         <h5>Reach us</h5>
-        <a href="mailto:palak@astventures.in">palak@astventures.in</a>
-        <a href="tel:+919877688718">+91 98776 88718</a>
+        <a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a>
+        <a href="tel:+919711668999">+91 97116 68999</a>
         <a href="contact.html">Jalandhar, Punjab 144001, India</a>
       </div>
     </div>

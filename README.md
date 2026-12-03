@@ -150,30 +150,35 @@ if the type ever changes. Minimum clear space around the lockup = the height of 
 
 ## Webinar page and lead popup
 
-**`webinar.html`** — the config block is at the top of `parts/webinar.html`:
+**`webinar.html`** — ad landing page for the 12 Dec 2026 webinar (12 PM / 8 PM IST), built from
+*AST 30-Day AI Course: Master Reference (Dec 2026)*. The config block is at the top of
+`parts/webinar.html`:
 
-- **Payment QR** — drop the image at `assets/webinar/payment-qr.png`. Until then a striped
-  "Payment QR" placeholder shows. *Do not publish ads before this file exists.*
-- **UPI ID** — set `data-upi="yourid@bank"` on `#webinar-pay`. This switches on a one-tap
-  "Pay ₹499 with a UPI app" button — important, because most ad visitors are on the same
-  phone they would need to scan with.
-- **Date / time** — the `data-wb="date"` and `data-wb="time"` rows in the hero details box.
+- **Payment QR** — `assets/webinar/payment-qr.jpg`. It decodes to
+  `upi://pay?pa=9876000018@hdfc&pn=AST VENTURES PRIVATE LIMITED`; `data-upi` on `#webinar-pay`
+  uses the same ID for the one-tap "Pay ₹499 with a UPI app" button.
+- **Date and slots** — `data-slots` on `#wb-countdown` drives the countdown; after both slots
+  start it switches to "message us for the next date". Update the chips and radios with it.
+- **Speaker photo** — `assets/people/harman-puri.jpg`, cropped from the webinar poster (also used on the home page).
+- Items the master reference lists as still open — coach names, 1:1 session counts,
+  mock-interview terms, refund and recording policy, the NASSCOM option, competitor prices —
+  are deliberately not on the page. Add them once they are confirmed.
 - WhatsApp **+91 97116 68999** is for screenshots only; the page says so in three places.
 
-**Home-page popup** — asks for name, mobile and course interest. Shown once, after 12 s or
-half a page of scrolling; closing it hides it for 7 days, submitting hides it for good.
-To connect it to a Google Form, fill in the attributes on `#lead-pop` at the bottom of
-`parts/index.html`:
+**Home-page popup → Google Sheet** — name, mobile and course interest go to the **Leads** tab of
+the *Webinar-responses* sheet, through the Apps Script in `integrations/leads-to-sheet.gs`.
+Each row also records the page and the ad that brought the visitor (`utm_source` /
+`utm_campaign`, remembered from the first page they landed on), and starts with Status **New**.
+The **Summary** tab counts leads by day, course interest and status on its own.
 
-1. Create a Google Form with three **Short answer** questions: Name, Mobile, Interested in.
-   (Short answer, not multiple choice — the popup sends the option text as typed.)
-2. ⋮ → **Get pre-filled link**, type dummy answers, copy the link. It contains three
-   `entry.NNNN=` ids — put them in `data-e-name`, `data-e-phone`, `data-e-interest`.
-3. Set `data-gform` to `https://docs.google.com/forms/d/e/<FORM_ID>/formResponse`
-   (the `<FORM_ID>` is in the same link).
+One-time setup (the instructions are also at the top of the .gs file):
+open the sheet → Extensions → Apps Script → paste the file → Deploy → Web app
+(Execute as *Me*, access *Anyone*) → copy the `/exec` URL into `data-sheet` on `#lead-pop` in
+`parts/index.html` → rebuild → push. Until `data-sheet` is set, submissions open WhatsApp to
+97116 68999 with the details pre-filled, so nothing is lost.
 
-Until `data-gform` is set, a submission opens WhatsApp to 97116 68999 with the details
-pre-filled, so no enquiry is lost.
+The popup carries a hidden honeypot field and the script validates the mobile number and
+neutralises spreadsheet formulas, so spam and injected formulas don't reach the sheet.
 
 ## Editing
 

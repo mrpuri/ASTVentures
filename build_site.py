@@ -3,8 +3,8 @@
 import os, re
 
 SITE = "AST Ventures"
-EMAIL = "palak@astventures.in"
-PHONE = "+91 98776 88718"
+EMAIL = "akshiya@astventures.in"
+PHONE = "+91 97116 68999"
 ADDRESS = "Jalandhar, Punjab 144001, India"
 
 NAV = [
@@ -133,7 +133,7 @@ FOOTER = f"""</main>
       <div>
         <h5>Reach us</h5>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
-        <a href="tel:+919877688718">{PHONE}</a>
+        <a href="tel:+919711668999">{PHONE}</a>
         <a href="contact.html">{ADDRESS}</a>
       </div>
     </div>
@@ -160,8 +160,8 @@ PAGES = [
      "An industry-grade Centre for Applied AI on your campus, badged with your institution. Curriculum, labs, faculty enablement and placement-ready student projects."),
     ("programs.html", "AI Career Program &amp; Young AI Innovators | AST Ventures",
      "Learn at the AST flagship in Jalandhar: a 6-month AI Career Program for graduates and Young AI Innovators weekend batches for school students."),
-    ("webinar.html", "Agentic &amp; Generative AI Live Webinar — ₹499 | AST Ventures",
-     "Join AST Ventures' live online webinar on Agentic and Generative AI for ₹499 — fully adjustable in your online or offline course fee. Scan the QR, pay and book your seat on WhatsApp."),
+    ("webinar.html", "Agentic &amp; Generative AI Webinar — 12 Dec, ₹499 | AST Ventures",
+     "Live webinar on Agentic and Generative AI for BTech and BCA students — Sat 12 Dec 2026, 12 PM or 8 PM IST. ₹499, credited in full to the AST 30-Day AI Course: 60 hours, 4 deployed projects, two tracks."),
     ("intellistudio.html", "Intellistudio — the AI company brain for manufacturers | AST Ventures",
      "Intellistudio connects a manufacturer's systems and automates the repetitive work across production, sales, procurement, finance and running account bills. Estimate the hours and money it would save your plant."),
     ("gcc.html", "Start a GCC in Punjab | AST Ventures",

@@ -404,6 +404,33 @@ p{margin:0 0 1.1em}
 .team-title{font-family:'Jakarta',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;
   text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 
+/* ---------- founder chip (home, talks & media) ---------- */
+.founder{display:inline-flex;align-items:center;gap:14px;margin-top:6px;padding:8px 20px 8px 8px;border-radius:100px;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:left}
+.founder .person-photo{width:56px;height:56px;font-size:1rem}
+.founder b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
+.founder span:last-child{font-size:.86rem;color:var(--muted)}
+
+/* ---------- more active projects ---------- */
+.projects-more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+@media(max-width:900px){.projects-more{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.projects-more{grid-template-columns:1fr}}
+.pm{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.pm h3{margin:8px 0 2px}
+.pm p{margin:0;color:var(--muted);font-size:.94rem}
+.pm--wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:4px 30px;align-items:center}
+.pm--wide .project-head{grid-column:1/-1;margin-bottom:0}
+.pm--wide h3,.pm--wide p{grid-column:1}
+.pm-stats{grid-column:2;grid-row:2/4;display:flex;gap:12px}
+.pm-stats span{display:flex;flex-direction:column;align-items:center;min-width:96px;padding:14px 16px;border-radius:14px;
+  background:var(--sky-2);border:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.pm-stats b{font:800 2rem/1 'Jakarta',sans-serif;color:var(--blue);letter-spacing:-.02em;margin-bottom:4px}
+@media(max-width:700px){.pm--wide{grid-template-columns:1fr}.pm-stats{grid-column:1;grid-row:auto;margin-top:10px}}
+.pm-tag{font:700 .71rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark);
+  background:var(--sky);border:1px solid var(--line);border-radius:100px;padding:6px 13px}
+.pm--mou{background:linear-gradient(160deg,var(--sky-2),#fff)}
+
 /* ---------- people (advisors, team) ---------- */
 .people{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 @media(max-width:860px){.people{grid-template-columns:repeat(2,1fr)}}
@@ -605,65 +632,290 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .est-note{font-size:.8rem;color:#A9C4EC;margin:4px 0 6px;line-height:1.55}
 
 /* ---------- webinar landing page ---------- */
+:root{--ink:#070E1C;--mint:#6EE7B7;--mint-2:#34D399}
 .nowrap{white-space:nowrap}
-.wb-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:center}
-@media(max-width:900px){.wb-hero-grid{grid-template-columns:1fr}}
-.wb-hero h1{font-size:clamp(2.1rem,4vw,3.15rem)}
-.wb-hero h1 .grad{background:linear-gradient(100deg,var(--blue-light),var(--blue) 45%,var(--blue-dark));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.wb-fee{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 20px;max-width:520px;
-  background:#fff;border:1px solid var(--line);border-left:4px solid #12A05F;border-radius:14px;box-shadow:var(--shadow-sm)}
-.wb-price{font-family:'Jakarta',sans-serif;font-weight:800;font-size:2.3rem;color:var(--navy);letter-spacing:-.03em;line-height:1}
-.wb-fee-note{font-size:.93rem;color:var(--muted);line-height:1.45}
-.wb-fee-note b{color:#0C6E43}
-.wb-details{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow-md)}
-.wb-details h4{margin-bottom:8px}
-.wb-details .row{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--sky);font-size:.93rem}
-.wb-details .row:first-of-type{border-top:0}
-.wb-details .k{font-family:'Jakarta',sans-serif;font-weight:700;color:var(--navy);min-width:100px}
-.wb-details .v{margin-left:auto;text-align:right;color:var(--muted)}
+.btn-mint{background:var(--mint);color:#062A1D;box-shadow:0 12px 34px rgba(110,231,183,.28)}
+.btn-mint:hover{background:#8DF0C8}
 
-.wb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-@media(max-width:940px){.wb-steps{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
-.wb-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm)}
-.wb-step h3{margin-bottom:6px}
-.wb-step>p{color:var(--muted);font-size:.95rem}
-.wb-n{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;margin-bottom:16px;
-  font-family:'Jakarta',sans-serif;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--blue-light),var(--blue-dark))}
+/* dark hero, after JS Mastery: near-black ground, soft glows, a live terminal */
+.wb-hero2{position:relative;overflow:hidden;color:#DCE6F5;padding:clamp(56px,7vw,96px) 0 clamp(56px,7vw,88px);
+  background:radial-gradient(800px 480px at 12% 0%,rgba(59,134,247,.30),transparent 60%),
+             radial-gradient(700px 460px at 92% 90%,rgba(110,231,183,.16),transparent 60%),var(--ink)}
+.wb-hero2-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center}
+@media(max-width:940px){.wb-hero2-grid{grid-template-columns:1fr}}
+.wb-hero2 h1{color:#fff;font-size:clamp(2.1rem,4.3vw,3.4rem);margin:18px 0 16px}
+.wb-hl{color:var(--mint)}
+.wb-hero2-lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:#AFC1DA;max-width:560px}
+.wb-hero2-lead b{color:#fff}
+.wb-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:100px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  font-family:'Jakarta',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:#fff}
+.wb-live{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2.4s ease-out infinite;flex:0 0 auto}
+.wb-slots{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.wb-slot{padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:.92rem;color:#AFC1DA}
+.wb-slot b{color:#fff;font-family:'Jakarta',sans-serif}
+.wb-slot-or{color:#6F84A3;font-size:.85rem}
+.wb-hero2-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.wb-credit{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;color:#AFC1DA}
+.wb-credit b{color:var(--mint)}
+.wb-credit .ico{display:inline-grid;margin:0}
+.wb-credit .ico svg{width:20px;height:20px;stroke:var(--mint);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wb-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.wb-count-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#7F93B2;font-family:'Jakarta',sans-serif;font-weight:700}
+.wb-count-cells{display:flex;gap:8px}
+.wb-count-cells>span{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:8px 6px;border-radius:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.68rem;color:#7F93B2;text-transform:uppercase;letter-spacing:.08em}
+.wb-count-cells b{font-family:'Jakarta',sans-serif;font-size:1.45rem;color:#fff;letter-spacing:0;line-height:1.15}
+
+/* terminal */
+.term{border-radius:18px;background:rgba(14,22,40,.82);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(8px);overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.term-bar span{width:11px;height:11px;border-radius:50%;background:#2B3A55}
+.term-bar em{margin-left:auto;font-style:normal;font-size:.74rem;color:#6F84A3}
+.term-body{padding:18px 20px 6px;min-height:206px;font-size:.86rem;line-height:1.7}
+.term-q{margin:0 0 6px;color:var(--mint)}
+.term-line{margin:0;color:#C7D4E8;opacity:0;transform:translateY(4px);animation:termIn .35s var(--ease) forwards}
+.term-line.dim{color:#7F93B2}
+.term-line.ok{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:9px;border:1px solid rgba(110,231,183,.4);color:var(--mint);background:rgba(110,231,183,.07)}
+@keyframes termIn{to{opacity:1;transform:none}}
+.term-hint{display:flex;align-items:center;gap:8px;margin:6px 20px 12px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#6F84A3}
+.term-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 18px}
+.term-keys button{font:inherit;font-size:.82rem;padding:10px 6px;border-radius:100px;cursor:pointer;color:#AFC1DA;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);transition:all .2s}
+.term-keys button:hover{border-color:rgba(110,231,183,.5);color:#fff}
+.term-keys button.on{background:rgba(110,231,183,.12);border-color:var(--mint);color:var(--mint)}
+
+/* proof strip */
+.wb-strip{background:#0D1830;color:#AFC1DA;border-top:1px solid rgba(255,255,255,.06);padding:16px 0}
+.wb-strip-in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.wb-strip-k{font-family:'Jakarta',sans-serif;font-weight:800;color:#fff;font-size:.95rem}
+.wb-strip ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:.88rem}
+.wb-strip li::before{content:'✦';color:var(--mint);margin-right:8px;font-size:.7rem}
+
+/* dark content band */
+.wb-dark{background:radial-gradient(700px 400px at 85% 0%,rgba(59,134,247,.22),transparent 60%),var(--ink);color:#C7D4E8}
+.wb-dark h2,.wb-dark h3{color:#fff}
+.wb-dark .lead{color:#AFC1DA}
+
+/* evolution */
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.evo{grid-template-columns:1fr}}
+.evo-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.evo-card--win{background:linear-gradient(160deg,#F1FBF6,#fff);border-color:#BFE8D4;box-shadow:0 16px 40px rgba(18,160,95,.14)}
+.evo-tag{font-family:'Jakarta',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.evo-card--win .evo-tag{color:#0C6E43}
+.evo-card h3{margin:8px 0 6px}
+.evo-card p{color:var(--muted);font-size:.94rem;min-height:4.8em}
+.evo-bar{display:flex;height:12px;border-radius:100px;overflow:hidden;background:var(--sky);margin-top:8px}
+.evo-ai{background:#B9C7DB}.evo-you{background:var(--blue)}.evo-build{background:linear-gradient(90deg,#12A05F,#34D399)}
+.evo-legend{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:.8rem;color:var(--muted)}
+.evo-legend b{color:var(--navy);font-weight:600}
+
+/* iceberg */
+.iceberg{width:100%;max-width:440px;margin:0 auto;display:block}
+.ice-n{font:800 26px 'Jakarta',sans-serif;fill:#fff}
+.ice-n--deep{fill:var(--mint)}
+.ice-s{font:600 13px 'InterAST',sans-serif;fill:#C7D4E8}
+.ice-s--dim{fill:#7F93B2;font-weight:500}
+.ice-list text{font:600 14px 'InterAST',sans-serif;fill:#E6EEFA}
+
+/* webinar agenda + slots */
+.agenda{list-style:none;counter-reset:ag;margin:22px 0 0;padding:0}
+.agenda li{counter-increment:ag;position:relative;padding:12px 0 12px 48px;border-top:1px solid var(--sky)}
+.agenda li:first-child{border-top:0}
+.agenda li::before{content:counter(ag);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:var(--sky);color:var(--blue);font:800 .9rem 'Jakarta',sans-serif}
+.agenda b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
+.agenda span{font-size:.9rem;color:var(--muted)}
+.slots2{display:grid;gap:12px}
+.slot2{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.slot2-ic{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Jakarta',sans-serif;background:var(--sky-2);font-family:'Jakarta',sans-serif;font-weight:800;color:var(--blue)}
+.slot2 b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy);font-size:1.02rem}
+.slot2 span{font-size:.9rem;color:var(--muted)}
+.slot2--fee{background:linear-gradient(160deg,#F1FBF6,#fff);border-color:#BFE8D4}
+.slot2--fee .slot2-ic{background:#E7F7EF;color:#0C6E43}
+
+/* course KPIs + glance cards */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.kpi b{display:block;font:800 clamp(1.9rem,3.4vw,2.5rem)/1 'Jakarta',sans-serif;color:var(--blue);letter-spacing:-.03em}
+.kpi span{display:block;margin-top:6px;font-size:.84rem;color:var(--muted);line-height:1.35}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.glance{grid-template-columns:1fr}}
+.glance-card,.tl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.glance-card h3,.tl h3{margin-bottom:18px}
+.donut-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.donut{width:160px;height:160px;flex:0 0 auto}
+.donut-n{font:800 26px 'Jakarta',sans-serif;fill:var(--navy)}
+.donut-l{font:600 10px 'InterAST',sans-serif;fill:var(--muted)}
+.donut-key,.cls-key{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.donut-key li,.cls-key li{display:flex;align-items:baseline;gap:9px;font-size:.92rem;color:var(--text);flex-wrap:wrap}
+.donut-key i,.cls-key i{width:11px;height:11px;border-radius:3px;flex:0 0 auto;transform:translateY(1px)}
+.donut-key b,.cls-key b{font-family:'Jakarta',sans-serif;color:var(--navy)}
+.donut-key span{flex-basis:100%;padding-left:20px;font-size:.8rem;color:var(--muted);margin-top:-6px}
+.cls-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin-bottom:18px}
+.tl-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl-track::before{content:'';position:absolute;left:8px;right:8px;top:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#93B9F7,var(--blue),#12A05F)}
+.tl-track li{position:relative;padding:30px 10px 0 0}
+.tl-track li::before{content:'';position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl-track li.tl-end::before{border-color:#12A05F;background:#E7F7EF}
+.tl-w{display:block;font:700 .72rem 'Jakarta',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tl-track b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy);margin:3px 0}
+.tl-track em{font-style:normal;font-size:.84rem;color:var(--muted)}
+.tl-track em.tl-lab{color:#0C6E43;font-weight:600}
+.tl-track em.tl-demo{color:#B45309;font-weight:700}
+@media(max-width:760px){
+  .tl-track{grid-template-columns:1fr;gap:4px}
+  .tl-track::before{left:7px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(180deg,#93B9F7,var(--blue),#12A05F)}
+  .tl-track li{padding:0 0 14px 34px}
+  .tl-track li::before{top:2px}
+}
+
+/* tabs + accordion curriculum */
+.tab-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:0 auto 26px;
+  padding:6px;background:var(--sky-2);border:1px solid var(--line);border-radius:18px}
+.tab-list button{font:700 1rem 'Jakarta',sans-serif;color:var(--muted);background:none;border:0;border-radius:13px;padding:14px 10px;cursor:pointer;transition:all .2s}
+.tab-list button span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.tab-list button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.tab-list button[aria-selected=true] span{color:var(--blue)}
+.track-head{max-width:860px;margin:0 auto 22px;text-align:center}
+.track-pitch{font-size:1.12rem;color:var(--navy);font-weight:500;margin-bottom:8px}
+.track-pre{font-size:.93rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.chips span{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.acc{max-width:900px;margin:0 auto;display:grid;gap:12px}
+.acc details{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;font:700 1rem 'Jakarta',sans-serif;color:var(--navy)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';margin-left:12px;color:var(--blue);font-size:1.3rem;font-weight:600;transition:transform .2s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc-w{flex:0 0 auto;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--sky);border-radius:8px;padding:5px 9px}
+.acc-n{margin-left:auto;font:500 .82rem 'InterAST',sans-serif;color:var(--muted);white-space:nowrap}
+@media(max-width:600px){.acc-n{display:none}}
+.acc-list{margin:0;padding:0 22px 14px 54px;counter-reset:none}
+.acc-list li{padding:10px 0;border-top:1px solid var(--sky);color:var(--muted);font-size:.86rem}
+.acc-list li::marker{color:var(--blue);font:700 .85rem 'Jakarta',sans-serif}
+.acc-list b{display:block;color:var(--navy);font-family:'Jakarta',sans-serif;font-size:.95rem}
+.acc-list .acc-proj,.acc-list .acc-lab,.acc-list .acc-demo{list-style:none;margin-left:-32px;padding-left:32px;position:relative}
+.acc-list .acc-proj::before,.acc-list .acc-lab::before,.acc-list .acc-demo::before{position:absolute;left:4px;top:11px;font-size:1rem}
+.acc-list .acc-proj::before{content:'🛠'}
+.acc-list .acc-lab::before{content:'🧪'}
+.acc-list .acc-demo::before{content:'🏆'}
+.acc-list .acc-proj b{color:#B45309}.acc-list .acc-lab b{color:#0C6E43}.acc-list .acc-demo b{color:var(--blue)}
+
+/* capstone themes */
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:980px;margin:0 auto}
+.theme{padding:12px 18px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:.94rem;color:var(--navy);font-weight:500}
+.theme--own{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* years + tiers */
+.tier-key{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:20px;font-size:.9rem;color:var(--muted)}
+.tier-key span{display:inline-flex;align-items:center;gap:7px}
+.tier-key i{width:12px;height:12px;border-radius:4px}
+.tier-key b{color:var(--navy)}
+.t-core{background:#93B9F7}.t-plus{background:var(--blue)}.t-pro{background:#12A05F}
+.years{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:980px){.years{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.years{grid-template-columns:1fr}}
+.year{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)}
+.year b{font-family:'Jakarta',sans-serif;color:var(--navy);font-size:1.05rem}
+.year span{font-size:.86rem;color:var(--text)}
+.year em{font-style:normal;font-size:.82rem;color:var(--muted);flex:1}
+.year i.t-core{color:var(--navy)}
+.year i{align-self:flex-start;margin-top:10px;font-style:normal;font:700 .72rem 'Jakarta',sans-serif;color:#fff;border-radius:7px;padding:4px 9px}
+
+/* support (dark) */
+.sup{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+.sup .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;background:rgba(110,231,183,.12)}
+.sup .ico svg{width:23px;height:23px;stroke:var(--mint);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sup p{margin:0;font-size:.93rem;color:#AFC1DA}
+.ratio{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:.93rem;color:#AFC1DA}
+.ratio b{color:var(--mint);font-family:'Jakarta',sans-serif}
+
+/* assessment */
+.certs{display:grid;gap:10px;margin-top:22px}
+.cert{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.cert b{font-family:'Jakarta',sans-serif;min-width:104px}
+.cert span{font-size:.9rem;color:var(--muted)}
+.cert--d{border-color:#F6D38B;background:linear-gradient(90deg,#FFF8E6,#fff)}.cert--d b{color:#B45309}
+.cert--m b{color:var(--blue)}.cert--c b{color:#0C6E43}
+.marks{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-md)}
+.marks h3{margin-bottom:16px}
+.mk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:13px;font-size:.9rem;color:var(--text)}
+.mk b{font-family:'Jakarta',sans-serif;color:var(--navy)}
+.mk i{display:block;grid-column:1/-1;height:8px;border-radius:100px;background:linear-gradient(90deg,var(--blue-light),var(--blue-dark))}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+@media(max-width:940px){.prices{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+.price{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm)}
+.price--entry{border:2px solid var(--blue);box-shadow:0 20px 50px rgba(31,111,235,.18)}
+.price-tag{font:700 .7rem 'Jakarta',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.price h3{margin:8px 0 10px}
+.price-n{font:800 2.6rem/1 'Jakarta',sans-serif;color:var(--navy);letter-spacing:-.03em}
+.price-sub{font-size:.9rem;color:var(--muted);margin:8px 0 18px}
+.price-sub b{color:#0C6E43}
+.price .checklist{flex:1}
+.price .checklist li{font-size:.92rem}
+.price-map{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:.84rem;color:var(--muted);padding:12px;border-radius:12px;background:var(--sky-2)}
+.price-map .ico{display:inline-grid;margin:0;flex:0 0 auto}
+.price-map .ico svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.9}
+.price-map:hover{color:var(--blue)}
+.price-next{text-align:center;margin:26px auto 0;max-width:720px;color:var(--muted);font-size:.95rem}
+
+/* speaker */
+.speaker{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,44px);align-items:center;max-width:960px;margin:0 auto}
+@media(max-width:700px){.speaker{grid-template-columns:1fr;text-align:center}.speaker .creds{justify-content:center}}
+.speaker .person-photo{width:168px;height:168px;font-size:2.6rem;margin:0 auto}
+.speaker h2{margin-bottom:8px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.creds span{font-size:.86rem;padding:7px 13px;border-radius:100px;background:var(--sky-2);border:1px solid var(--line);color:var(--navy)}
+.wb-photo{margin:44px auto 0;max-width:960px;border-radius:var(--radius-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md)}
+.wb-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%}
+.wb-photo figcaption{padding:16px 22px;font-size:.9rem;color:var(--muted)}
+.wb-photo figcaption b{color:var(--navy)}
+
+/* booking (on dark) */
+.wb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+@media(max-width:940px){.wb-steps{grid-template-columns:1fr;max-width:540px;margin-left:auto;margin-right:auto}}
+.wb-step{position:relative;background:#fff;border-radius:var(--radius-lg);padding:26px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.wb-step h3{margin-bottom:6px;color:var(--navy)!important}
+.wb-step>p{color:var(--muted);font-size:.94rem}
+.wb-n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:14px;
+  font:800 1rem 'Jakarta',sans-serif;color:#062A1D;background:var(--mint)}
 .wb-qr{margin:6px 0 14px}
-.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:240px;aspect-ratio:1;margin:0 auto;
-  border-radius:14px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--sky-2) 0 10px,#fff 10px 20px);
-  border:1.5px dashed #B9D0F3}
-.wb-qr-img::before{content:attr(data-label);font-family:'Jakarta',sans-serif;font-size:.74rem;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:250px;aspect-ratio:851/1116;margin:0 auto;
+  border-radius:16px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--sky-2) 0 10px,#fff 10px 20px);border:1px solid var(--line)}
+.wb-qr-img::before{content:attr(data-label);font:700 .74rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wb-qr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-.wb-qr-img:has(img.is-loaded){border-style:solid}
-.wb-upi{text-align:center;font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.wb-upi{text-align:center;font-size:.86rem;color:var(--muted);margin:10px 0 0}
 .wb-upi b{color:var(--navy);user-select:all}
 .wb-upi-btn{width:100%;margin-bottom:6px}
-.wb-tip{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.wb-tip{font-size:.8rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.slot-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.slot-pick label{cursor:pointer}
+.slot-pick input{position:absolute;opacity:0;pointer-events:none}
+.slot-pick span{display:block;text-align:center;padding:10px;border-radius:11px;border:1.5px solid var(--line);font:700 .92rem 'Jakarta',sans-serif;color:var(--muted);transition:all .2s}
+.slot-pick input:checked+span{border-color:var(--blue);background:var(--sky-2);color:var(--blue)}
+.slot-pick input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
 .btn-wa{background:#1FA855;color:#fff;box-shadow:0 10px 26px rgba(31,168,85,.28);width:100%}
 .btn-wa:hover{background:#178f48}
 .btn-wa .ico{display:inline-grid;margin:0}
 .btn-wa .ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wb-warn{margin-top:16px;padding:13px 15px;border-radius:12px;background:#FFF4E5;border:1px solid #F6D3A1;
-  color:#7A4A06;font-size:.87rem;line-height:1.5}
+.wb-warn{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF4E5;border:1px solid #F6D3A1;color:#7A4A06;font-size:.85rem;line-height:1.5}
 .wb-warn b{color:#6B3D00}
-.wb-formats{display:grid;gap:12px;margin-top:22px}
-.wb-format{display:flex;gap:14px;align-items:center;padding:16px 18px;background:var(--sky-2);border:1px solid var(--line);border-radius:14px}
-.wb-format .ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff}
-.wb-format .ico svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.wb-format b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
-.wb-format span{font-size:.9rem;color:var(--muted)}
-.wb-address{font-size:1.02rem;color:var(--text);line-height:1.6;margin:10px 0 18px}
 .wb-sticky{display:none}
 @media(max-width:700px){
   .wb-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;justify-content:space-between;
     gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
-    backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,33,69,.08);font-size:.88rem;color:var(--muted)}
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,33,69,.08);font-size:.84rem;color:var(--muted)}
   .wb-sticky b{color:var(--navy);font-family:'Jakarta',sans-serif;font-size:1.05rem}
   body:has(.wb-sticky) .footer{padding-bottom:90px}
 }
+@media(prefers-reduced-motion:reduce){.term-line{animation:none;opacity:1;transform:none}.wb-live{animation:none}}
 
 /* ---------- lead popup ---------- */
 .lead-pop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
@@ -686,6 +938,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .lead-pop-done p{color:var(--muted);font-size:.95rem}
 .lead-pop-link{display:block;text-align:center;margin-top:14px;font-family:'Jakarta',sans-serif;font-weight:700;font-size:.9rem}
 html.pop-open{overflow:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.lead-pop-card,.lead-pop-backdrop{transition:none}}
 
 /* misc */
@@ -743,8 +996,12 @@ html.pop-open{overflow:hidden}
 <!-- ============ DELIVERED AT ============ -->
 <section class="strip">
   <div class="wrap">
-    <p class="strip-label">Training and programs delivered at</p>
+    <p class="strip-label">Programs, partnerships and training with</p>
     <ul class="strip-list">
+      <li>DAV University</li>
+      <li>DAVIET</li>
+      <li>Sant Baba Bhag Singh University</li>
+      <li>Chief Khalsa Diwan</li>
       <li>Atria University, Bengaluru</li>
       <li>Gulzar Group of Institutes</li>
       <li>NIT Patna</li>
@@ -944,6 +1201,36 @@ html.pop-open{overflow:hidden}
         <a class="btn btn-ghost btn-sm" href="contact.html" style="margin-top:20px">Run this at your campus <span class="arrow">&rarr;</span></a>
       </div>
     </div>
+
+    <div class="projects-more">
+      <div class="pm pm--wide reveal">
+        <div class="project-head">
+          <span class="project-status"><span class="pulse"></span> In progress</span>
+          <span class="project-meta">Faculty development &middot; Amritsar</span>
+        </div>
+        <h3>Faculty Development Program with Chief Khalsa Diwan</h3>
+        <p>A faculty development program for teachers from 19 schools of the Chief Khalsa Diwan group in Amritsar.</p>
+        <div class="pm-stats">
+          <span><b>100</b>teachers</span>
+          <span><b>19</b>schools</span>
+        </div>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Started</span>
+        <h3>Programs at DAVIET</h3>
+        <p>AST programs now running at DAV Institute of Engineering &amp; Technology.</p>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Started</span>
+        <h3>Programs at Sant Baba Bhag Singh University</h3>
+        <p>AST programs now running for the university's students.</p>
+      </div>
+      <div class="pm pm--mou reveal">
+        <span class="pm-tag">MOU signed</span>
+        <h3>DAV University</h3>
+        <p>A memorandum of understanding to bring AST programs to the university.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1059,7 +1346,11 @@ html.pop-open{overflow:hidden}
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Talks &amp; media</span>
       <h2>Where our work shows up</h2>
-      <p class="lead">Our founder, Harman Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
+      <p class="lead">Our founder, Dr. Harman Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
+      <div class="founder">
+        <span class="person-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harman Puri" loading="lazy"></span>
+        <span><b>Dr. Harman Puri</b>Founder &middot; TEDx speaker &middot; author of <i>Why Blockchain</i></span>
+      </div>
     </div>
 
     <div class="videos" style="margin-top:46px">
@@ -1186,19 +1477,16 @@ html.pop-open{overflow:hidden}
 </section>
 
 <!-- ============ LEAD POPUP ============
-  Google Form connection — fill in, then rebuild:
-    data-gform  : the form's formResponse URL,
-                  e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
-    data-e-name / data-e-phone / data-e-interest : the entry.NNNN ids of the three questions
-                  (open the form → ⋮ → "Get pre-filled link", fill dummy answers, copy the link —
-                   the ids appear in it as entry.123456789=...)
-  Until data-gform is set, a submission opens WhatsApp with the details pre-filled instead,
+  Sends name, mobile and course interest to the "Leads" tab of the Webinar-responses Google Sheet,
+  through the Apps Script in integrations/leads-to-sheet.gs (setup steps are at the top of that file).
+    data-sheet : the Apps Script web-app URL, ending in /exec
+  Each row also records the page and, for ad traffic, utm_source / utm_campaign.
+  Until data-sheet is set, a submission opens WhatsApp with the details pre-filled instead,
   so no enquiry is lost. Shown once after 12 s or half a page of scrolling; dismissing it
   hides it for 7 days, submitting hides it for good.
 -->
 <div class="lead-pop" id="lead-pop" role="dialog" aria-modal="true" aria-labelledby="lead-pop-title" hidden
-     data-gform=""
-     data-e-name="" data-e-phone="" data-e-interest=""
+     data-sheet=""
      data-wa="919711668999">
   <div class="lead-pop-backdrop" data-close></div>
   <div class="lead-pop-card">
@@ -1207,6 +1495,8 @@ html.pop-open{overflow:hidden}
     <h2 id="lead-pop-title">Want to learn AI?</h2>
     <p class="lead-pop-sub">Leave your details and our team will call you about the right course.</p>
     <form class="lead-pop-form" novalidate>
+      <!-- honeypot: hidden from people, filled in by bots; the sheet script ignores those -->
+      <div class="hp" aria-hidden="true"><label for="lp-website">Website</label><input id="lp-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label for="lp-name">Name</label><input id="lp-name" name="name" autocomplete="name" required placeholder="Your full name"></div>
       <div class="field"><label for="lp-phone">Mobile number</label><input id="lp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number" pattern="(\+?91[\s-]?)?[6-9][0-9]{4}[\s-]?[0-9]{5}"></div>
       <div class="field"><label for="lp-interest">Interested in</label>
@@ -1745,126 +2035,605 @@ html.pop-open{overflow:hidden}
 </section>
 </div><div class="page" data-page="webinar.html" hidden><!--
   ============ WEBINAR CONFIG — edit these, then rebuild ============
-  Payment QR image  : assets/webinar/payment-qr.png   (drop the file in; a placeholder shows until then)
-  UPI ID            : data-upi on #webinar-pay below   (enables the one-tap "Pay with UPI app" button on phones)
-  Date / time       : the three <span data-wb="..."> values in the hero details box
-  WhatsApp number   : 97116 68999 — screenshots only, never payments
+  Payment QR    : assets/webinar/payment-qr.jpg (decodes to upi://pay?pa=9876000018@hdfc)
+  UPI ID        : data-upi on #webinar-pay — powers the one-tap "Pay with UPI app" button
+  Date & slots  : data-slots on #wb-countdown (ISO times, IST) + the slot chips/radios
+  WhatsApp      : 97116 68999 — screenshots only, never payments
+  Source        : "AST 30-Day AI Course: Master Reference (Dec 2026)". Items that PDF lists as
+                  still open (coach names, 1:1 session counts, mock-interview terms, refund and
+                  recording policy, NASSCOM option, competitor prices) are deliberately NOT stated.
   ====================================================================
 -->
-<section class="pagehero wb-hero">
-  <div class="wrap wb-hero-grid">
+
+<!-- ============ HERO (dark) ============ -->
+<section class="wb-hero2">
+  <div class="wrap wb-hero2-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span> Live online webinar</span>
-      <h1>Agentic &amp; Generative&nbsp;AI<br><span class="grad">Live Webinar</span></h1>
-      <p class="lead">A live session for students on how generative AI works, how AI agents plan and act on their own, and the skills employers now hire for. Join from your phone or laptop.</p>
-      <div class="wb-fee">
-        <span class="wb-price">&#8377;499</span>
-        <span class="wb-fee-note"><b>Fully adjustable</b> in your course fee &mdash; online or offline, whichever course you choose.</span>
+      <span class="wb-pill"><span class="wb-live"></span> Live webinar &middot; Sat 12 Dec 2026</span>
+      <h1>Learn AI by <span class="wb-hl">building&nbsp;it</span>.<br>Then explain it in any interview.</h1>
+      <p class="wb-hero2-lead">A live webinar on <b>Agentic &amp; Generative AI</b> for BTech and BCA students &mdash; what AI agents really are, a live build, and the 30-day course that turns it into four deployed projects.</p>
+
+      <div class="wb-slots" role="group" aria-label="Choose a slot">
+        <span class="wb-slot"><b>12:00 PM</b> IST</span>
+        <span class="wb-slot-or">or</span>
+        <span class="wb-slot"><b>8:00 PM</b> IST</span>
       </div>
-      <div class="btn-row" style="margin-top:24px">
-        <a class="btn btn-primary" href="#book">Pay &#8377;499 &amp; book your seat <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-ghost" href="#learn">What you'll learn</a>
+
+      <div class="wb-hero2-cta">
+        <a class="btn btn-mint" href="#book">Book my seat &mdash; &#8377;499 <span class="arrow">&rarr;</span></a>
+        <span class="wb-credit"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 20 6v6.1c0 4.4-3.2 7.4-8 8.7-4.8-1.3-8-4.3-8-8.7V6l8-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span><span><b>&#8377;499 credited in full</b> to your course fee</span></span>
+      </div>
+
+      <div class="wb-count" id="wb-countdown" data-slots="2026-12-12T12:00:00+05:30,2026-12-12T20:00:00+05:30" aria-live="polite">
+        <span class="wb-count-label">Next slot starts in</span>
+        <span class="wb-count-cells">
+          <span><b data-cd="d">--</b>days</span><span><b data-cd="h">--</b>hrs</span><span><b data-cd="m">--</b>min</span><span><b data-cd="s">--</b>sec</span>
+        </span>
       </div>
     </div>
-    <div class="wb-details reveal">
-      <h4>Webinar details</h4>
-      <div class="row"><span class="k">Topic</span><span class="v">Agentic &amp; Generative AI</span></div>
-      <div class="row"><span class="k">Format</span><span class="v">Live, online</span></div>
-      <!-- TODO: set the date, time and duration -->
-      <div class="row"><span class="k">Date</span><span class="v" data-wb="date">To be announced</span></div>
-      <div class="row"><span class="k">Time</span><span class="v" data-wb="time">To be announced</span></div>
-      <div class="row"><span class="k">Fee</span><span class="v">&#8377;499 &middot; adjustable in course fee</span></div>
-      <div class="row"><span class="k">Joining link</span><span class="v">Sent on WhatsApp after booking</span></div>
+
+    <!-- interactive "terminal": what an AI agent does — the same build students do in Track A -->
+    <div class="term reveal" data-term>
+      <div class="term-bar"><span></span><span></span><span></span><em>ast-agent &middot; campus-helper.run</em></div>
+      <div class="term-body" aria-live="polite">
+        <p class="term-q">$ <span data-term-cmd>/ask</span></p>
+        <div data-term-out></div>
+      </div>
+      <p class="term-hint"><span class="wb-live"></span> Tap a step &middot; this is the agent you build in week 3</p>
+      <div class="term-keys">
+        <button type="button" data-step="0" class="on">/ask</button>
+        <button type="button" data-step="1">/retrieve</button>
+        <button type="button" data-step="2">/tool</button>
+        <button type="button" data-step="3">/answer</button>
+        <button type="button" data-step="4">/approve</button>
+        <button type="button" data-step="5">/deploy</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ BOOKING STEPS ============ -->
-<section class="section anchor" id="book">
+<!-- ============ PROOF STRIP ============ -->
+<section class="wb-strip">
+  <div class="wrap wb-strip-in">
+    <span class="wb-strip-k">Led by Dr. Harman Puri</span>
+    <ul>
+      <li>TEDx speaker</li>
+      <li>Author, <i>Why Blockchain</i></li>
+      <li>Launched the NASSCOM metaverse report</li>
+      <li>Builds AI &amp; blockchain solutions for Fortune 500 companies</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EVOLUTION ============ -->
+<section class="section">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Book your seat</span>
-      <h2>Three steps, two minutes</h2>
+      <span class="eyebrow"><span class="dot"></span> Where students are with AI</span>
+      <h2>Three ways students use AI.<br>Only one gets you hired.</h2>
+    </div>
+    <div class="evo" style="margin-top:46px">
+      <div class="evo-card reveal">
+        <span class="evo-tag">Stage 1</span>
+        <h3>The copy-paster</h3>
+        <p>Asks ChatGPT, pastes the answer, submits. Fast &mdash; until someone asks how it works.</p>
+        <div class="evo-bar"><span style="width:95%" class="evo-ai"></span></div>
+        <div class="evo-legend"><span>AI does it</span><b>you can't explain it</b></div>
+      </div>
+      <div class="evo-card reveal">
+        <span class="evo-tag">Stage 2</span>
+        <h3>The prompt user</h3>
+        <p>Better prompts, better answers. Still using someone else's app &mdash; nothing of your own to show.</p>
+        <div class="evo-bar"><span style="width:60%" class="evo-ai"></span><span style="width:40%" class="evo-you"></span></div>
+        <div class="evo-legend"><span>AI + you</span><b>nothing you built</b></div>
+      </div>
+      <div class="evo-card evo-card--win reveal">
+        <span class="evo-tag">Stage 3 &middot; where this course takes you</span>
+        <h3>The AI builder</h3>
+        <p>Builds agents that read documents, use tools and act &mdash; deploys them &mdash; and can defend every decision.</p>
+        <div class="evo-bar"><span style="width:100%" class="evo-build"></span></div>
+        <div class="evo-legend"><span>you direct, AI executes</span><b>4 live projects to show</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICEBERG ============ -->
+<section class="section wb-dark">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Build it, then explain it</span>
+        <h2>Interviewers don't ask what AI is.<br>They ask what you built.</h2>
+        <p class="lead">Definitions and certificates are the tip everyone can see. What gets you through an interview is underneath: projects that run, code on GitHub, and the judgement to explain why you built it that way.</p>
+        <p class="lead">That's what the course is made of. Every class ends with code pushed to GitHub.</p>
+      </div>
+      <div class="reveal">
+        <svg class="iceberg" viewBox="0 0 420 430" role="img" aria-labelledby="ice-t">
+          <title id="ice-t">Iceberg: definitions and certificates above the water; projects, GitHub, RAG, agents, deployment and a defended demo below</title>
+          <defs>
+            <linearGradient id="ice-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#B9D3FA"/></linearGradient>
+            <linearGradient id="ice-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B86F7" stop-opacity=".6"/><stop offset="1" stop-color="#123A8F" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="ice-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6FEB" stop-opacity=".22"/><stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect x="0" y="118" width="420" height="312" fill="url(#ice-water)"/>
+          <g transform="translate(64 0)">
+            <path d="M150 118 L188 52 L214 70 L236 34 L276 118 Z" fill="url(#ice-top)"/>
+            <path d="M150 118 L276 118 L332 214 L318 318 L252 396 L170 404 L104 330 L92 214 Z" fill="url(#ice-deep)"/>
+            <g class="ice-list">
+              <text x="212" y="182" text-anchor="middle">deployed projects</text>
+              <text x="212" y="214" text-anchor="middle">GitHub, 25+ commits</text>
+              <text x="212" y="246" text-anchor="middle">RAG &amp; evaluation</text>
+              <text x="212" y="278" text-anchor="middle">agents &amp; tools</text>
+              <text x="212" y="310" text-anchor="middle">deployment</text>
+              <text x="212" y="342" text-anchor="middle">a demo you can defend</text>
+            </g>
+          </g>
+          <path d="M0 118 Q35 110 70 118 T140 118 T210 118 T280 118 T350 118 T420 118" stroke="#6EE7B7" stroke-width="2" fill="none"/>
+          <text x="8" y="44" class="ice-n">15%</text>
+          <text x="8" y="66" class="ice-s">what everyone sees</text>
+          <text x="8" y="86" class="ice-s ice-s--dim">definitions, certificates</text>
+          <text x="8" y="160" class="ice-n ice-n--deep">85%</text>
+          <text x="8" y="182" class="ice-s">what interviews</text>
+          <text x="8" y="200" class="ice-s">actually test</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE WEBINAR ============ -->
+<section class="section anchor" id="webinar">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> The webinar &middot; &#8377;499</span>
+        <h2>What happens on 12 December</h2>
+        <p class="lead">One live session, two slots &mdash; pick the one that suits you. Join from a phone or a laptop; no prior AI knowledge needed.</p>
+        <ol class="agenda">
+          <li><b>What AI is, and what the course builds</b><span>with one live demo</span></li>
+          <li><b>Which track suits you</b><span>Generative &amp; Agentic AI, or Full Stack with AI</span></li>
+          <li><b>How the support works</b><span>interview support, 1:1 coaching and the Discord community</span></li>
+          <li><b>Fees, the &#8377;499 credit and how to enrol</b></li>
+          <li><b>Open Q&amp;A</b><span>ask anything</span></li>
+        </ol>
+      </div>
+      <div class="slots2 reveal">
+        <div class="slot2">
+          <span class="slot2-ic">&#9728;&#65039;</span>
+          <div><b>Afternoon slot</b><span>Sat 12 Dec &middot; 12:00 PM IST</span></div>
+        </div>
+        <div class="slot2">
+          <span class="slot2-ic">&#127769;</span>
+          <div><b>Evening slot</b><span>Sat 12 Dec &middot; 8:00 PM IST</span></div>
+        </div>
+        <div class="slot2 slot2--fee">
+          <span class="slot2-ic">&#8377;</span>
+          <div><b>&#8377;499 to join</b><span>credited in full when you enrol in the online or offline course</span></div>
+        </div>
+        <a class="btn btn-primary" href="#book" style="width:100%">Book my slot <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSE AT A GLANCE ============ -->
+<section class="section section--sky-solid anchor" id="course">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> After the webinar</span>
+      <h2>The AST 30-Day AI Course</h2>
+      <p class="lead">A project-first crash course in AI for BTech (any branch) and BCA students, any year. It keeps one rhythm all month: learn, build, ship, review.</p>
     </div>
 
-    <div class="wb-steps" style="margin-top:44px">
-      <!-- Step 1 — pay -->
-      <div class="wb-step reveal" id="webinar-pay" data-upi="" data-payee="AST Ventures" data-amount="499">
-        <span class="wb-n">1</span>
-        <h3>Scan &amp; pay &#8377;499</h3>
-        <p>Scan the QR code with any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
-        <div class="wb-qr">
-          <span class="wb-qr-img" data-label="Payment QR">
-            <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code for AST Ventures — ₹499" loading="lazy">
-          </span>
-          <p class="wb-upi" hidden>UPI ID: <b data-upi-text></b></p>
-        </div>
-        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
-        <p class="wb-tip">On your phone? Take a screenshot of the QR, then open your UPI app and choose <em>Scan from gallery</em>.</p>
-      </div>
+    <div class="kpis reveal" style="margin-top:40px">
+      <div class="kpi"><b>30</b><span>days, starting on a Monday</span></div>
+      <div class="kpi"><b>60</b><span>hours in total</span></div>
+      <div class="kpi"><b>22</b><span>live 2-hour classes</span></div>
+      <div class="kpi"><b>4</b><span>deployed projects</span></div>
+      <div class="kpi"><b>25+</b><span>GitHub commits</span></div>
+    </div>
 
-      <!-- Step 2 — send screenshot -->
-      <div class="wb-step reveal">
-        <span class="wb-n">2</span>
-        <h3>Send the screenshot on WhatsApp</h3>
-        <p>Send your payment screenshot, with your name, to <b class="nowrap">+91 97116 68999</b>.</p>
-        <a class="btn btn-wa btn-sm" href="https://wa.me/919711668999?text=Hi%2C%20I%27ve%20paid%20%E2%82%B9499%20for%20the%20Agentic%20%26%20Generative%20AI%20webinar.%20Sending%20my%20payment%20screenshot.%0AName%3A%20" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
-        <div class="wb-warn" role="note">
-          <b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only by scanning the QR code in step 1.
+    <div class="glance" style="margin-top:26px">
+      <!-- 60-hour donut -->
+      <div class="glance-card reveal">
+        <h3>Where the 60 hours go</h3>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="44 hours live classes, 6 hours Saturday labs, 10 hours project work">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#E4EEFC" stroke-width="16"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#1F6FEB" stroke-width="16" stroke-dasharray="211.95 289.03" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#12A05F" stroke-width="16" stroke-dasharray="28.90 289.03" stroke-dashoffset="-211.95" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="16" stroke-dasharray="48.17 289.03" stroke-dashoffset="-240.85" transform="rotate(-90 60 60)"/>
+            <text x="60" y="57" text-anchor="middle" class="donut-n">60</text>
+            <text x="60" y="72" text-anchor="middle" class="donut-l">hours</text>
+          </svg>
+          <ul class="donut-key">
+            <li><i style="background:#1F6FEB"></i><b>44 h</b> live classes <span>22 &times; 2 h</span></li>
+            <li><i style="background:#12A05F"></i><b>6 h</b> Saturday labs <span>2 &times; 3 h, with mentors</span></li>
+            <li><i style="background:#F59E0B"></i><b>10 h</b> guided project work <span>3 projects</span></li>
+          </ul>
         </div>
       </div>
-
-      <!-- Step 3 — confirmed -->
-      <div class="wb-step reveal">
-        <span class="wb-n">3</span>
-        <h3>Get your seat confirmed</h3>
-        <p>Once we've checked your payment, we confirm your seat and send the joining link on WhatsApp.</p>
-        <ul class="checklist" style="margin-top:14px">
-          <li>Seat confirmation</li>
-          <li>Joining link before the session</li>
-          <li>Your &#8377;499 noted against your course fee</li>
+      <!-- inside a class -->
+      <div class="glance-card reveal">
+        <h3>Inside every 2-hour class</h3>
+        <div class="cls-bar" role="img" aria-label="10 minute standup, 35 minute concept and demo, 55 minute guided lab, 15 minute ship and show, 5 minute exit ticket">
+          <span style="flex:10;background:#93B9F7" title="Standup"></span>
+          <span style="flex:35;background:#3B86F7" title="Concept + live demo"></span>
+          <span style="flex:55;background:#123A8F" title="Guided lab"></span>
+          <span style="flex:15;background:#12A05F" title="Ship &amp; show"></span>
+          <span style="flex:5;background:#F59E0B" title="Exit ticket"></span>
+        </div>
+        <ul class="cls-key">
+          <li><i style="background:#93B9F7"></i><b>10 min</b> standup</li>
+          <li><i style="background:#3B86F7"></i><b>35 min</b> concept, with one live demo</li>
+          <li><i style="background:#123A8F"></i><b>55 min</b> guided lab, in pairs</li>
+          <li><i style="background:#12A05F"></i><b>15 min</b> ship &amp; show &mdash; code pushed to GitHub</li>
+          <li><i style="background:#F59E0B"></i><b>5 min</b> exit ticket + a 10-minute pre-read</li>
         </ul>
       </div>
     </div>
+
+    <!-- 30-day timeline -->
+    <div class="tl reveal" style="margin-top:26px">
+      <h3>Your 30 days</h3>
+      <ol class="tl-track">
+        <li><span class="tl-w">Week 1</span><b>Classes 1&ndash;5</b><em>Project 1 on the weekend</em></li>
+        <li><span class="tl-w">Week 2</span><b>Classes 6&ndash;10</b><em class="tl-lab">Build Lab 1 &middot; Sat, Day 13</em></li>
+        <li><span class="tl-w">Week 3</span><b>Classes 11&ndash;15</b><em>Project 2 on the weekend</em></li>
+        <li><span class="tl-w">Week 4</span><b>Classes 16&ndash;20</b><em class="tl-lab">Capstone Lab &middot; Sat, Day 27</em></li>
+        <li class="tl-end"><span class="tl-w">Days 29&ndash;30</span><b>Harden &amp; prepare</b><em class="tl-demo">&#127942; Demo Day</em></li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<!-- ============ WHAT YOU'LL LEARN ============ -->
-<section class="section section--sky-solid anchor" id="learn">
+<!-- ============ TRACKS + CURRICULUM ============ -->
+<section class="section anchor" id="curriculum">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> What you'll learn</span>
-      <h2>From using AI to building with it</h2>
-      <p class="lead">No coding or maths background needed. You'll see real tools working live, not slides about them.</p>
+      <span class="eyebrow"><span class="dot"></span> Two tracks &middot; the full curriculum</span>
+      <h2>Pick your track</h2>
+      <p class="lead">Same 30 days, same rhythm, different things you build. Not sure which? That's what the webinar is for.</p>
     </div>
-    <div class="grid g3" style="margin-top:44px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span><h3>Generative AI, explained</h3><p>What large language models actually do, where they're strong, and where they get things wrong.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><h3>Prompting that works</h3><p>How to get reliable, useful output &mdash; for study, projects and work &mdash; instead of generic answers.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><h3>Agentic AI</h3><p>AI agents that plan, use tools and complete multi-step tasks on their own &mdash; the biggest shift happening right now.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Live demos</h3><p>Watch an AI agent take on a real task end to end, and see what it takes to build one.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><h3>Careers in AI</h3><p>The roles opening up, the skills employers are hiring for, and how students in Punjab can get there.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><h3>Your next step</h3><p>How the online and offline courses continue from here &mdash; and how your &#8377;499 counts towards them.</p></div>
+
+    <div class="tabs reveal" data-tabs style="margin-top:36px">
+      <div class="tab-list" role="tablist">
+        <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" type="button"><span>Track A</span>Generative &amp; Agentic AI</button>
+        <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" type="button" tabindex="-1"><span>Track B</span>Full Stack with AI</button>
+      </div>
+
+      <!-- Track A -->
+      <div class="tab-panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+        <div class="track-head">
+          <p class="track-pitch">From a first API call to a deployed AI agent that reads documents, uses tools and acts.</p>
+          <p class="track-pre"><b>You need:</b> any programming language &mdash; C is enough. Python is taught from Class 1.</p>
+          <div class="chips"><span>Python</span><span>Gemini / OpenAI / Claude APIs</span><span>LangChain</span><span>ChromaDB</span><span>LangGraph</span><span>CrewAI</span><span>MCP</span><span>Streamlit</span><span>FastAPI</span></div>
+        </div>
+        <div class="acc">
+          <details open><summary><span class="acc-w">Week 1</span>LLMs, Python and prompting<span class="acc-n">5 classes + Project 1</span></summary>
+            <ol class="acc-list">
+              <li><b>How LLMs work</b><span>Same prompt on 3 models, temperature sweep</span></li>
+              <li><b>Python for AI</b><span>Command-line chatbot on the Gemini API</span></li>
+              <li><b>Prompt engineering</b><span>Prompt test sheet, 10 variants scored</span></li>
+              <li><b>Structured outputs</b><span>Resume-to-JSON extractor</span></li>
+              <li><b>Tools and memory</b><span>Bot with calculator, weather and SQL tools</span></li>
+              <li class="acc-proj"><b>Project 1 &middot; Campus Helpdesk Bot</b><span>Solo, 2 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 2</span>Embeddings and RAG<span class="acc-n">5 classes + Build Lab 1</span></summary>
+            <ol class="acc-list" start="6">
+              <li><b>Embeddings</b><span>Embed 50 sentences, find nearest neighbours</span></li>
+              <li><b>Chunking and vector DBs</b><span>Ingest the college syllabus PDFs (ChromaDB)</span></li>
+              <li><b>The RAG pipeline</b><span>Manual RAG, then a syllabus Q&amp;A bot (LangChain)</span></li>
+              <li><b>Better retrieval</b><span>Before/after hit-rate comparison</span></li>
+              <li><b>Evaluating RAG</b><span>20-question eval report (Ragas)</span></li>
+              <li class="acc-lab"><b>Build Lab 1 &middot; Ask My Notes</b><span>Upload PDFs, get cited answers, live link</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 3</span>AI agents<span class="acc-n">5 classes + Project 2</span></summary>
+            <ol class="acc-list" start="11">
+              <li><b>What an agent is</b><span>ReAct loop in plain Python</span></li>
+              <li><b>LangGraph</b><span>Research agent: search, summarise, verify</span></li>
+              <li><b>Human-in-the-loop</b><span>Email agent that stops for approval</span></li>
+              <li><b>Model Context Protocol</b><span>MCP server for the class timetable</span></li>
+              <li><b>Multi-agent teams</b><span>Researcher, writer and editor agents (CrewAI)</span></li>
+              <li class="acc-proj"><b>Project 2 &middot; Placement Prep Agent</b><span>Solo or pair, 3 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 4</span>Production: safety, cost, deployment<span class="acc-n">5 classes + Capstone Lab</span></summary>
+            <ol class="acc-list" start="16">
+              <li><b>Guardrails and safety</b><span>Add guards to your agent</span></li>
+              <li><b>Observability and cost</b><span>Cut cost per run by 30%, with evidence</span></li>
+              <li><b>Open models</b><span>Swap your app to a local model (Hugging Face, Ollama)</span></li>
+              <li><b>Deployment</b><span>Agent deployed with a public URL (FastAPI, Docker)</span></li>
+              <li><b>Capstone kickoff</b><span>Architecture one-pager signed off</span></li>
+              <li class="acc-lab"><b>Capstone Lab</b><span>End-to-end capstone demo deployed</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Days 29&ndash;30</span>Harden and Demo Day<span class="acc-n">Class 21 + Demo Day</span></summary>
+            <ol class="acc-list" start="21">
+              <li><b>Harden and prepare</b><span>Eval report v2, red-team another team, mock interviews</span></li>
+              <li class="acc-demo"><b>Demo Day</b><span>7-minute demo + 3-minute Q&amp;A before a panel</span></li>
+            </ol></details>
+        </div>
+      </div>
+
+      <!-- Track B -->
+      <div class="tab-panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+        <div class="track-head">
+          <p class="track-pitch">Build and deploy a real web app with login, a database and AI features &mdash; coding with AI tools the way working developers do.</p>
+          <p class="track-pre"><b>You need:</b> basic programming in any language. No web experience needed.</p>
+          <div class="chips"><span>HTML &amp; CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>PostgreSQL (Supabase)</span><span>Prisma</span><span>Auth</span><span>Vercel AI SDK</span><span>pgvector</span></div>
+        </div>
+        <div class="acc">
+          <details open><summary><span class="acc-w">Week 1</span>The web, JavaScript and AI assistants<span class="acc-n">5 classes + Project 1</span></summary>
+            <ol class="acc-list">
+              <li><b>How the web works; semantic HTML; Git</b><span>Profile page, first commit</span></li>
+              <li><b>CSS and responsive design</b><span>Responsive college-event page</span></li>
+              <li><b>JavaScript essentials</b><span>Vanilla-JS to-do list</span></li>
+              <li><b>DOM, events and APIs</b><span>Weather app on a public API</span></li>
+              <li><b>Coding with AI assistants</b><span>Quiz app with Copilot; fix 3 planted bugs without AI</span></li>
+              <li class="acc-proj"><b>Project 1 &middot; Portfolio Website</b><span>Solo, 2 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 2</span>TypeScript, React and Next.js<span class="acc-n">5 classes + Build Lab 1</span></summary>
+            <ol class="acc-list" start="6">
+              <li><b>TypeScript essentials</b><span>Typed expense calculator</span></li>
+              <li><b>React core</b><span>Movie search app with loading and error states</span></li>
+              <li><b>React patterns and UI</b><span>Task manager UI (React Hook Form, Zod, Tailwind, shadcn/ui)</span></li>
+              <li><b>Next.js App Router</b><span>Multi-page blog</span></li>
+              <li><b>Next.js on the server</b><span>Contact form through an API route</span></li>
+              <li class="acc-lab"><b>Build Lab 1 &middot; Campus Marketplace</b><span>Front end, live on Vercel</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 3</span>Databases, APIs and auth<span class="acc-n">5 classes + Project 2</span></summary>
+            <ol class="acc-list" start="11">
+              <li><b>SQL and PostgreSQL</b><span>Marketplace schema and 10 queries (Supabase)</span></li>
+              <li><b>Prisma ORM</b><span>Marketplace reading and writing Postgres</span></li>
+              <li><b>REST API design</b><span>Book API with automated tests</span></li>
+              <li><b>Authentication and security</b><span>Login, sign-up, protected routes</span></li>
+              <li><b>Files, secrets and caching</b><span>Image upload for listings</span></li>
+              <li class="acc-proj"><b>Project 2 &middot; Full-stack Campus Marketplace</b><span>Solo or pair, 3 h</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Week 4</span>AI inside the app, and shipping<span class="acc-n">5 classes + Capstone Lab</span></summary>
+            <ol class="acc-list" start="16">
+              <li><b>LLMs inside an app</b><span>AI description writer and chat helper</span></li>
+              <li><b>RAG in a web app</b><span>Smart search over listings (pgvector)</span></li>
+              <li><b>Tool calling in the app</b><span>Shopping assistant that runs real database queries</span></li>
+              <li><b>Shipping</b><span>CI pipeline green on every push (GitHub Actions)</span></li>
+              <li><b>Capstone kickoff</b><span>Architecture one-pager signed off</span></li>
+              <li class="acc-lab"><b>Capstone Lab</b><span>End-to-end capstone demo deployed</span></li>
+            </ol></details>
+          <details><summary><span class="acc-w">Days 29&ndash;30</span>Harden and Demo Day<span class="acc-n">Class 21 + Demo Day</span></summary>
+            <ol class="acc-list" start="21">
+              <li><b>Harden and prepare</b><span>Final release tagged; resume and GitHub review</span></li>
+              <li class="acc-demo"><b>Demo Day</b><span>7-minute demo + 3-minute Q&amp;A before a panel</span></li>
+            </ol></details>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FEE + COURSES ============ -->
+<!-- ============ CAPSTONES ============ -->
+<section class="section section--sky">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> The capstone</span>
+      <h2>Solve a real problem, for a real user</h2>
+      <p class="lead">In teams of three &mdash; at least one junior and one senior &mdash; you build, deploy and defend a product on Demo Day. Some of the themes:</p>
+    </div>
+    <div class="themes reveal" style="margin-top:36px">
+      <span class="theme">&#127806; Punjabi / Hindi crop-advisory bot</span>
+      <span class="theme">&#127891; Admissions helpdesk agent</span>
+      <span class="theme">&#129534; MSME invoice &amp; GST helper</span>
+      <span class="theme">&#9878;&#65039; Legal-aid FAQ agent</span>
+      <span class="theme">&#128188; Placement-cell assistant</span>
+      <span class="theme">&#127968; Hostel complaint tracker with AI triage</span>
+      <span class="theme">&#128200; Mandi price board with AI summaries</span>
+      <span class="theme">&#129309; Alumni mentoring platform</span>
+      <span class="theme">&#127973; Clinic booking with an AI FAQ</span>
+      <span class="theme">&#127915; Fest ticketing</span>
+      <span class="theme theme--own">&#10024; &hellip;or your own problem, with a real user</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Every year, one cohort</span>
+      <h2>Built for first-years and final-years alike</h2>
+      <p class="lead">Everyone follows the same 30 days. What changes is the lab tier you aim for and your role in the capstone team.</p>
+    </div>
+    <div class="tiers reveal" style="margin-top:36px">
+      <div class="tier-key">
+        <span><i class="t-core"></i><b>Core</b> what every student ships</span>
+        <span><i class="t-plus"></i><b>Plus</b> adds one real-world feature</span>
+        <span><i class="t-pro"></i><b>Pro</b> adds tests, evals, cost or security</span>
+      </div>
+      <div class="years">
+        <div class="year"><b>1st year</b><span>C or basic Python</span><em>6-hour bridge pack before Class 1, paired with a senior in labs</em><i class="t-core">Core</i></div>
+        <div class="year"><b>2nd year</b><span>Some programming, DSA in progress</span><em>Standard track</em><i class="t-plus">Core &rarr; Plus</i></div>
+        <div class="year"><b>3rd year</b><span>Has built projects</span><em>Plus labs and extras: hybrid retrieval, Docker, CI</em><i class="t-plus">Plus / Pro</i></div>
+        <div class="year"><b>Final year</b><span>Placement season</span><em>Pro labs, leads a capstone team, extra mock interviews</em><i class="t-pro">Pro</i></div>
+        <div class="year"><b>BCA / non-CS</b><span>Varies</span><em>Same bridge pack and diagnostic as 1st years</em><i class="t-plus">Core &rarr; Plus</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="section wb-dark">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Not a video course</span>
+      <h2>A person who answers</h2>
+      <p class="lead">Beyond the 60 hours, you get the things a self-paced video course can't give you.</p>
+    </div>
+    <div class="grid g4" style="margin-top:44px">
+      <div class="sup reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><h3>Interview support</h3><p>Coaching so you answer AI questions from your own project experience, not memorised definitions.</p></div>
+      <div class="sup reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.3V12l3.2 2"/></svg></span><h3>1:1 coaching</h3><p>Book a slot on a dedicated calendar link and get guidance on what you're stuck on.</p></div>
+      <div class="sup reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><h3>Mentors who build</h3><p>Coaches are industry professionals building products themselves &mdash; not just teaching about it.</p></div>
+      <div class="sup reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><h3>Lifetime project support</h3><p>A Discord community to keep building better projects and ask for guidance, long after Demo Day.</p></div>
+    </div>
+    <div class="ratio reveal">
+      <span><b>30&ndash;40</b> students per batch</span>
+      <span><b>1 trainer + 1 TA</b> for every 20 students</span>
+      <span><b>Same ratios</b> online and offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSESSMENT ============ -->
 <section class="section">
   <div class="wrap">
     <div class="split">
       <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span> Your &#8377;499 isn't spent</span>
-        <h2>It counts towards your course.</h2>
-        <p class="lead">If you join an AST course after the webinar, the full &#8377;499 is adjusted in your course fee &mdash; whichever format you pick.</p>
-        <div class="wb-formats">
-          <div class="wb-format"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6S14.3 18.2 12 20.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4Z"/></svg></span><div><b>Online course</b><span>Learn live from anywhere.</span></div></div>
-          <div class="wb-format"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.4V17c0 1.2 2.2 2.4 5 2.4s5-1.2 5-2.4v-4.6"/><path d="M21 9.5V15"/></svg></span><div><b>Offline course</b><span>Classroom batches at our Morinda centre.</span></div></div>
+        <span class="eyebrow"><span class="dot"></span> Assessment &amp; certificate</span>
+        <h2>No written exam. Every mark is shipped work.</h2>
+        <p class="lead">100 marks, all earned from things you built and deployed &mdash; including Demo Day, where you name your design's own weaknesses honestly.</p>
+        <div class="certs">
+          <div class="cert cert--d"><b>Distinction</b><span>90+ marks</span></div>
+          <div class="cert cert--m"><b>Merit</b><span>75&ndash;89 marks</span></div>
+          <div class="cert cert--c"><b>Completion</b><span>60&ndash;74 marks, capstone deployed, 80% attendance</span></div>
         </div>
       </div>
-      <div class="media-box reveal">
-        <h3 style="margin-bottom:6px">Offline centre</h3>
-        <p class="wb-address">SCO 67, Opp. Darpan Enclave,<br>Near Morinda &ndash; Chunni Bypass,<br>Morinda (Ropar), Punjab</p>
-        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener">Open in Google Maps <span class="arrow">&rarr;</span></a>
+      <div class="marks reveal">
+        <h3>How the 100 marks split</h3>
+        <div class="mk"><span>Daily labs &mdash; one commit per class</span><b>20</b><i style="width:100%"></i></div>
+        <div class="mk"><span>Projects 1 and 2</span><b>20</b><i style="width:100%"></i></div>
+        <div class="mk"><span>Capstone product</span><b>15</b><i style="width:75%"></i></div>
+        <div class="mk"><span>Exit tickets &amp; participation</span><b>15</b><i style="width:75%"></i></div>
+        <div class="mk"><span>Build Lab 1 project</span><b>10</b><i style="width:50%"></i></div>
+        <div class="mk"><span>Capstone engineering</span><b>10</b><i style="width:50%"></i></div>
+        <div class="mk"><span>Demo Day defence</span><b>10</b><i style="width:50%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section--sky-solid anchor" id="pricing">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Fees</span>
+      <h2>Start with &#8377;499. It counts towards your course.</h2>
+      <p class="lead">Everyone enters through the webinar. If you enrol, the full &#8377;499 is credited against your course fee.</p>
+    </div>
+    <div class="prices" style="margin-top:44px">
+      <div class="price price--entry reveal">
+        <span class="price-tag">Step 1 &middot; everyone</span>
+        <h3>Live webinar</h3>
+        <div class="price-n">&#8377;499</div>
+        <p class="price-sub">12 Dec &middot; 12 PM or 8 PM IST</p>
+        <ul class="checklist">
+          <li>Live demo of what the course builds</li>
+          <li>Which track suits you</li>
+          <li>Open Q&amp;A</li>
+          <li>&#8377;499 credited to your course fee</li>
+        </ul>
+        <a class="btn btn-primary" href="#book" style="width:100%">Book my seat <span class="arrow">&rarr;</span></a>
+      </div>
+      <div class="price reveal">
+        <span class="price-tag">Step 2 &middot; online batch</span>
+        <h3>30-Day AI Course &mdash; Online</h3>
+        <div class="price-n">&#8377;7,999</div>
+        <p class="price-sub"><b>&#8377;7,500</b> after your &#8377;499 webinar credit</p>
+        <ul class="checklist">
+          <li>Your choice of Track A or Track B</li>
+          <li>4 deployed projects + Demo Day</li>
+          <li>Interview support &amp; 1:1 coaching link</li>
+          <li>Lifetime Discord project support</li>
+          <li>Join from your own device</li>
+        </ul>
+      </div>
+      <div class="price reveal">
+        <span class="price-tag">Step 2 &middot; offline batch</span>
+        <h3>30-Day AI Course &mdash; Offline</h3>
+        <div class="price-n">&#8377;13,500</div>
+        <p class="price-sub"><b>&#8377;13,001</b> after your &#8377;499 webinar credit</p>
+        <ul class="checklist">
+          <li>Everything in the online batch</li>
+          <li>In-person labs at our Morinda centre</li>
+          <li>Mentor clinics on campus</li>
+          <li>Personal attention, in the room</li>
+        </ul>
+        <a class="price-map" href="https://www.google.com/maps/search/?api=1&amp;query=SCO+67+Opp+Darpan+Enclave+Near+Morinda+Chunni+Bypass+Morinda+Ropar+Punjab" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6S14.3 18.2 12 20.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4Z"/></svg></span>SCO 67, Opp. Darpan Enclave, Near Morinda&ndash;Chunni Bypass, Morinda (Ropar)</a>
+      </div>
+    </div>
+    <p class="price-next reveal">Want to go deeper afterwards? The course leads into AST's 4-month <b>Generative &amp; Agentic AI</b> and <b>Full Stack Development with AI</b> programmes.</p>
+  </div>
+</section>
+
+<!-- ============ SPEAKER ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="speaker reveal">
+      <div class="speaker-photo">
+        <!-- Drop a square headshot at assets/people/harman-puri.jpg — the initials show until then -->
+        <span class="person-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harman Puri" loading="lazy"></span>
+      </div>
+      <div class="speaker-body">
+        <span class="eyebrow"><span class="dot"></span> Your webinar host</span>
+        <h2>Dr. Harman Puri</h2>
+        <p class="lead">TEDx speaker and thought leader who builds AI and blockchain solutions for Fortune 500 companies &mdash; and teaches students to do the same.</p>
+        <div class="creds">
+          <span>&#127908; TEDx speaker</span>
+          <span>&#128214; Author, <i>Why Blockchain</i></span>
+          <span>&#128202; Launched the NASSCOM metaverse report</span>
+          <span>&#128250; Featured on 3.0 TV</span>
+          <span>&#127897;&#65039; Podcast host</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="wb-photo reveal">
+      <img src="assets/sessions/gulzar-ggi.jpg" alt="AST Ventures session at Gulzar Group of Institutes" loading="lazy" width="1100" height="1100">
+      <figcaption><b>From a recent session</b> &mdash; AI careers and the NASSCOM FutureSkills platform, with students at Gulzar Group of Institutes. AST has signed an MOU with DAV University, runs programs at DAVIET and Sant Baba Bhag Singh University, is training 100 teachers from 19 Chief Khalsa Diwan schools, and has taught at Atria University, NIT Patna, NIFT Panchkula, GNA University and LPU.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ BOOK ============ -->
+<section class="section wb-dark anchor" id="book">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Book your seat</span>
+      <h2>Three steps, two minutes</h2>
+    </div>
+
+    <div class="wb-steps" style="margin-top:44px">
+      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+        <span class="wb-n">1</span>
+        <h3>Scan &amp; pay &#8377;499</h3>
+        <p>Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
+        <div class="wb-qr">
+          <span class="wb-qr-img" data-label="Payment QR">
+            <img src="assets/webinar/payment-qr.jpg" alt="UPI payment QR code — UPI ID 9876000018@hdfc" loading="lazy">
+          </span>
+        </div>
+        <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
+        <p class="wb-tip">On your phone? Tap the button above, or screenshot the QR and use <em>Scan from gallery</em> in your UPI app. Check the amount is <b>&#8377;499</b> before you pay.</p>
+      </div>
+
+      <div class="wb-step reveal">
+        <span class="wb-n">2</span>
+        <h3>Send the screenshot on WhatsApp</h3>
+        <p>Pick your slot, then send your payment screenshot and name to <b class="nowrap">+91 97116 68999</b>.</p>
+        <div class="slot-pick" role="radiogroup" aria-label="Your slot">
+          <label><input type="radio" name="wb-slot" value="12:00 PM" checked><span>12:00 PM</span></label>
+          <label><input type="radio" name="wb-slot" value="8:00 PM"><span>8:00 PM</span></label>
+        </div>
+        <a class="btn btn-wa btn-sm" id="wb-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span>Send screenshot on WhatsApp</a>
+        <div class="wb-warn" role="note"><b>WhatsApp only.</b> Do <u>not</u> send any payment to this number. Pay only through the QR code in step 1.</div>
+      </div>
+
+      <div class="wb-step reveal">
+        <span class="wb-n">3</span>
+        <h3>You're in</h3>
+        <p>Once your payment is checked, we confirm your seat and send the joining link on WhatsApp.</p>
+        <ul class="checklist" style="margin-top:14px">
+          <li>Seat confirmed for your slot</li>
+          <li>Joining link before the session</li>
+          <li>&#8377;499 noted as credit against your course fee</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1875,13 +2644,17 @@ html.pop-open{overflow:hidden}
   <div class="wrap" style="max-width:900px">
     <div class="center reveal">
       <span class="eyebrow"><span class="dot"></span> Questions</span>
-      <h2>Before you book</h2>
+      <h2>Frequently asked</h2>
     </div>
     <div class="faq reveal" style="margin-top:36px">
-      <details open><summary>How do I pay?</summary><div class="body"><p>Only by scanning the QR code on this page with any UPI app. The WhatsApp number is for sending your screenshot &mdash; never send money to it.</p></div></details>
-      <details><summary>How is my seat confirmed?</summary><div class="body"><p>Send your payment screenshot and your name on WhatsApp to +91 97116 68999. Once the payment is checked, we confirm your seat and send the joining link there.</p></div></details>
-      <details><summary>How does the &#8377;499 adjustment work?</summary><div class="body"><p>If you enrol in an AST course &mdash; online or offline &mdash; the &#8377;499 you paid for the webinar is adjusted in your course fee. Keep your payment screenshot as a record.</p></div></details>
-      <details><summary>Do I need a laptop or any coding knowledge?</summary><div class="body"><p>No. A phone with a good internet connection is enough to join, and no coding background is needed.</p></div></details>
+      <details open><summary>When is the webinar?</summary><div class="body"><p>Saturday, 12 December 2026, with two slots: 12:00 PM or 8:00 PM IST. Choose one when you book; it's the same session either way.</p></div></details>
+      <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
+      <details><summary>How does the &#8377;499 credit work?</summary><div class="body"><p>If you enrol in the 30-Day AI Course, the full &#8377;499 is credited against the fee: you pay &#8377;7,500 for the online batch instead of &#8377;7,999, or &#8377;13,001 for the offline batch instead of &#8377;13,500. Keep your payment screenshot.</p></div></details>
+      <details><summary>Which track should I choose?</summary><div class="body"><p>Track A, Generative &amp; Agentic AI, if you want to build AI agents and RAG systems in Python. Track B, Full Stack with AI, if you want to build complete web apps with AI features. The webinar covers this in detail, and you can ask in the Q&amp;A.</p></div></details>
+      <details><summary>Do I need to know programming?</summary><div class="body"><p>Not for the webinar. For the course: Track A needs any programming language &mdash; C is enough, and Python is taught from Class 1. Track B needs basic programming in any language and no web experience. First-years and BCA students get a 6-hour bridge pack before Class 1.</p></div></details>
+      <details><summary>Is 30 days enough?</summary><div class="body"><p>It's a crash course: AI basics, four deployed projects and interview readiness. Depth comes afterwards, in the 4-month programmes it leads into.</p></div></details>
+      <details><summary>Why does the offline batch cost more?</summary><div class="body"><p>The offline batch pays for infrastructure and personal attention: in-person labs and mentor clinics at our Morinda centre. The curriculum, projects and assessment are the same in both.</p></div></details>
+      <details><summary>Is there an exam?</summary><div class="body"><p>No written exam. All 100 marks come from shipped work &mdash; daily labs, projects, the capstone and your Demo Day defence. Your certificate level (Distinction, Merit or Completion) follows from those marks.</p></div></details>
       <details><summary>I've paid but haven't heard back.</summary><div class="body"><p>Message us on WhatsApp at +91 97116 68999 with your screenshot and we'll sort it out.</p></div></details>
     </div>
   </div>
@@ -1890,18 +2663,18 @@ html.pop-open{overflow:hidden}
 <section class="section--tight">
   <div class="wrap">
     <div class="cta reveal">
-      <h2>Scan. Pay. Send your screenshot. You're in.</h2>
-      <p>&#8377;499, fully adjustable in your course fee &mdash; online or offline.</p>
+      <h2>Saturday, 12 December. Two slots. &#8377;499.</h2>
+      <p>Scan, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-outline-light" href="#curriculum">See the curriculum</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- sticky booking bar for phones -->
 <div class="wb-sticky" aria-hidden="true">
-  <span><b>&#8377;499</b> &middot; adjustable in course fee</span>
+  <span><b>&#8377;499</b> &middot; 12 Dec &middot; credited to course fee</span>
   <a class="btn btn-primary btn-sm" href="#book" tabindex="-1">Book seat</a>
 </div>
 </div><div class="page" data-page="intellistudio.html" hidden><section class="pagehero">
@@ -2476,6 +3249,9 @@ html.pop-open{overflow:hidden}
         <p class="lead">A network is only as strong as what it can certify, and who stands behind it.</p>
         <ul class="checklist">
           <li><strong>NASSCOM</strong> — certification in select areas under a signed memorandum of understanding, confirmed programme by programme before enrolment opens</li>
+          <li><strong>DAV University</strong> — memorandum of understanding signed</li>
+          <li><strong>DAVIET and Sant Baba Bhag Singh University</strong> — AST programs running</li>
+          <li><strong>Chief Khalsa Diwan</strong> — a faculty development program for 100 teachers from 19 schools in Amritsar</li>
           <li><strong>Schools and school groups</strong> — long-term lab, curriculum and teacher-training partnerships</li>
           <li><strong>Universities</strong> — co-branded Centres for Applied AI</li>
           <li><strong>Colleges and polytechnics</strong> — credit-bearing AI and blockchain courses under NEP 2020</li>
@@ -2521,8 +3297,8 @@ html.pop-open{overflow:hidden}
       <div class="reveal">
         <h2>Reach us directly</h2>
         <div class="media-box" style="margin-top:22px">
-          <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:palak@astventures.in">palak@astventures.in</a></span></div>
-          <div class="row"><span class="k">Phone</span><span class="v"><a href="tel:+919877688718">+91 98776 88718</a></span></div>
+          <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a></span></div>
+          <div class="row"><span class="k">Phone</span><span class="v"><a href="tel:+919711668999">+91 97116 68999</a></span></div>
           <div class="row"><span class="k">Campus</span><span class="v">Jalandhar, Punjab 144001</span></div>
           <div class="row"><span class="k">Hours</span><span class="v">Mon&ndash;Sat, 9:00&ndash;18:00 IST</span></div>
         </div>
@@ -2575,7 +3351,7 @@ html.pop-open{overflow:hidden}
       <h2>Prefer to visit?</h2>
       <p>The flagship campus in Jalandhar is open to schools, parents and prospective partners. Send us a message and we will arrange a time.</p>
       <div class="btn-row btn-row--center" style="margin-top:24px">
-        <a class="btn btn-light" href="mailto:palak@astventures.in">Email the team <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-light" href="mailto:akshiya@astventures.in">Email the team <span class="arrow">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -2587,7 +3363,7 @@ html.pop-open{overflow:hidden}
       <p class="desc">AI Skills &amp; Training. We build the delivery infrastructure for AI education in Punjab and tier-2 and tier-3 India — labs, curriculum, teachers and career programs.</p></div>
     <div><h5>Work with us</h5><a href="schools.html">For Schools</a><a href="colleges.html">For Colleges</a><a href="universities.html">For Universities</a><a href="programs.html">For Students &amp; Parents</a></div>
     <div><h5>Company</h5><a href="about.html">About AST</a><a href="about.html">Our thesis</a><a href="contact.html">Contact</a></div>
-    <div><h5>Reach us</h5><a href="mailto:palak@astventures.in">palak@astventures.in</a><a href="#">+91 98776 88718</a><a href="contact.html">Jalandhar, Punjab 144001, India</a></div>
+    <div><h5>Reach us</h5><a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a><a href="#">+91 97116 68999</a><a href="contact.html">Jalandhar, Punjab 144001, India</a></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 AST Ventures. AI Skills &amp; Training. All rights reserved.</span><span>Built in Jalandhar, Punjab.</span></div>
 </div></footer>
@@ -2783,6 +3559,18 @@ html.pop-open{overflow:hidden}
     catch (e) { return null; }
   }
 
+  // ad attribution — keep the first utm_source / utm_campaign a visitor arrived with,
+  // so a lead from the Instagram ad is still credited if they browse before submitting
+  var utm = {};
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('utm_source')) {
+      utm = { source: q.get('utm_source'), campaign: q.get('utm_campaign') || '' };
+      if (!store('ast-utm')) store('ast-utm', JSON.stringify(utm));
+    }
+    try { utm = JSON.parse(store('ast-utm')) || utm; } catch (e) {}
+  })();
+
   // ---------- lead popup (home page) ----------
   var pop = document.getElementById('lead-pop');
   if (pop) {
@@ -2842,14 +3630,17 @@ html.pop-open{overflow:hidden}
       if (msg) { err.textContent = msg; err.hidden = false; return; }
 
       var d = pop.dataset;
-      if (d.gform && d.eName && d.ePhone && d.eInterest) {
-        // Google Forms accepts a plain POST; no-cors means we can't read the reply, so we
-        // treat a sent request as success and only a network failure as an error
+      if (d.sheet) {
+        // Apps Script web app → "Leads" tab. no-cors means the reply can't be read, so a sent
+        // request counts as success and only a network failure is shown as an error.
         var body = new URLSearchParams();
-        body.append(d.eName, name); body.append(d.ePhone, phone); body.append(d.eInterest, interest);
+        body.append('name', name); body.append('phone', phone); body.append('interest', interest);
+        body.append('page', location.pathname.split('/').pop() || 'index.html');
+        body.append('utm_source', utm.source || ''); body.append('utm_campaign', utm.campaign || '');
+        body.append('website', form.querySelector('#lp-website').value);   // honeypot
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        fetch(d.gform, { method: 'POST', mode: 'no-cors', body: body })
+        fetch(d.sheet, { method: 'POST', mode: 'no-cors', body: body })
           .then(done)
           .catch(function () {
             btn.disabled = false;
@@ -2882,8 +3673,94 @@ html.pop-open{overflow:hidden}
               '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
     var ub = pay.querySelector('.wb-upi-btn');
     ub.href = upi; ub.hidden = false;
-    pay.querySelector('[data-upi-text]').textContent = pay.dataset.upi;
-    pay.querySelector('.wb-upi').hidden = false;
+    var upiLine = pay.querySelector('.wb-upi');   // optional: only when the QR image doesn't print the ID
+    if (upiLine) { upiLine.querySelector('[data-upi-text]').textContent = pay.dataset.upi; upiLine.hidden = false; }
+  }
+
+  // ---------- webinar: agent "terminal" — each step is a real Track A class ----------
+  var term = document.querySelector('[data-term]');
+  if (term) {
+    var STEPS = [
+      ['/ask', [['user: when is my DBMS exam, and what should I revise?'], ['planning… this needs 2 tools', 'dim'], ['◆ breaks the question into steps', 'ok']]],
+      ['/retrieve', [['searching syllabus PDFs in ChromaDB…'], ['3 chunks found · Unit 3 (normalisation), Unit 4 (transactions)', 'dim'], ['◆ RAG over your own notes · week 2', 'ok']]],
+      ['/tool', [['calling MCP server: class-timetable…'], ['DBMS · Fri 18 Dec · 10:00 AM · Room 204', 'dim'], ['◆ agents that use tools · week 3', 'ok']]],
+      ['/answer', [['DBMS is on 18 Dec at 10 AM. Revise Unit 3 and 4 —'], ['sources: syllabus p.12, p.19 · timetable', 'dim'], ['◆ cited answers, no guessing', 'ok']]],
+      ['/approve', [['send a revision reminder to WhatsApp? [y/n]'], ['waiting for a human…', 'dim'], ['◆ human-in-the-loop · week 3', 'ok']]],
+      ['/deploy', [['building Docker image… pushing… live ✓'], ['public URL ready · FastAPI + Docker', 'dim'], ['◆ deployed with a public URL · week 4', 'ok']]]
+    ];
+    var cmd = term.querySelector('[data-term-cmd]'), outBox = term.querySelector('[data-term-out]');
+    var keys = term.querySelectorAll('[data-step]'), cur = 0, auto = null;
+    function show(i) {
+      cur = i;
+      cmd.textContent = STEPS[i][0];
+      outBox.innerHTML = '';
+      STEPS[i][1].forEach(function (l, n) {
+        var p = document.createElement('p');
+        p.className = 'term-line' + (l[1] ? ' ' + l[1] : '');
+        p.style.animationDelay = (n * 0.28) + 's';
+        p.textContent = l[0];
+        outBox.appendChild(p);
+      });
+      keys.forEach(function (k) { k.classList.toggle('on', +k.dataset.step === i); });
+    }
+    keys.forEach(function (k) {
+      k.addEventListener('click', function () { clearInterval(auto); show(+k.dataset.step); });
+    });
+    show(0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      auto = setInterval(function () { show((cur + 1) % STEPS.length); }, 3800);
+  }
+
+  // ---------- webinar: countdown to the next slot ----------
+  var cd = document.getElementById('wb-countdown');
+  if (cd) {
+    var slots = cd.dataset.slots.split(',').map(function (s) { return new Date(s.trim()).getTime(); });
+    var cells = {}; cd.querySelectorAll('[data-cd]').forEach(function (el) { cells[el.dataset.cd] = el; });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      var now = Date.now(), next = slots.filter(function (t) { return t > now; })[0];
+      if (!next) {   // both slots have started — stop counting, don't show zeros forever
+        cd.querySelector('.wb-count-label').textContent = 'This webinar has started — message us on WhatsApp for the next date';
+        cd.querySelector('.wb-count-cells').hidden = true;
+        return;
+      }
+      var s = Math.floor((next - now) / 1000);
+      cells.d.textContent = pad(Math.floor(s / 86400)); cells.h.textContent = pad(Math.floor(s % 86400 / 3600));
+      cells.m.textContent = pad(Math.floor(s % 3600 / 60)); cells.s.textContent = pad(s % 60);
+      setTimeout(tick, 1000);
+    })();
+  }
+
+  // ---------- webinar: track tabs (arrow keys move between them) ----------
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role=tab]'));
+    function select(t) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  });
+
+  // ---------- webinar: WhatsApp message carries the chosen slot ----------
+  var wa = document.getElementById('wb-wa');
+  if (wa) {
+    var setWa = function () {
+      var slot = (document.querySelector('input[name=wb-slot]:checked') || {}).value || '';
+      var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+                 'Slot: ' + slot + ' IST\nName: \n(Payment screenshot attached)';
+      wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
+    };
+    document.querySelectorAll('input[name=wb-slot]').forEach(function (r) { r.addEventListener('change', setWa); });
+    setWa();
   }
 
   // savings estimator — every figure derives from the visible inputs

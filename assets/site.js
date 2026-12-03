@@ -156,6 +156,18 @@
     catch (e) { return null; }
   }
 
+  // ad attribution — keep the first utm_source / utm_campaign a visitor arrived with,
+  // so a lead from the Instagram ad is still credited if they browse before submitting
+  var utm = {};
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('utm_source')) {
+      utm = { source: q.get('utm_source'), campaign: q.get('utm_campaign') || '' };
+      if (!store('ast-utm')) store('ast-utm', JSON.stringify(utm));
+    }
+    try { utm = JSON.parse(store('ast-utm')) || utm; } catch (e) {}
+  })();
+
   // ---------- lead popup (home page) ----------
   var pop = document.getElementById('lead-pop');
   if (pop) {
@@ -215,14 +227,17 @@
       if (msg) { err.textContent = msg; err.hidden = false; return; }
 
       var d = pop.dataset;
-      if (d.gform && d.eName && d.ePhone && d.eInterest) {
-        // Google Forms accepts a plain POST; no-cors means we can't read the reply, so we
-        // treat a sent request as success and only a network failure as an error
+      if (d.sheet) {
+        // Apps Script web app → "Leads" tab. no-cors means the reply can't be read, so a sent
+        // request counts as success and only a network failure is shown as an error.
         var body = new URLSearchParams();
-        body.append(d.eName, name); body.append(d.ePhone, phone); body.append(d.eInterest, interest);
+        body.append('name', name); body.append('phone', phone); body.append('interest', interest);
+        body.append('page', location.pathname.split('/').pop() || 'index.html');
+        body.append('utm_source', utm.source || ''); body.append('utm_campaign', utm.campaign || '');
+        body.append('website', form.querySelector('#lp-website').value);   // honeypot
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        fetch(d.gform, { method: 'POST', mode: 'no-cors', body: body })
+        fetch(d.sheet, { method: 'POST', mode: 'no-cors', body: body })
           .then(done)
           .catch(function () {
             btn.disabled = false;
@@ -255,8 +270,94 @@
               '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
     var ub = pay.querySelector('.wb-upi-btn');
     ub.href = upi; ub.hidden = false;
-    pay.querySelector('[data-upi-text]').textContent = pay.dataset.upi;
-    pay.querySelector('.wb-upi').hidden = false;
+    var upiLine = pay.querySelector('.wb-upi');   // optional: only when the QR image doesn't print the ID
+    if (upiLine) { upiLine.querySelector('[data-upi-text]').textContent = pay.dataset.upi; upiLine.hidden = false; }
+  }
+
+  // ---------- webinar: agent "terminal" — each step is a real Track A class ----------
+  var term = document.querySelector('[data-term]');
+  if (term) {
+    var STEPS = [
+      ['/ask', [['user: when is my DBMS exam, and what should I revise?'], ['planning… this needs 2 tools', 'dim'], ['◆ breaks the question into steps', 'ok']]],
+      ['/retrieve', [['searching syllabus PDFs in ChromaDB…'], ['3 chunks found · Unit 3 (normalisation), Unit 4 (transactions)', 'dim'], ['◆ RAG over your own notes · week 2', 'ok']]],
+      ['/tool', [['calling MCP server: class-timetable…'], ['DBMS · Fri 18 Dec · 10:00 AM · Room 204', 'dim'], ['◆ agents that use tools · week 3', 'ok']]],
+      ['/answer', [['DBMS is on 18 Dec at 10 AM. Revise Unit 3 and 4 —'], ['sources: syllabus p.12, p.19 · timetable', 'dim'], ['◆ cited answers, no guessing', 'ok']]],
+      ['/approve', [['send a revision reminder to WhatsApp? [y/n]'], ['waiting for a human…', 'dim'], ['◆ human-in-the-loop · week 3', 'ok']]],
+      ['/deploy', [['building Docker image… pushing… live ✓'], ['public URL ready · FastAPI + Docker', 'dim'], ['◆ deployed with a public URL · week 4', 'ok']]]
+    ];
+    var cmd = term.querySelector('[data-term-cmd]'), outBox = term.querySelector('[data-term-out]');
+    var keys = term.querySelectorAll('[data-step]'), cur = 0, auto = null;
+    function show(i) {
+      cur = i;
+      cmd.textContent = STEPS[i][0];
+      outBox.innerHTML = '';
+      STEPS[i][1].forEach(function (l, n) {
+        var p = document.createElement('p');
+        p.className = 'term-line' + (l[1] ? ' ' + l[1] : '');
+        p.style.animationDelay = (n * 0.28) + 's';
+        p.textContent = l[0];
+        outBox.appendChild(p);
+      });
+      keys.forEach(function (k) { k.classList.toggle('on', +k.dataset.step === i); });
+    }
+    keys.forEach(function (k) {
+      k.addEventListener('click', function () { clearInterval(auto); show(+k.dataset.step); });
+    });
+    show(0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      auto = setInterval(function () { show((cur + 1) % STEPS.length); }, 3800);
+  }
+
+  // ---------- webinar: countdown to the next slot ----------
+  var cd = document.getElementById('wb-countdown');
+  if (cd) {
+    var slots = cd.dataset.slots.split(',').map(function (s) { return new Date(s.trim()).getTime(); });
+    var cells = {}; cd.querySelectorAll('[data-cd]').forEach(function (el) { cells[el.dataset.cd] = el; });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      var now = Date.now(), next = slots.filter(function (t) { return t > now; })[0];
+      if (!next) {   // both slots have started — stop counting, don't show zeros forever
+        cd.querySelector('.wb-count-label').textContent = 'This webinar has started — message us on WhatsApp for the next date';
+        cd.querySelector('.wb-count-cells').hidden = true;
+        return;
+      }
+      var s = Math.floor((next - now) / 1000);
+      cells.d.textContent = pad(Math.floor(s / 86400)); cells.h.textContent = pad(Math.floor(s % 86400 / 3600));
+      cells.m.textContent = pad(Math.floor(s % 3600 / 60)); cells.s.textContent = pad(s % 60);
+      setTimeout(tick, 1000);
+    })();
+  }
+
+  // ---------- webinar: track tabs (arrow keys move between them) ----------
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role=tab]'));
+    function select(t) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  });
+
+  // ---------- webinar: WhatsApp message carries the chosen slot ----------
+  var wa = document.getElementById('wb-wa');
+  if (wa) {
+    var setWa = function () {
+      var slot = (document.querySelector('input[name=wb-slot]:checked') || {}).value || '';
+      var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+                 'Slot: ' + slot + ' IST\nName: \n(Payment screenshot attached)';
+      wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
+    };
+    document.querySelectorAll('input[name=wb-slot]').forEach(function (r) { r.addEventListener('change', setWa); });
+    setWa();
   }
 
   // savings estimator — every figure derives from the visible inputs
