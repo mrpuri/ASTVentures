@@ -24,8 +24,8 @@
       </div>
 
       <div class="wb-hero2-cta">
-        <a class="btn btn-mint" href="#apply">Apply for a seat <span class="arrow">&rarr;</span></a>
-        <span class="wb-credit">{{icon:shield}}<span><b>First come, first served</b> &mdash; seats in each batch are limited</span></span>
+        <a class="btn btn-mint" href="#apply" data-seat-open>Apply for a seat <span class="arrow">&rarr;</span></a>
+        <span class="wb-credit">{{icon:shield}}<span><b>&#8377;500 books your seat</b> &mdash; first come, first served</span></span>
       </div>
 
       <ul class="tr-proof">
@@ -261,60 +261,89 @@
       <div class="reveal">
         <h3 class="tr-apply-h">How seats are allotted</h3>
         <ol class="tr-seat">
-          <li><b>Apply</b><span>Takes a minute &mdash; the form on this page</span></li>
-          <li><b>Counselling call</b><span>We help you pick the right track and centre</span></li>
-          <li><b>Seat confirmed</b><span>In the order applications arrive</span></li>
-          <li><b>Batch starts</b><span>Joining details on WhatsApp and email</span></li>
+          <li><b>Apply</b><span>Your name, university, phone and preferred centre</span></li>
+          <li><b>Pay the &#8377;500 booking amount</b><span>Scan the QR code in the form &mdash; any UPI app</span></li>
+          <li><b>Seat confirmed</b><span>As soon as we verify your booking amount</span></li>
+          <li><b>Batch starts</b><span>Joining details on WhatsApp</span></li>
         </ol>
-        <p class="tr-seat-note"><span class="wb-live"></span> When a batch fills, new applications move to the next one.</p>
+        <p class="tr-seat-note"><span class="wb-live"></span> Seats go in the order bookings are confirmed. When a batch fills, new bookings move to the next one.</p>
       </div>
-      <div class="form-card reveal">
-        <div class="form-success" role="status"></div>
-        <form data-enquiry="training">
-          <div class="field-row">
-            <div class="field"><label for="t-track">Track</label>
-              <select id="t-track" name="track">
-                <option>Agentic &amp; Generative AI</option>
-                <option>Full Stack with AI</option>
-                <option>Cybersecurity</option>
-                <option>Blockchain</option>
-                <option>Not sure yet &mdash; please advise</option>
-              </select>
-            </div>
-            <div class="field"><label for="t-centre">Where</label>
-              <select id="t-centre" name="centre">
-                <option>Jalandhar (opp. bus stand)</option>
-                <option>Near Chandigarh University</option>
-                <option>On my campus</option>
-              </select>
-            </div>
-          </div>
-          <div class="field"><label for="t-type">Training type</label>
-            <select id="t-type" name="training">
-              <option>Industrial training (PTU)</option>
-              <option>Industrial training (other university)</option>
-              <option>Skill training for a job</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required placeholder="Full name"></div>
-            <div class="field"><label for="t-phone">Mobile (WhatsApp)</label><input id="t-phone" type="tel" name="phone" autocomplete="tel" required placeholder="10-digit mobile number"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="t-college">College / university</label><input id="t-college" name="college" placeholder="e.g. DAVIET, Jalandhar"></div>
-            <div class="field"><label for="t-course">Course &amp; semester</label><input id="t-course" name="course" placeholder="e.g. B.Tech CSE, 6th sem"></div>
-          </div>
-          <div class="field"><label for="t-email">Email</label><input id="t-email" type="email" name="email" autocomplete="email" placeholder="you@example.com"></div>
-          <div class="field"><label for="t-msg">Anything we should know?</label><textarea id="t-msg" name="message" placeholder="Training dates your college needs, questions about fees or timings."></textarea></div>
-          <button class="btn btn-primary" type="submit" style="width:100%">Apply for a seat <span class="arrow">&rarr;</span></button>
-          <p class="form-note">We call back within two working days. Prefer a webinar first? <a href="webinar.html">Join a &#8377;499 live session</a>.</p>
-        </form>
+      <div class="tr-book reveal">
+        <span class="tr-book-tag">Seat booking</span>
+        <div class="tr-book-amt">&#8377;500</div>
+        <p class="tr-book-sub">books your seat in the next batch</p>
+        <ul class="checklist">
+          <li>Takes two minutes &mdash; details, then scan and pay</li>
+          <li>Pick your track and centre: Jalandhar, near Chandigarh University, or your campus</li>
+          <li>Seat confirmed once the booking amount is verified</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-seat-open style="width:100%">Apply for a seat <span class="arrow">&rarr;</span></button>
+        <p class="form-note">Questions first? <a href="https://wa.me/919711668999" target="_blank" rel="noopener">WhatsApp us</a> or <a href="contact.html#enquiry">send a message</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="wb-sticky" aria-hidden="true">
-  <span><b>Limited seats</b> &middot; first come, first served</span>
-  <a class="btn btn-primary btn-sm" href="#apply" tabindex="-1">Apply</a>
+<div class="wb-sticky">
+  <span><b>&#8377;500</b> &middot; books your seat</span>
+  <button class="btn btn-primary btn-sm" type="button" data-seat-open>Apply</button>
 </div>
+
+<!-- ============ SEAT BOOKING POPUP ============
+     Step 1 → "Training applications" tab (form=booking, notes "Seat booking ₹500 · payment not yet checked")
+     Step 2 → QR (same UPI ID as the webinar), one-tap UPI with am=500, WhatsApp screenshot -->
+<div class="lead-pop seat-pop" id="seat-pop" role="dialog" aria-modal="true" aria-labelledby="seat-pop-title" hidden
+     data-upi-uri="upi://pay?pa=Vyapar.179019257404@hdfcbank&amp;pn=Default&amp;mc=8999&amp;tr=STQU179019257404&amp;cu=INR" data-amount="500">
+  <div class="lead-pop-backdrop" data-close></div>
+  <div class="lead-pop-card">
+    <button class="lead-pop-x" type="button" aria-label="Close" data-close>&times;</button>
+
+    <div class="seat-step" data-step="1">
+      <span class="eyebrow"><span class="dot"></span> Step 1 of 2 &middot; your details</span>
+      <h2 id="seat-pop-title">Apply for a seat</h2>
+      <p class="lead-pop-sub">Seats are limited and confirmed on the &#8377;500 booking amount.</p>
+      <form class="lead-pop-form" novalidate>
+        <div class="hp" aria-hidden="true"><label for="sp-website">Website</label><input id="sp-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="sp-name">Student name</label><input id="sp-name" name="name" autocomplete="name" required placeholder="Full name"></div>
+        <div class="field"><label for="sp-uni">University / college</label><input id="sp-uni" name="college" required placeholder="e.g. IKGPTU &middot; DAVIET, Jalandhar"></div>
+        <div class="field"><label for="sp-phone">Phone (WhatsApp)</label><input id="sp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile number"></div>
+        <div class="field-row">
+          <div class="field"><label for="sp-track">Track</label>
+            <select id="sp-track" name="track">
+              <option>Agentic &amp; Generative AI</option>
+              <option>Full Stack with AI</option>
+              <option>Cybersecurity</option>
+              <option>Blockchain</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field"><label for="sp-loc">Preferred location</label>
+            <select id="sp-loc" name="centre">
+              <option>Jalandhar (opp. bus stand)</option>
+              <option>Near Chandigarh University</option>
+              <option>On my campus</option>
+            </select>
+          </div>
+        </div>
+        <div class="seat-amt"><span>Booking amount</span><b>&#8377;500</b></div>
+        <p class="lead-pop-err" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Continue to payment <span class="arrow">&rarr;</span></button>
+      </form>
+    </div>
+
+    <div class="seat-step" data-step="2" hidden>
+      <span class="eyebrow"><span class="dot"></span> Step 2 of 2 &middot; pay &#8377;500</span>
+      <h2>Scan &amp; pay to book, <span data-seat-name></span></h2>
+      <p class="lead-pop-sub">Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
+      <div class="seat-qr">
+        <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code — UPI ID Vyapar.179019257404@hdfcbank" width="816" height="816">
+        <div class="seat-qr-amt">&#8377;500</div>
+      </div>
+      <p class="wb-upi-id">UPI ID <code>Vyapar.179019257404@hdfcbank</code></p>
+      <a class="btn btn-ghost seat-upi" href="#" hidden>Pay &#8377;500 with a UPI app</a>
+      <a class="btn btn-wa seat-wa" href="https://wa.me/919711668999" target="_blank" rel="noopener" style="width:100%">Send payment screenshot on WhatsApp</a>
+      <div class="wb-warn"><b>Your seat is confirmed once we verify the &#8377;500 booking amount</b> &mdash; we'll confirm on WhatsApp. Pay only through this QR code; the WhatsApp number is for screenshots only.</div>
+    </div>
+  </div>
+</div>
+

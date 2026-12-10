@@ -405,6 +405,80 @@
     });
   }
 
+  // ---------- trainings: seat-booking popup (details → sheet, then ₹500 QR + WhatsApp) ----------
+  var seat = document.getElementById('seat-pop');
+  if (seat) {
+    var sForm = seat.querySelector('form'), sErr = seat.querySelector('.lead-pop-err');
+    var sLast = null, booked = null;
+    function sOpen(e) {
+      if (e) e.preventDefault();
+      sLast = document.activeElement;
+      seat.hidden = false;
+      document.documentElement.classList.add('pop-open');
+      requestAnimationFrame(function () { seat.classList.add('is-open'); });
+      setTimeout(function () { var f = seat.querySelector('.seat-step:not([hidden]) input:not([tabindex="-1"]), .seat-step:not([hidden]) a'); if (f) f.focus(); }, 60);
+    }
+    function sClose() {
+      seat.classList.remove('is-open');
+      document.documentElement.classList.remove('pop-open');
+      setTimeout(function () { seat.hidden = true; }, 250);
+      if (sLast && sLast.focus) sLast.focus();
+    }
+    document.querySelectorAll('[data-seat-open]').forEach(function (b) { b.addEventListener('click', sOpen); });
+    seat.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', sClose); });
+    seat.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { sClose(); return; }
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(seat.querySelectorAll('a[href],button,input,select'), function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    if (location.hash === '#book-seat') sOpen();
+
+    function showPay() {
+      seat.querySelector('[data-step="1"]').hidden = true;
+      var st2 = seat.querySelector('[data-step="2"]');
+      st2.hidden = false;
+      st2.querySelector('[data-seat-name]').textContent = booked.name.split(' ')[0];
+      var upi = st2.querySelector('.seat-upi');
+      if (seat.dataset.upiUri) {
+        upi.href = seat.dataset.upiUri + '&am=' + seat.dataset.amount + '&tn=' + encodeURIComponent('AST training seat booking');
+        upi.hidden = false;
+      }
+      var text = "Hi, I've paid ₹500 to book a training seat.\nName: " + booked.name +
+                 '\nUniversity / college: ' + booked.college + '\nTrack: ' + booked.track +
+                 '\nPreferred location: ' + booked.centre + '\nMobile: ' + booked.phone + '\n(Payment screenshot attached)';
+      st2.querySelector('.seat-wa').href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
+      seat.querySelector('.lead-pop-card').scrollTop = 0;
+    }
+
+    sForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sErr.hidden = true;
+      var v = function (id) { return sForm.querySelector(id).value.trim(); };
+      var d = { name: v('#sp-name'), college: v('#sp-uni'), phone: v('#sp-phone'), track: v('#sp-track'), centre: v('#sp-loc') };
+      var msg = !d.name ? 'Please enter the student\'s name.'
+        : !d.college ? 'Please enter your university or college.'
+        : !/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(d.phone) ? 'Please enter a valid 10-digit mobile number.' : '';
+      if (msg) { sErr.textContent = msg; sErr.hidden = false; return; }
+      var btn = sForm.querySelector('button[type=submit]');
+      btn.disabled = true;
+      sendToSheet({ form: 'booking', name: d.name, college: d.college, phone: d.phone, track: d.track, centre: d.centre,
+                    training: 'Seat booking (₹500)', interest: 'Training seat booking (₹500)',
+                    website: sForm.querySelector('#sp-website').value })   // honeypot
+        .then(function () {
+          booked = d;
+          store('ast-lead-pop', 'done');
+          showPay();
+        }, function () {
+          btn.disabled = false;
+          sErr.textContent = 'Could not send — check your connection and try again.';
+          sErr.hidden = false;
+        });
+    });
+  }
+
   // savings estimator — every figure derives from the visible inputs
   document.querySelectorAll('[data-estimator]').forEach(function (est) {
     var WEEKS_PER_MONTH = 52 / 12;

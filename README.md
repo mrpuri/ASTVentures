@@ -11,7 +11,7 @@ No build step, no dependencies. Upload the folder to any web host and it runs.
 | `schools.html` | AI Campus-in-a-Box (CBSE 2026–27 mandate) + school enquiry form |
 | `colleges.html` | NEP-aligned AI & blockchain courses for colleges + enquiry form |
 | `universities.html` | Centre for Applied AI + campus enquiry form |
-| `trainings.html` | **Trainings** (first in the nav) — industrial and job-skill training in Agentic & Generative AI, Full Stack with AI, Cybersecurity and Blockchain; PTU-aligned; career counselling and personality development; centres (Jalandhar opp. bus stand, near Chandigarh University, on campus); limited seats, first come first served; application form |
+| `trainings.html` | **Trainings** (first in the nav) — industrial and job-skill training in Agentic & Generative AI, Full Stack with AI, Cybersecurity and Blockchain; PTU-aligned; career counselling and personality development; centres (Jalandhar opp. bus stand, near Chandigarh University, on campus); limited seats, first come first served; **"Apply for a seat" popup** (name, university, phone, track, preferred location → ₹500 booking QR + WhatsApp screenshot; seat confirmed once the booking amount is verified) |
 | `programs.html` | AI Career Program & Young AI Innovators + application form |
 | `webinar.html` | Ad landing page — Agentic & Generative AI live webinar, ₹499 via UPI QR, booking on WhatsApp |
 | `intellistudio.html` | Intellistudio — AST's own AI platform (knowledge brain, agents, document intelligence, workflow automation), with a savings estimator + walkthrough form |
@@ -178,7 +178,7 @@ Script in `integrations/leads-to-sheet.gs`. The web-app URL lives in one place �
 | College enquiry | `colleges.html` | **Colleges** |
 | University enquiry | `universities.html` | **Universities** |
 | Student application | `programs.html` | **Student applications** |
-| Training application | `trainings.html` | **Training applications** |
+| Training seat booking (popup) | `trainings.html` | **Training applications** (Follow-up notes: "Seat booking ₹500 · payment not yet checked") |
 | Intellistudio walkthrough | `intellistudio.html` | **Intellistudio** |
 | GCC feasibility note | `gcc.html` | **GCC enquiries** |
 | Contact form | `contact.html` | **Contact** |

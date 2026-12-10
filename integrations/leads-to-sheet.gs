@@ -3,6 +3,7 @@
  *
  *   Home-page popup + webinar "Reserve my seat"  →  Leads tab
  *   School / college / university / student / training / Intellistudio / GCC / contact forms
+ *   Trainings "Apply for a seat" popup (form=booking)  →  Training applications, noted as a ₹500 booking
  *                                                →  one tab each (see FORMS below)
  *
  * Every row ends with: Page | Ad source | Ad campaign | Status (starts "New") | Follow-up notes
@@ -34,6 +35,7 @@ const FORMS = {
   intellistudio: { tab: 'Intellistudio', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['product', 'Industry'], ['size', 'Employees'], ['area', 'Where it hurts most'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Anything else']] },
   gcc: { tab: 'GCC enquiries', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['hq', 'Headquartered in'], ['function', 'Functions first'], ['size', 'Year-1 team'], ['email', 'Work email'], ['phone', 'Phone'], ['message', 'Anything else']] },
   training: { tab: 'Training applications', fields: [['track', 'Track'], ['centre', 'Centre'], ['training', 'Training type'], ['name', 'Student name'], ['phone', 'Phone'], ['email', 'Email'], ['college', 'College / university'], ['course', 'Course & semester'], ['message', 'Notes from student']] },
+  booking: { tab: 'Training applications', note: 'Seat booking ₹500 · payment not yet checked', fields: [['track', 'Track'], ['centre', 'Centre'], ['training', 'Training type'], ['name', 'Student name'], ['phone', 'Phone'], ['email', 'Email'], ['college', 'College / university'], ['course', 'Course & semester'], ['message', 'Notes from student']] },
   general: { tab: 'Contact', fields: [['type', 'Getting in touch as'], ['name', 'Name'], ['org', 'Organisation'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City'], ['message', 'Message']] },
 };
 
@@ -78,7 +80,7 @@ function saveEnquiry(def, p) {
       if (f[0] === 'phone') return asText(p.phone, 30);
       return clean(p[f[0]], f[0] === 'message' ? 2000 : 160);
     }))
-    .concat([clean(p.page, 120), clean(p.utm_source, 80), clean(p.utm_campaign, 120), 'New', '']);
+    .concat([clean(p.page, 120), clean(p.utm_source, 80), clean(p.utm_campaign, 120), 'New', def.note || '']);
 
   const headers = ['Submitted (IST)'].concat(def.fields.map(function (f) { return f[1]; }), TAIL);
   append(def.tab, headers, row);
