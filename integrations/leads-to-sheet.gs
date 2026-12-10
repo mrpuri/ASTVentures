@@ -2,7 +2,7 @@
  * AST Ventures — every website form → the Webinar-responses Google Sheet
  *
  *   Home-page popup + webinar "Reserve my seat"  →  Leads tab
- *   School / college / university / student / Intellistudio / GCC / contact forms
+ *   School / college / university / student / training / Intellistudio / GCC / contact forms
  *                                                →  one tab each (see FORMS below)
  *
  * Every row ends with: Page | Ad source | Ad campaign | Status (starts "New") | Follow-up notes
@@ -33,6 +33,7 @@ const FORMS = {
   student: { tab: 'Student applications', fields: [['program', 'Program'], ['name', 'Student name'], ['grade', 'Class / qualification'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City'], ['message', 'Notes from student']] },
   intellistudio: { tab: 'Intellistudio', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['product', 'Industry'], ['size', 'Employees'], ['area', 'Where it hurts most'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Anything else']] },
   gcc: { tab: 'GCC enquiries', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['hq', 'Headquartered in'], ['function', 'Functions first'], ['size', 'Year-1 team'], ['email', 'Work email'], ['phone', 'Phone'], ['message', 'Anything else']] },
+  training: { tab: 'Training applications', fields: [['track', 'Track'], ['centre', 'Centre'], ['training', 'Training type'], ['name', 'Student name'], ['phone', 'Phone'], ['email', 'Email'], ['college', 'College / university'], ['course', 'Course & semester'], ['message', 'Notes from student']] },
   general: { tab: 'Contact', fields: [['type', 'Getting in touch as'], ['name', 'Name'], ['org', 'Organisation'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City'], ['message', 'Message']] },
 };
 

@@ -13,6 +13,7 @@ INSTAGRAM = "https://www.instagram.com/schoolofai_2026/"
 SHEET_URL = "https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hRegAD8zaxQMGwQ8yRylNpz8Kr4B034bQZvpN7r09_Bj/exec"
 
 NAV = [
+    ("trainings.html", "Trainings"),
     ("Education", [
         ("schools.html", "Schools", "AI labs, curriculum and teachers"),
         ("colleges.html", "Colleges", "FDPs, incubation and industry links"),
@@ -121,6 +122,7 @@ FOOTER = f"""</main>
         <a href="colleges.html">Colleges</a>
         <a href="universities.html">Universities</a>
         <a href="programs.html">Students &amp; Parents</a>
+        <a href="trainings.html">Trainings &middot; limited seats</a>
         <a href="webinar.html">Live webinar &middot; &#8377;499</a>
       </div>
       <div>
@@ -160,6 +162,8 @@ FOOTER = f"""</main>
 PAGES = [
     ("index.html", "AST Ventures — AI training for students, teachers and institutions in Punjab",
      "AST Ventures trains Punjab's students and teachers in AI: certified student programmes, faculty development, and AI partnerships with schools, colleges and universities. Campuses in Jalandhar, Morinda and Ludhiana."),
+    ("trainings.html", "Industrial Training in AI, Full Stack, Cybersecurity &amp; Blockchain | AST Ventures",
+     "Industry-focused training for students: Agentic &amp; Generative AI, Full Stack with AI, Cybersecurity and Blockchain. PTU-aligned industrial training, career counselling and personality development. Centres in Jalandhar, near Chandigarh University, or on your campus. Limited seats."),
     ("schools.html", "AI Campus-in-a-Box for Schools | AST Ventures",
      "Meet the CBSE AI mandate properly. AST Ventures installs the lab, the curriculum and the trained teachers, run on our platform — for schools across Punjab."),
     ("colleges.html", "Faculty development, incubation and industry links for Colleges | AST Ventures",

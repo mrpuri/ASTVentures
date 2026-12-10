@@ -1015,6 +1015,198 @@ html.pop-open{overflow:hidden}
 .wb-next{color:#C9D6EA;font-size:.95rem}
 @media(min-width:901px){.split--contact{grid-template-columns:.85fr 1.15fr}}
 
+/* ---------- trainings page ---------- */
+.tr-tracks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tr-tracks a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);color:#E6EEF9;font:700 .86rem 'Jakarta',sans-serif;transition:background .2s}
+.tr-tracks a:hover{background:rgba(255,255,255,.14)}
+.tr-tracks i{width:9px;height:9px;border-radius:50%}
+.tr-proof{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.1);font-size:.88rem;color:#AFC1DA}
+.tr-proof li::before{content:'✦';color:var(--mint);margin-right:8px;font-size:.7rem}
+.tr-proof b{color:#fff}
+.tr-path{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:28px 26px;backdrop-filter:blur(6px)}
+.tr-path-h{font:700 .74rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7F93B2;margin:0 0 18px}
+.tr-path ol{list-style:none;margin:0;padding:0;position:relative}
+.tr-path ol::before{content:'';position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(#3B86F7,#6EE7B7)}
+.tr-path li{position:relative;display:flex;gap:16px;align-items:flex-start;padding:10px 0}
+.tr-dot{position:relative;flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0F2347;
+  border:2px solid #3B86F7;color:#fff;font:800 .9rem 'Jakarta',sans-serif}
+.tr-end .tr-dot{background:var(--mint);border-color:var(--mint);color:#062A1D}
+.tr-path b{display:block;color:#fff;font-family:'Jakarta',sans-serif;font-size:1rem}
+.tr-path em{font-style:normal;font-size:.86rem;color:#AFC1DA}
+
+.tr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tr-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm);overflow:hidden}
+.tr-card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.tr-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tr-ico .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c2);margin:0}
+.tr-ico .ico svg{width:24px;height:24px;stroke:var(--c);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tr-tag{font:700 .68rem 'Jakarta',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c);background:var(--c2);padding:5px 10px;border-radius:100px}
+.tr-card h3{margin-bottom:6px}
+.tr-card>p{color:var(--muted);font-size:.95rem}
+.tr-sub{font:700 .7rem 'Jakarta',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.tr-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.tr-list li{position:relative;padding-left:24px;font-size:.93rem;color:var(--text)}
+.tr-list li::before{content:'';position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:4px;background:var(--c)}
+.chips--left{justify-content:flex-start}
+.tr-roles{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--navy);font-weight:600}
+.tr-roles span{display:block;font:700 .68rem 'Jakarta',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+
+.tr-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.tr-vs-col{border-radius:var(--radius-lg);padding:26px 28px}
+.tr-vs-col--no{background:#fff;border:1px solid var(--line)}
+.tr-vs-col--yes{background:linear-gradient(160deg,#F1FBF6,#fff);border:2px solid #BFE8D4;box-shadow:0 16px 40px rgba(18,160,95,.14)}
+.tr-vs-col h3{margin-bottom:14px}
+.tr-vs-col--no h3{color:var(--muted)}
+.tr-vs-col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.tr-vs-col li{position:relative;padding-left:30px;font-size:.95rem}
+.tr-vs-col li::before{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.tr-vs-col--no li{color:var(--muted)}
+.tr-vs-col--no li::before{content:'✕';background:#F1F4F9;color:#94A3B8}
+.tr-vs-col--yes li::before{content:'✓';background:#12A05F;color:#fff}
+.tr-vs-mid{align-self:center;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 .9rem 'Jakarta',sans-serif}
+@media(min-width:761px){.tl-track--4{grid-template-columns:repeat(4,1fr)}}
+
+.tr-two{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.tr-two li{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#AFC1DA;font-size:.93rem}
+.tr-two b{display:block;color:#fff;font-family:'Jakarta',sans-serif;margin-bottom:3px}
+.tr-wheel{width:100%;max-width:560px;display:block;margin:0 auto;overflow:visible}
+.tw-c{font:800 30px 'Jakarta',sans-serif;fill:#fff}
+.tw-cs{font:500 15px 'InterAST',sans-serif;fill:#AFC1DA}
+.tw-node text{font:600 19px 'InterAST',sans-serif;fill:#DCE6F5}
+.tw-node--b circle{fill:#3B86F7}
+.tw-node--g circle{fill:#6EE7B7}
+.tw-l{font:800 14px 'Jakarta',sans-serif;letter-spacing:.16em}
+.tw-l--b{fill:#7FB0FF}.tw-l--g{fill:#6EE7B7}
+
+.kpis--4{grid-template-columns:repeat(4,1fr)}
+.tr-partners{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:22px}
+.tr-partners span{font:700 .72rem 'Jakarta',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.tr-partners b{font:700 .86rem 'Jakarta',sans-serif;color:var(--navy);padding:7px 13px;border-radius:100px;background:var(--sky-2);border:1px solid var(--line)}
+.links--4{grid-template-columns:repeat(4,1fr)}
+
+.tr-centres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tr-centre{display:flex;flex-direction:column;gap:4px;padding:24px;border-radius:var(--radius-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.tr-centre--alt{border-style:dashed;border-color:rgba(110,231,183,.5)}
+.tr-pin .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(59,134,247,.18);margin:0 0 10px}
+.tr-centre--alt .tr-pin .ico{background:rgba(110,231,183,.16)}
+.tr-pin .ico svg{width:22px;height:22px;stroke:#7FB0FF;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tr-centre--alt .tr-pin .ico svg{stroke:var(--mint)}
+.tr-centre b{color:#fff;font-family:'Jakarta',sans-serif;font-size:1.1rem}
+.tr-centre>span:last-child{color:#AFC1DA;font-size:.9rem}
+.tr-apply{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,4vw,56px);align-items:start;margin-top:40px}
+.tr-apply-h{margin-bottom:18px}
+.tr-seat{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.tr-seat li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.tr-seat li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;background:var(--blue);color:#fff;font:800 .85rem 'Jakarta',sans-serif}
+.tr-seat li:nth-child(3)::before{background:var(--mint);color:#062A1D}
+.tr-seat b{display:block;color:#fff;font-family:'Jakarta',sans-serif}
+.tr-seat span{font-size:.88rem;color:#AFC1DA}
+.tr-seat-note{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.88rem;color:#C9D6EA}
+.wb-dark .form-card{color:var(--text)}
+
+@media(max-width:980px){.links--4{grid-template-columns:repeat(2,1fr)}.kpis--4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.tr-grid,.tr-apply{grid-template-columns:1fr}.tr-centres{grid-template-columns:1fr}
+  .tr-vs{grid-template-columns:1fr}.tr-vs-mid{justify-self:center}}
+@media(max-width:560px){.links--4{grid-template-columns:1fr}}
+.videos--4{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.videos--4{grid-template-columns:1fr}}
+
+/* ---------- home hero: "who we train" infographic ---------- */
+.hp-svg{position:relative;z-index:1;display:block;width:100%;height:auto;margin:-6px 0 4px;overflow:visible}
+.hp-line{stroke:rgba(255,255,255,.28);stroke-width:2;stroke-dasharray:5 7;fill:none;animation:hp-flow 1.4s linear infinite}
+.hp-orbit{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5;stroke-dasharray:2 8;transform-origin:200px 125px;animation:hp-spin 22s linear infinite}
+.hp-hub{fill:#fff}
+.hp-pulse{fill:rgba(255,255,255,.35);transform-origin:200px 125px;animation:hp-pulse 2.6s ease-out infinite}
+.hp-hub-t{font:800 22px 'Jakarta',sans-serif;fill:var(--navy);letter-spacing:-.02em}
+.hp-hub-s{font:600 8.5px 'InterAST',sans-serif;fill:#5B6B85;letter-spacing:.04em}
+.hp-node circle{fill:rgba(10,33,69,.55);stroke:var(--c);stroke-width:2.5}
+.hp-node g{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hp-lbl{font:700 13px 'Jakarta',sans-serif;fill:#fff}
+.hp-list{position:relative;z-index:1;list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hp-list a{display:block;height:100%;padding:12px 12px 11px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-top:3px solid var(--c);color:#fff;transition:background .2s,transform .2s}
+.hp-list a:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.hp-list b{display:block;font:800 .98rem/1.2 'Jakarta',sans-serif;margin-bottom:3px}
+.hp-list a>span{display:block;font-size:.8rem;color:#C6DAFB;line-height:1.35}
+@keyframes hp-flow{to{stroke-dashoffset:-24}}
+@keyframes hp-spin{to{transform:rotate(360deg)}}
+@keyframes hp-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+
+/* ---------- partner strip: scrolling org tiles ---------- */
+.strip--orgs{padding:26px 0 28px}
+.strip--orgs .strip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.strip-count{font-size:.84rem;color:var(--muted)}
+.strip-count b{font-family:'Jakarta',sans-serif;color:var(--blue)}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marq 55s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.org-row{display:flex;gap:14px;padding:4px 14px 4px 0;margin:0;list-style:none}
+.org{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:16px;background:var(--sky-2,#F3F8FF);
+  border:1px solid var(--line);white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.org:hover{border-color:#C7DBF8;box-shadow:var(--shadow-sm)}
+.org-mark{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 .82rem 'Jakarta',sans-serif;letter-spacing:.02em}
+.org-t b{display:block;font:700 .95rem 'Jakarta',sans-serif;color:var(--navy)}
+.org-t em{display:block;font-style:normal;font-size:.76rem;color:var(--muted)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- home media: TEDx feature ---------- */
+.tedx{display:grid;grid-template-columns:1.15fr .85fr;background:#0B1424;border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 30px 70px rgba(10,33,69,.25)}
+.tedx-video{border:0;border-radius:0;box-shadow:none;background:#000}
+.tedx-video:hover{transform:none;box-shadow:none}
+.tedx-video .video-thumb{aspect-ratio:4/3;background:#000}
+.tedx-video .video-thumb::before{display:none}
+.tedx-video .video-play{width:74px;height:74px;background:#E62B1E}
+.tedx-video .video-play::after{border-color:transparent transparent transparent #fff}
+.tedx-video .video-frame{aspect-ratio:4/3;height:100%}
+.tedx-body{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center;color:#C7D4E8}
+.tedx-tag{align-self:flex-start;font:700 .72rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#E62B1E;padding:6px 12px;border-radius:100px}
+.tedx-body h3{color:#fff;font-size:clamp(1.4rem,2.4vw,1.9rem);margin:16px 0 12px;line-height:1.2}
+.tedx-body p{color:#AFC1DA;margin-bottom:22px}
+@media(max-width:860px){.tedx{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  .hp-line,.hp-orbit,.hp-pulse{animation:none}.hp-dot{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none;width:auto}.marquee-track .org-row{flex-wrap:wrap;padding:0 var(--gutter,20px)}
+  .marquee-track .org-row[aria-hidden]{display:none}
+}
+
+/* ---------- about: founders ---------- */
+.hero-photo--wide img{aspect-ratio:16/10;object-position:50% 50%}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.founder-card{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm)}
+.founder-photo{width:112px;height:112px;font-size:1.7rem;border:4px solid var(--sky-2,#F3F8FF);box-shadow:0 0 0 1px var(--line)}
+.founder-role{font:700 .7rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.founder-card h3{margin:4px 0 8px}
+.founder-card p{color:var(--muted);font-size:.95rem}
+.founder-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:14px 0 0;padding:0}
+.founder-tags li{font-size:.78rem;font-weight:600;color:var(--navy);background:var(--sky-2,#F3F8FF);border:1px solid var(--line);padding:4px 10px;border-radius:100px}
+.founder-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:.88rem;font-weight:600}
+@media(max-width:900px){.founders{grid-template-columns:1fr}}
+@media(max-width:520px){.founder-card{flex-direction:column}}
+
+/* ---------- contact: hero illustration ---------- */
+.contact-art svg{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 30px 70px rgba(10,33,69,.28)}
+.ca-k{font:700 11px 'Jakarta',sans-serif;letter-spacing:.2em;fill:rgba(255,255,255,.5)}
+.ca-route{fill:none;stroke:#6EE7B7;stroke-width:2.5;stroke-dasharray:7 8;stroke-linecap:round;animation:hp-flow 1.6s linear infinite;opacity:.9}
+.ca-core{fill:#fff;stroke:#1F6FEB;stroke-width:3}
+.ca-core--hq{fill:#6EE7B7;stroke:#fff}
+.ca-pulse{fill:rgba(110,231,183,.45);transform-box:fill-box;transform-origin:center;animation:ca-pulse 2.4s ease-out infinite}
+.ca-city{font:800 16px 'Jakarta',sans-serif;fill:#fff}
+.ca-sub{font:600 11px 'InterAST',sans-serif;fill:#BFD6FF}
+.ca-bubble{animation:ca-bob 4s ease-in-out infinite}
+.ca-b1{font:800 19px 'Jakarta',sans-serif;fill:#0A2145}
+.ca-b2{font:500 12px 'InterAST',sans-serif;fill:#5B6B85}
+.ca-chip{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.22)}
+.ca-chip--wa{fill:#25D366;stroke:none}
+.ca-ct{font:700 14px 'Jakarta',sans-serif;fill:#fff}
+@keyframes ca-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes ca-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.ca-route,.ca-pulse,.ca-bubble{animation:none}}
+@media(max-width:480px){.hp-list{gap:6px}.hp-list a{padding:10px 8px}.hp-list b{font-size:.86rem}.hp-list a>span{font-size:.72rem}.hp-lbl{font-size:15px}}
+
 .page[hidden]{display:none}
 .preview-bar{background:#0A2145;color:#BFD6FF;font:600 12px/1 'InterAST',system-ui;
   letter-spacing:.06em;text-transform:uppercase;padding:9px 26px;text-align:center}
@@ -1037,7 +1229,7 @@ html.pop-open{overflow:hidden}
       <p class="lead">We teach people to build with AI, not just use it. Certified programmes for students, faculty development for teachers, and AI courses, incubation and industry projects with schools, colleges and universities &mdash; on campus in Jalandhar, Morinda and Ludhiana, and online.</p>
       <div class="btn-row" style="margin-top:30px">
         <a class="btn btn-primary" href="#education">AI for your institution <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-ghost" href="programs.html">Explore trainings</a>
+        <a class="btn btn-ghost" href="trainings.html">Explore trainings</a>
       </div>
       <div class="hero-stats">
         <div><div class="n"><span data-count="750">750</span></div><div class="l">Students certified through our AI programmes</div></div>
@@ -1050,31 +1242,45 @@ html.pop-open{overflow:hidden}
         <h4>Who we train</h4>
         <span class="panel-tag">On campus &middot; Online</span>
       </div>
-      <ul class="panel-list">
-        <li><a href="programs.html"><span class="ico">01</span><div><b>Students</b><span>Certified AI programmes, live webinars and career tracks &mdash; built around projects you can show.</span></div></a></li>
-        <li><a href="#projects"><span class="ico">02</span><div><b>Teachers</b><span>5-day AI Faculty Development Programmes for school and college staff.</span></div></a></li>
-        <li><a href="#education"><span class="ico">03</span><div><b>Schools, colleges &amp; universities</b><span>AI labs, NEP credit courses, incubation and industry projects.</span></div></a></li>
+      <svg class="hp-svg" viewBox="0 0 400 250" role="img" aria-label="AST at the centre, training institutions, teachers and students">
+        <path class="hp-line" d="M200 125 L200 44"/>
+        <path class="hp-line" d="M200 125 L76 194"/>
+        <path class="hp-line" d="M200 125 L324 194"/>
+        <circle class="hp-orbit" cx="200" cy="125" r="62"/>
+        <circle class="hp-dot" r="4" fill="#FBBF24"><animateMotion dur="2.6s" repeatCount="indefinite" path="M200 125 L200 44"/></circle>
+        <circle class="hp-dot" r="4" fill="#7FB0FF"><animateMotion dur="2.6s" begin=".85s" repeatCount="indefinite" path="M200 125 L76 194"/></circle>
+        <circle class="hp-dot" r="4" fill="#6EE7B7"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite" path="M200 125 L324 194"/></circle>
+        <circle class="hp-pulse" cx="200" cy="125" r="40"/>
+        <circle class="hp-hub" cx="200" cy="125" r="40"/>
+        <text x="200" y="124" text-anchor="middle" class="hp-hub-t">AST</text>
+        <text x="200" y="141" text-anchor="middle" class="hp-hub-s">skills &amp; training</text>
+        <g class="hp-node" style="--c:#FBBF24"><circle cx="200" cy="44" r="26"/><g transform="translate(186.8 30.8) scale(1.1)"><path d="M4 20V9.6L12 5l8 4.6V20"/><path d="M9.5 20v-5.2h5V20"/><path d="M2.5 20h19"/></g></g>
+        <g class="hp-node" style="--c:#7FB0FF"><circle cx="76" cy="194" r="26"/><g transform="translate(62.8 180.8) scale(1.1)"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></g></g>
+        <g class="hp-node" style="--c:#6EE7B7"><circle cx="324" cy="194" r="26"/><g transform="translate(310.8 180.8) scale(1.1)"><path d="M12 3 2.8 7.8 12 12.6l9.2-4.8L12 3Z"/><path d="M6.4 10.2v4.6c0 1.7 2.5 3.1 5.6 3.1s5.6-1.4 5.6-3.1v-4.6"/><path d="M21.2 7.8v5.4"/></g></g>
+        <text x="236" y="40" class="hp-lbl">Institutions</text>
+        <text x="76" y="240" text-anchor="middle" class="hp-lbl">Teachers</text>
+        <text x="324" y="240" text-anchor="middle" class="hp-lbl">Students</text>
+      </svg>
+      <ul class="hp-list">
+        <li><a href="#projects" style="--c:#7FB0FF"><b>Teachers</b><span>5-day AI faculty development</span></a></li>
+        <li><a href="#education" style="--c:#FBBF24"><b>Institutions</b><span>Labs, courses, incubation</span></a></li>
+        <li><a href="trainings.html" style="--c:#6EE7B7"><b>Students</b><span>Industry trainings &amp; certification</span></a></li>
       </ul>
     </div>
   </div>
 </section>
 
 <!-- ============ DELIVERED AT ============ -->
-<section class="strip">
-  <div class="wrap">
+<section class="strip strip--orgs">
+  <div class="wrap strip-head">
     <p class="strip-label">Students, teachers and partners at</p>
-    <ul class="strip-list">
-      <li>DAV University</li>
-      <li>DAVIET</li>
-      <li>Sant Baba Bhag Singh University</li>
-      <li>Chief Khalsa Diwan</li>
-      <li>Atria University, Bengaluru</li>
-      <li>Gulzar Group of Institutes</li>
-      <li>NIT Patna</li>
-      <li>NIFT Panchkula</li>
-      <li>GNA University</li>
-      <li>Lovely Professional University</li>
-    </ul>
+    <span class="strip-count"><b>10</b> institutions &middot; Punjab to Bengaluru</span>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <ul class="org-row"><li class="org"><span class="org-mark" style="background:#1F6FEB">DU</span><span class="org-t"><b>DAV University</b><em>Partner university</em></span></li><li class="org"><span class="org-mark" style="background:#123A8F">SB</span><span class="org-t"><b>Sant Baba Bhag Singh University</b><em>Partner university</em></span></li><li class="org"><span class="org-mark" style="background:#0E7C86">DV</span><span class="org-t"><b>DAVIET</b><em>Student onboarding</em></span></li><li class="org"><span class="org-mark" style="background:#12A05F">GG</span><span class="org-t"><b>Gulzar Group of Institutes</b><em>Student onboarding</em></span></li><li class="org"><span class="org-mark" style="background:#D97706">CK</span><span class="org-t"><b>Chief Khalsa Diwan</b><em>AI FDP &middot; 19 schools</em></span></li><li class="org"><span class="org-mark" style="background:#7C3AED">AU</span><span class="org-t"><b>Atria University, Bengaluru</b><em>NEP credit course</em></span></li><li class="org"><span class="org-mark" style="background:#B91C1C">NP</span><span class="org-t"><b>NIT Patna</b><em>Global FDP on blockchain</em></span></li><li class="org"><span class="org-mark" style="background:#DB2777">NF</span><span class="org-t"><b>NIFT Panchkula</b><em>Teacher training</em></span></li><li class="org"><span class="org-mark" style="background:#0369A1">GN</span><span class="org-t"><b>GNA University</b><em>AI in fraud detection</em></span></li><li class="org"><span class="org-mark" style="background:#EA580C">LP</span><span class="org-t"><b>Lovely Professional University</b><em>Blockchain workshop</em></span></li></ul>
+      <ul class="org-row" aria-hidden="true"><li class="org"><span class="org-mark" style="background:#1F6FEB">DU</span><span class="org-t"><b>DAV University</b><em>Partner university</em></span></li><li class="org"><span class="org-mark" style="background:#123A8F">SB</span><span class="org-t"><b>Sant Baba Bhag Singh University</b><em>Partner university</em></span></li><li class="org"><span class="org-mark" style="background:#0E7C86">DV</span><span class="org-t"><b>DAVIET</b><em>Student onboarding</em></span></li><li class="org"><span class="org-mark" style="background:#12A05F">GG</span><span class="org-t"><b>Gulzar Group of Institutes</b><em>Student onboarding</em></span></li><li class="org"><span class="org-mark" style="background:#D97706">CK</span><span class="org-t"><b>Chief Khalsa Diwan</b><em>AI FDP &middot; 19 schools</em></span></li><li class="org"><span class="org-mark" style="background:#7C3AED">AU</span><span class="org-t"><b>Atria University, Bengaluru</b><em>NEP credit course</em></span></li><li class="org"><span class="org-mark" style="background:#B91C1C">NP</span><span class="org-t"><b>NIT Patna</b><em>Global FDP on blockchain</em></span></li><li class="org"><span class="org-mark" style="background:#DB2777">NF</span><span class="org-t"><b>NIFT Panchkula</b><em>Teacher training</em></span></li><li class="org"><span class="org-mark" style="background:#0369A1">GN</span><span class="org-t"><b>GNA University</b><em>AI in fraud detection</em></span></li><li class="org"><span class="org-mark" style="background:#EA580C">LP</span><span class="org-t"><b>Lovely Professional University</b><em>Blockchain workshop</em></span></li></ul>
+    </div>
   </div>
 </section>
 
@@ -1266,7 +1472,7 @@ html.pop-open{overflow:hidden}
     <div class="certified reveal">
       <b><span data-count="750">750</span></b>
       <span>students have completed and been certified through our AI programmes.</span>
-      <a href="programs.html">Explore trainings &rarr;</a>
+      <a href="trainings.html">Explore trainings &rarr;</a>
     </div>
 
     <div class="project reveal" style="margin-top:20px">
@@ -1394,14 +1600,31 @@ html.pop-open{overflow:hidden}
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Talks &amp; media</span>
       <h2>Where our work shows up</h2>
-      <p class="lead">Our founder, Dr. Harman Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
+      <p class="lead">Our co-founder, Dr. Harmanpreet Singh Puri, has spent the last several years teaching this material and talking about it publicly — on television, on stage, on campuses and in print.</p>
       <div class="founder">
         <span class="person-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harman Puri" loading="lazy"></span>
-        <span><b>Dr. Harman Puri</b>Founder &middot; TEDx speaker &middot; author of <i>Why Blockchain</i></span>
+        <span><b>Dr. Harmanpreet Singh Puri</b>Director &amp; Co-founder &middot; TEDx speaker &middot; author of <i>Why Blockchain</i></span>
       </div>
     </div>
 
-    <div class="videos" style="margin-top:46px">
+    <div class="tedx reveal" style="margin-top:46px">
+      <div class="video tedx-video" data-yt="LPOseQBzSNI">
+        <button class="video-thumb" type="button" data-label="TEDx" aria-label="Play video: The Pincode Tax, building startups from Tier-2 cities, TEDx St Pauls College">
+          <img src="assets/media/tedx-harman.jpg" alt="Dr. Harmanpreet Singh Puri speaking on the TEDx St Pauls College stage" width="1200" height="900">
+          <span class="video-play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="tedx-body">
+        <span class="tedx-tag">TEDx talk &middot; watch now</span>
+        <h3>The Pincode Tax: building startups from Tier-2 cities</h3>
+        <p>Dr. Harmanpreet Singh Puri on the TEDx St Pauls College stage, on building startups from Tier-2 cities &mdash; the idea behind everything AST does in Punjab.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.youtube.com/watch?v=LPOseQBzSNI" target="_blank" rel="noopener">Watch on YouTube <span class="arrow">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="videos" style="margin-top:24px">
       <div class="video reveal" data-yt="QW3guqIiCKs">
         <button class="video-thumb" type="button" data-label="3.0 TV" aria-label="Play video: Tokenization with Blockchain, Crypto Masters on 3.0 TV">
           <img src="https://i.ytimg.com/vi/QW3guqIiCKs/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/QW3guqIiCKs/hqdefault.jpg" alt="" loading="lazy">
@@ -1438,12 +1661,6 @@ html.pop-open{overflow:hidden}
     </div>
 
     <div class="links" style="margin-top:24px">
-      <a class="linkcard reveal" href="https://www.instagram.com/p/Dcdhk51ju_p/" target="_blank" rel="noopener">
-        <span class="linkcard-tag">TEDx <span class="pill-soon">Upcoming</span></span>
-        <b>An upcoming TEDx talk</b>
-        <span class="linkcard-note">Announcement on Instagram</span>
-        <span class="linkcard-go" aria-hidden="true">&#8599;</span>
-      </a>
       <a class="linkcard reveal" href="https://amzn.in/d/0h57JFee" target="_blank" rel="noopener">
         <span class="linkcard-tag">Book</span>
         <b>Why Blockchain</b>
@@ -1583,6 +1800,326 @@ html.pop-open{overflow:hidden}
     </div>
     <a class="lead-pop-link" href="webinar.html">Or book the live webinar &mdash; &#8377;499 &rarr;</a>
   </div>
+</div>
+</div><div class="page" data-page="trainings.html" hidden><!--
+  ============ TRAININGS — edit these, then rebuild ============
+  Tracks      : Agentic & Generative AI · Full Stack with AI · Cybersecurity · Blockchain
+  Centres     : Jalandhar (opposite the bus stand) · near Chandigarh University · on campus
+  Seats       : limited, allotted first come, first served (no seat counts are stated)
+  Form        : data-enquiry="training" → "Training applications" tab of the sheet
+  Six sections, styled after webinar.html: hero · tracks · industrial training · career · proof · apply
+  ===============================================================
+-->
+
+<!-- ============ 1 · HERO (dark) ============ -->
+<section class="wb-hero2">
+  <div class="wrap wb-hero2-grid">
+    <div>
+      <span class="wb-pill"><span class="wb-live"></span> Admissions open &middot; limited seats</span>
+      <h1>Industrial training that <span class="wb-hl">counts</span> when you apply for jobs.</h1>
+      <p class="wb-hero2-lead">Hands-on training in <b>Agentic &amp; Generative AI</b>, <b>Full Stack with AI</b>, <b>Cybersecurity</b> and <b>Blockchain</b> &mdash; built on real industry problems, aligned with <b>PTU</b> industrial-training requirements, and backed by career counselling and personality development.</p>
+
+      <div class="tr-tracks" aria-label="Four tracks">
+        <a href="#track-ai"><i style="background:#6EE7B7"></i>Agentic &amp; Gen AI</a>
+        <a href="#track-fs"><i style="background:#7FB0FF"></i>Full Stack with AI</a>
+        <a href="#track-cy"><i style="background:#FBBF24"></i>Cybersecurity</a>
+        <a href="#track-bc"><i style="background:#C4B5FD"></i>Blockchain</a>
+      </div>
+
+      <div class="wb-hero2-cta">
+        <a class="btn btn-mint" href="#apply">Apply for a seat <span class="arrow">&rarr;</span></a>
+        <span class="wb-credit"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 20 6v6.1c0 4.4-3.2 7.4-8 8.7-4.8-1.3-8-4.3-8-8.7V6l8-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span><span><b>First come, first served</b> &mdash; seats in each batch are limited</span></span>
+      </div>
+
+      <ul class="tr-proof">
+        <li><b>750</b> students certified</li>
+        <li><b>3</b> ways to train: Jalandhar, near CU, or your campus</li>
+        <li>Led by a <b>TEDx</b> speaker</li>
+      </ul>
+    </div>
+
+    <!-- infographic: the training journey -->
+    <div class="tr-path reveal" role="img" aria-label="Your training path: counselling, track, build on industry problems, industry project and report, certificate and career support">
+      <p class="tr-path-h">Your path through AST</p>
+      <ol>
+        <li><span class="tr-dot">1</span><div><b>Career counselling</b><em>Pick the track that fits your goal</em></div></li>
+        <li><span class="tr-dot">2</span><div><b>Learn by building</b><em>Mentors who ship software for companies</em></div></li>
+        <li><span class="tr-dot">3</span><div><b>Real industry project</b><em>A live problem, not a textbook exercise</em></div></li>
+        <li><span class="tr-dot">4</span><div><b>Report, demo &amp; certificate</b><em>Ready for your college and your r&eacute;sum&eacute;</em></div></li>
+        <li class="tr-end"><span class="tr-dot">&#10003;</span><div><b>Interview-ready</b><em>Personality development &amp; interview prep</em></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · TRACKS ============ -->
+<section class="section anchor" id="tracks">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Four tracks</span>
+      <h2>Train on what industry runs today</h2>
+      <p class="lead">Every track ends with something you built, deployed and can explain &mdash; the thing interviewers actually ask about.</p>
+    </div>
+
+    <div class="tr-grid" style="margin-top:46px">
+      <article class="tr-card reveal anchor" id="track-ai" style="--c:#12A05F;--c2:#E7F7EF">
+        <div class="tr-card-top"><span class="tr-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span></span><span class="tr-tag">Most in demand</span></div>
+        <h3>Agentic &amp; Generative AI</h3>
+        <p>From a first API call to AI agents that read documents, use tools and act &mdash; deployed and evaluated.</p>
+        <div class="tr-sub">You build</div>
+        <ul class="tr-list"><li>A document Q&amp;A assistant with cited answers (RAG)</li><li>An AI agent that uses tools and asks for approval</li><li>A deployed AI app with a live link</li></ul>
+        <div class="chips chips--left"><span>Python</span><span>LLM APIs</span><span>LangChain</span><span>LangGraph</span><span>Vector DBs</span><span>MCP</span><span>FastAPI</span></div>
+        <div class="tr-roles"><span>Leads to</span>AI engineer &middot; GenAI developer &middot; AI analyst</div>
+      </article>
+
+      <article class="tr-card reveal anchor" id="track-fs" style="--c:#1F6FEB;--c2:#E8F1FF">
+        <div class="tr-card-top"><span class="tr-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span></span><span class="tr-tag">Most versatile</span></div>
+        <h3>Full Stack with AI</h3>
+        <p>Modern web apps end to end &mdash; front end, APIs, databases and deployment &mdash; with AI features built in.</p>
+        <div class="tr-sub">You build</div>
+        <ul class="tr-list"><li>A full-stack web app with login and a database</li><li>AI features inside it: search, chat, summaries</li><li>A deployed product with code on GitHub</li></ul>
+        <div class="chips chips--left"><span>JavaScript</span><span>React</span><span>Node.js</span><span>REST APIs</span><span>SQL &amp; NoSQL</span><span>Git</span><span>Cloud deploy</span></div>
+        <div class="tr-roles"><span>Leads to</span>Full stack developer &middot; front-end / back-end developer</div>
+      </article>
+
+      <article class="tr-card reveal anchor" id="track-cy" style="--c:#D97706;--c2:#FFF4E5">
+        <div class="tr-card-top"><span class="tr-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 20 6v6.1c0 4.4-3.2 7.4-8 8.7-4.8-1.3-8-4.3-8-8.7V6l8-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span></span><span class="tr-tag">Fast-growing</span></div>
+        <h3>Cybersecurity</h3>
+        <p>Defend real systems: networks, Linux, web-application security, vulnerability assessment and security monitoring.</p>
+        <div class="tr-sub">You build</div>
+        <ul class="tr-list"><li>Your own security lab</li><li>A vulnerability-assessment report on a practice target</li><li>A monitoring dashboard that flags attacks</li></ul>
+        <div class="chips chips--left"><span>Networking</span><span>Linux</span><span>OWASP Top 10</span><span>Nmap</span><span>Wireshark</span><span>Burp Suite</span><span>SIEM</span></div>
+        <div class="tr-roles"><span>Leads to</span>SOC analyst &middot; security analyst &middot; VAPT associate</div>
+      </article>
+
+      <article class="tr-card reveal anchor" id="track-bc" style="--c:#7C3AED;--c2:#F3EEFF">
+        <div class="tr-card-top"><span class="tr-ico"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 13.9a3.6 3.6 0 0 0 5.4.4l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4"/><path d="M13.9 10.1a3.6 3.6 0 0 0-5.4-.4l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4"/></svg></span></span><span class="tr-tag">Our home ground</span></div>
+        <h3>Blockchain</h3>
+        <p>How blockchains work, smart contracts, tokens and tokenization &mdash; taught by people who have built them for industry.</p>
+        <div class="tr-sub">You build</div>
+        <ul class="tr-list"><li>Tested smart contracts for tokens and NFTs</li><li>A decentralised app (dApp) with a web front end</li><li>A tokenization prototype for a real-world asset</li></ul>
+        <div class="chips chips--left"><span>Ethereum</span><span>Solidity</span><span>Hardhat</span><span>ERC-20 / 721</span><span>ethers.js</span><span>Contract security</span></div>
+        <div class="tr-roles"><span>Leads to</span>Blockchain developer &middot; smart-contract developer &middot; Web3 analyst</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · INDUSTRIAL TRAINING, DONE PROPERLY ============ -->
+<section class="section section--sky-solid anchor" id="industrial">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Industrial training &middot; PTU students</span>
+      <h2>No mundane training.<br>Training that helps you later, in the job.</h2>
+      <p class="lead">Most industrial training is a formality: a certificate for showing up. Ours is built on inputs from working industry &mdash; the tools, problems and standards companies use right now.</p>
+    </div>
+
+    <div class="tr-vs reveal" style="margin-top:44px">
+      <div class="tr-vs-col tr-vs-col--no">
+        <h3>Typical industrial training</h3>
+        <ul>
+          <li>Certificate for attendance</li>
+          <li>Recorded videos and theory notes</li>
+          <li>Toy projects copied from the internet</li>
+          <li>A report written from a template</li>
+          <li>Ends the day the certificate is issued</li>
+        </ul>
+      </div>
+      <div class="tr-vs-mid" aria-hidden="true">vs</div>
+      <div class="tr-vs-col tr-vs-col--yes">
+        <h3>Industrial training at AST</h3>
+        <ul>
+          <li>Certificate backed by work you can show</li>
+          <li>Live, hands-on sessions with mentors</li>
+          <li>Problem statements from real businesses</li>
+          <li>A report and demo on what <i>you</i> built</li>
+          <li>Career counselling and interview prep after</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl reveal" style="margin-top:26px">
+      <h3>For PTU students: aligned with university requirements</h3>
+      <ol class="tl-track tl-track--4">
+        <li><span class="tl-w">Step 1</span><b>Enrol for your semester</b><em>Summer or semester-long training</em></li>
+        <li><span class="tl-w">Step 2</span><b>Train on a live project</b><em>Mentored, with regular reviews</em></li>
+        <li><span class="tl-w">Step 3</span><b>Training report &amp; presentation</b><em class="tl-lab">In the format your college evaluates</em></li>
+        <li class="tl-end"><span class="tl-w">Step 4</span><b>Certificate for your college</b><em class="tl-demo">Plus a project for your r&eacute;sum&eacute;</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · CAREER SUPPORT (dark) ============ -->
+<section class="section wb-dark">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Beyond the code</span>
+        <h2>Skills get you shortlisted.<br>Confidence gets you hired.</h2>
+        <p class="lead">Every trainee gets career counselling and personality development alongside the technical track &mdash; because the interview is where the training gets tested.</p>
+        <ul class="tr-two">
+          <li><b>Career counselling</b>Which track, which role, which companies &mdash; one-to-one, before you start and as you finish.</li>
+          <li><b>Personality development</b>Communication, presentation, group discussions and interview practice, built into the training.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <svg class="tr-wheel" viewBox="-170 0 760 420" role="img" aria-labelledby="wheel-t">
+          <title id="wheel-t">Job-ready: technical skills (projects, GitHub portfolio, industry tools) and people skills (communication, interview practice, career direction)</title>
+          <path d="M210 24 A186 186 0 0 1 210 396" fill="none" stroke="#3B86F7" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+          <path d="M210 396 A186 186 0 0 1 210 24" fill="none" stroke="#6EE7B7" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+          <circle cx="210" cy="210" r="96" fill="#0F2347" stroke="rgba(255,255,255,.14)"/>
+          <text x="210" y="204" text-anchor="middle" class="tw-c">Job-ready</text>
+          <text x="210" y="230" text-anchor="middle" class="tw-cs">skills + confidence</text>
+          <text x="334" y="146" text-anchor="middle" class="tw-l tw-l--b">TECH</text>
+          <text x="88" y="146" text-anchor="middle" class="tw-l tw-l--g">PEOPLE</text>
+          <g class="tw-node tw-node--b">
+            <circle cx="341" cy="78" r="10"/><text x="360" y="84">Projects you built</text>
+            <circle cx="341" cy="342" r="10"/><text x="360" y="348">Industry tools</text>
+            <circle cx="396" cy="210" r="10"/><text x="418" y="216">GitHub portfolio</text>
+          </g>
+          <g class="tw-node tw-node--g">
+            <circle cx="79" cy="78" r="10"/><text x="60" y="84" text-anchor="end">Career direction</text>
+            <circle cx="79" cy="342" r="10"/><text x="60" y="348" text-anchor="end">Interview practice</text>
+            <circle cx="24" cy="210" r="10"/><text x="2" y="216" text-anchor="end">Communication</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · PROOF ============ -->
+<section class="section anchor" id="proof">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> Why trust AST</span>
+      <h2>Trained by people who build, and are trusted to teach</h2>
+      <p class="lead">Our mentors work on AI and blockchain solutions for industry, and our programmes run with universities, colleges and school groups across Punjab.</p>
+    </div>
+
+    <div class="kpis kpis--4 reveal" style="margin-top:40px">
+      <div class="kpi"><b data-count="750">750</b><span>students certified through our AI programmes</span></div>
+      <div class="kpi"><b data-count="100">100</b><span>teachers from 19 Chief Khalsa Diwan schools trained in AI</span></div>
+      <div class="kpi"><b data-count="5">5</b><span>university &amp; college partners, from Punjab to Bengaluru</span></div>
+      <div class="kpi"><b>TEDx</b><span>speaker and author of <i>Why Blockchain</i> leads the programme</span></div>
+    </div>
+
+    <div class="tr-partners reveal">
+      <span>Working with</span>
+      <b>DAV University</b><b>Sant Baba Bhag Singh University</b><b>DAVIET</b><b>Gulzar Group of Institutes</b><b>Atria University</b><b>Chief Khalsa Diwan</b>
+    </div>
+
+    <div class="links links--4" style="margin-top:30px">
+      <a class="linkcard reveal" href="https://www.youtube.com/watch?v=LPOseQBzSNI" target="_blank" rel="noopener">
+        <span class="linkcard-tag">TEDx talk</span>
+        <b>The Pincode Tax: building startups from Tier-2 cities</b>
+        <span class="linkcard-note">TEDx St Pauls College &middot; YouTube</span>
+        <span class="linkcard-go" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="linkcard reveal" href="https://www.youtube.com/watch?v=w6Eyq3kaQMw" target="_blank" rel="noopener">
+        <span class="linkcard-tag">NASSCOM</span>
+        <b>Launching the NASSCOM metaverse report</b>
+        <span class="linkcard-note">Web3 &amp; Metaverse Connect &middot; YouTube</span>
+        <span class="linkcard-go" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="linkcard reveal" href="https://amzn.in/d/0h57JFee" target="_blank" rel="noopener">
+        <span class="linkcard-tag">Book</span>
+        <b>Why Blockchain</b>
+        <span class="linkcard-note">By Harman Puri &middot; on Amazon</span>
+        <span class="linkcard-go" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="linkcard reveal" href="gcc.html">
+        <span class="linkcard-tag">Invest Punjab</span>
+        <b>At the GCC roundtable, NASSCOM conference</b>
+        <span class="linkcard-note">Bringing capability centres &mdash; and jobs &mdash; to Punjab</span>
+        <span class="linkcard-go" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <a class="insta reveal" href="https://www.instagram.com/schoolofai_2026/" target="_blank" rel="noopener" style="margin-top:24px">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+      <span class="insta-text"><b>See the sessions as they happen &mdash; follow @schoolofai_2026</b>Trainings, student projects and daily AI updates, on Instagram.</span>
+      <span class="btn btn-primary btn-sm">Follow on Instagram <span class="arrow">&rarr;</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 6 · CENTRES, SEATS & APPLY (dark) ============ -->
+<section class="section wb-dark anchor" id="apply">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow eyebrow--ghost"><span class="dot"></span> Where &amp; how to join</span>
+      <h2>Three ways to train. Limited seats.</h2>
+      <p class="lead">Seats in every batch are limited and allotted on a first-come, first-served basis. Apply now to hold your place.</p>
+    </div>
+
+    <div class="tr-centres" style="margin-top:40px">
+      <div class="tr-centre reveal"><span class="tr-pin"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span></span><b>Jalandhar</b><span>Opposite the Jalandhar bus stand</span></div>
+      <div class="tr-centre reveal"><span class="tr-pin"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span></span><b>Near Chandigarh University</b><span>Easy reach for Chandigarh University students</span></div>
+      <div class="tr-centre tr-centre--alt reveal"><span class="tr-pin"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.6L12 5l8 4.6V20"/><path d="M9.5 20v-5.2h5V20"/><path d="M2.5 20h19"/></svg></span></span><b>On your campus</b><span>We bring the training to your college</span></div>
+    </div>
+
+    <div class="tr-apply">
+      <div class="reveal">
+        <h3 class="tr-apply-h">How seats are allotted</h3>
+        <ol class="tr-seat">
+          <li><b>Apply</b><span>Takes a minute &mdash; the form on this page</span></li>
+          <li><b>Counselling call</b><span>We help you pick the right track and centre</span></li>
+          <li><b>Seat confirmed</b><span>In the order applications arrive</span></li>
+          <li><b>Batch starts</b><span>Joining details on WhatsApp and email</span></li>
+        </ol>
+        <p class="tr-seat-note"><span class="wb-live"></span> When a batch fills, new applications move to the next one.</p>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-success" role="status"></div>
+        <form data-enquiry="training">
+          <div class="field-row">
+            <div class="field"><label for="t-track">Track</label>
+              <select id="t-track" name="track">
+                <option>Agentic &amp; Generative AI</option>
+                <option>Full Stack with AI</option>
+                <option>Cybersecurity</option>
+                <option>Blockchain</option>
+                <option>Not sure yet &mdash; please advise</option>
+              </select>
+            </div>
+            <div class="field"><label for="t-centre">Where</label>
+              <select id="t-centre" name="centre">
+                <option>Jalandhar (opp. bus stand)</option>
+                <option>Near Chandigarh University</option>
+                <option>On my campus</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="t-type">Training type</label>
+            <select id="t-type" name="training">
+              <option>Industrial training (PTU)</option>
+              <option>Industrial training (other university)</option>
+              <option>Skill training for a job</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required placeholder="Full name"></div>
+            <div class="field"><label for="t-phone">Mobile (WhatsApp)</label><input id="t-phone" type="tel" name="phone" autocomplete="tel" required placeholder="10-digit mobile number"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="t-college">College / university</label><input id="t-college" name="college" placeholder="e.g. DAVIET, Jalandhar"></div>
+            <div class="field"><label for="t-course">Course &amp; semester</label><input id="t-course" name="course" placeholder="e.g. B.Tech CSE, 6th sem"></div>
+          </div>
+          <div class="field"><label for="t-email">Email</label><input id="t-email" type="email" name="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="t-msg">Anything we should know?</label><textarea id="t-msg" name="message" placeholder="Training dates your college needs, questions about fees or timings."></textarea></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Apply for a seat <span class="arrow">&rarr;</span></button>
+          <p class="form-note">We call back within two working days. Prefer a webinar first? <a href="webinar.html">Join a &#8377;499 live session</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wb-sticky" aria-hidden="true">
+  <span><b>Limited seats</b> &middot; first come, first served</span>
+  <a class="btn btn-primary btn-sm" href="#apply" tabindex="-1">Apply</a>
 </div>
 </div><div class="page" data-page="schools.html" hidden><section class="pagehero">
   <div class="wrap">
@@ -3301,12 +3838,60 @@ html.pop-open{overflow:hidden}
     </div>
   </div>
 </section>
-</div><div class="page" data-page="about.html" hidden><section class="pagehero">
+</div><div class="page" data-page="about.html" hidden><section class="pagehero pagehero--media">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About</div>
-    <span class="eyebrow"><span class="dot"></span> About AST Ventures</span>
-    <h1>We train Punjab to build with AI.</h1>
-    <p class="lead">AST Ventures &mdash; AI Skills &amp; Training &mdash; runs certified AI programmes for students, faculty development for teachers, and AI partnerships with schools, colleges and universities. Headquartered in Jalandhar, with campuses in Morinda and Ludhiana.</p>
+    <div>
+      <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About</div>
+      <span class="eyebrow"><span class="dot"></span> About AST Ventures</span>
+      <h1>We train Punjab to build with AI.</h1>
+      <p class="lead">AST Ventures &mdash; AI Skills &amp; Training &mdash; runs certified AI programmes for students, faculty development for teachers, and AI partnerships with schools, colleges and universities. Headquartered in Jalandhar, with campuses in Morinda and Ludhiana.</p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn-primary" href="#founders">Meet the founders <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="trainings.html">Explore trainings</a>
+      </div>
+    </div>
+    <figure class="hero-photo hero-photo--wide">
+      <img src="assets/sessions/ckd-fdp.jpg" alt="Teachers from Chief Khalsa Diwan schools with the AST team after the 5-day AI Faculty Development Programme" width="1600" height="590">
+      <figcaption><b>100 teachers, 19 schools, 5 days.</b> Chief Khalsa Diwan teachers after our AI Faculty Development Programme in Amritsar.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FOUNDERS ============ -->
+<section class="section anchor" id="founders">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> The founders</span>
+      <h2>Who started AST</h2>
+    </div>
+    <div class="founders" style="margin-top:44px">
+      <article class="founder-card reveal">
+        <span class="person-photo founder-photo" data-initials="HP"><img src="assets/people/harman-puri.jpg" alt="Dr. Harmanpreet Singh Puri" loading="lazy"></span>
+        <div>
+          <span class="founder-role">Director &amp; Co-founder</span>
+          <h3>Dr. Harmanpreet Singh Puri</h3>
+          <p>Builds AI and blockchain solutions for industry, and teaches what he builds. TEDx speaker, author of <i>Why Blockchain</i>, launched the NASSCOM metaverse report, and represented AST at the Invest Punjab roundtable on global capability centres at the NASSCOM conference.</p>
+          <ul class="founder-tags"><li>TEDx speaker</li><li>Author, <i>Why Blockchain</i></li><li>AI &amp; blockchain</li></ul>
+          <div class="founder-links">
+            <a href="https://www.youtube.com/watch?v=LPOseQBzSNI" target="_blank" rel="noopener">TEDx talk &#8599;</a>
+            <a href="https://amzn.in/d/0h57JFee" target="_blank" rel="noopener">The book &#8599;</a>
+            <a href="https://www.linkedin.com/in/harman-puri/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </article>
+      <article class="founder-card reveal">
+        <span class="person-photo founder-photo" data-initials="MG"><img src="assets/people/manpreet-singh-gaba.jpg" alt="Adv. Manpreet Singh Gaba" loading="lazy"></span>
+        <div>
+          <span class="founder-role">Director &amp; Co-founder</span>
+          <h3>Adv. Manpreet Singh Gaba</h3>
+          <p>Leads AST's strategy, partnerships and outreach with schools, colleges and universities &mdash; including the AI programme at DAV University and AI faculty development for school teachers. An advocate (LL.B., Guru Nanak Dev University) and MBA (Punjab Technical University), he has run Best Immigration Consultant in Jalandhar and Ludhiana since 2015, and led BNI ALPS to be ranked India's best BNI chapter.</p>
+          <ul class="founder-tags"><li>Advocate</li><li>MBA</li><li>Partnerships &amp; outreach</li><li>Motivational speaker</li></ul>
+          <div class="founder-links">
+            <a href="https://www.linkedin.com/in/manpreet-singh-gaba/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -3436,12 +4021,50 @@ html.pop-open{overflow:hidden}
     </div>
   </div>
 </section>
-</div><div class="page" data-page="contact.html" hidden><section class="pagehero">
+</div><div class="page" data-page="contact.html" hidden><section class="pagehero pagehero--media">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact</div>
-    <span class="eyebrow"><span class="dot"></span> Get in touch</span>
-    <h1>Tell us who you are.<br>We'll tell you what's next.</h1>
-    <p class="lead">School, college, university, student, manufacturer or a company looking at Punjab — one form, and the right person at AST replies within two working days.</p>
+    <div>
+      <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact</div>
+      <span class="eyebrow"><span class="dot"></span> Get in touch</span>
+      <h1>Tell us who you are.<br>We'll tell you what's next.</h1>
+      <p class="lead">School, college, university, student, business or a company looking at Punjab &mdash; one form, and the right person at AST replies within two working days.</p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn-primary" href="#enquiry">Send a message <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://wa.me/919711668999" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="contact-art" aria-hidden="true">
+      <svg viewBox="0 0 480 380">
+        <defs>
+          <linearGradient id="ca-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2145"/><stop offset=".6" stop-color="#123A8F"/><stop offset="1" stop-color="#1F6FEB"/></linearGradient>
+          <pattern id="ca-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.12)"/></pattern>
+        </defs>
+        <rect width="480" height="380" rx="28" fill="url(#ca-bg)"/>
+        <rect width="480" height="380" rx="28" fill="url(#ca-dots)"/>
+        <text x="30" y="46" class="ca-k">PUNJAB</text>
+        <path class="ca-route" d="M104 132 Q150 200 190 236 Q290 286 384 262"/>
+        <g class="ca-pin" transform="translate(104 132)"><circle class="ca-pulse" r="12"/><circle r="8" class="ca-core ca-core--hq"/></g>
+        <g class="ca-pin" transform="translate(190 236)"><circle class="ca-pulse" r="12" style="animation-delay:.8s"/><circle r="7" class="ca-core"/></g>
+        <g class="ca-pin" transform="translate(384 262)"><circle class="ca-pulse" r="12" style="animation-delay:1.6s"/><circle r="7" class="ca-core"/></g>
+        <text x="122" y="128" class="ca-city">Jalandhar</text><text x="122" y="146" class="ca-sub">Headquarters</text>
+        <text x="208" y="232" class="ca-city">Ludhiana</text><text x="208" y="250" class="ca-sub">Campus</text>
+        <text x="372" y="236" text-anchor="end" class="ca-city">Morinda</text><text x="372" y="218" text-anchor="end" class="ca-sub">Campus</text>
+        <g class="ca-bubble">
+          <rect x="256" y="56" width="200" height="78" rx="18" fill="#fff"/>
+          <path d="M300 134 l-10 18 26-18z" fill="#fff"/>
+          <text x="276" y="88" class="ca-b1">Talk to us</text>
+          <text x="276" y="112" class="ca-b2">Replies in 2 working days</text>
+        </g>
+        <g class="ca-chips">
+          <rect x="26" y="306" width="132" height="44" rx="14" class="ca-chip"/>
+          <text x="92" y="333" text-anchor="middle" class="ca-ct">&#9993;  Email</text>
+          <rect x="170" y="306" width="132" height="44" rx="14" class="ca-chip"/>
+          <text x="236" y="333" text-anchor="middle" class="ca-ct">&#9742;  Call</text>
+          <rect x="314" y="306" width="140" height="44" rx="14" class="ca-chip ca-chip--wa"/>
+          <text x="384" y="333" text-anchor="middle" class="ca-ct">WhatsApp</text>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 

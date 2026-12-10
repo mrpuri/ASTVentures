@@ -11,6 +11,7 @@ No build step, no dependencies. Upload the folder to any web host and it runs.
 | `schools.html` | AI Campus-in-a-Box (CBSE 2026–27 mandate) + school enquiry form |
 | `colleges.html` | NEP-aligned AI & blockchain courses for colleges + enquiry form |
 | `universities.html` | Centre for Applied AI + campus enquiry form |
+| `trainings.html` | **Trainings** (first in the nav) — industrial and job-skill training in Agentic & Generative AI, Full Stack with AI, Cybersecurity and Blockchain; PTU-aligned; career counselling and personality development; centres (Jalandhar opp. bus stand, near Chandigarh University, on campus); limited seats, first come first served; application form |
 | `programs.html` | AI Career Program & Young AI Innovators + application form |
 | `webinar.html` | Ad landing page — Agentic & Generative AI live webinar, ₹499 via UPI QR, booking on WhatsApp |
 | `intellistudio.html` | Intellistudio — AST's own AI platform (knowledge brain, agents, document intelligence, workflow automation), with a savings estimator + walkthrough form |
@@ -55,6 +56,7 @@ navy tile (sessions) instead of a broken image.
 
 | Drop the file at | Shows as |
 |---|---|
+| `assets/people/manpreet-singh-gaba.jpg` | Adv. Manpreet Singh Gaba — Director & Co-founder (About page) — in place |
 | `assets/people/palakpreet-singh.jpg` | Palakpreet Singh — Chief Coordinator, Atria project |
 | `assets/people/prakash-shelar.jpg` | Prakash Shelar — Trainer, Atria project |
 | `assets/sessions/nift-panchkula.jpg` | AI & Blockchain teacher training, NIFT Panchkula |
@@ -73,12 +75,10 @@ People photos: **square**, around 600×600, face centred. Session photos: **land
 ## Outbound links and video
 
 The **From the field** cards each link to the post about that session, and the
-**Talks & media** section (`#media` on the home page) carries the videos, the TEDx
-announcement, the book, the BRICS CCI keynote, a LinkedIn card and the Instagram follow band
+**Talks & media** section (`#media` on the home page) carries the videos (TEDx talk first),
+the book, the BRICS CCI keynote, a LinkedIn card and the Instagram follow band
 (`@schoolofai_2026`, also in the footer and on the contact page). All of it lives in `parts/index.html`.
-**Pending:** the TEDx card still points to the "upcoming talk" Instagram post — swap in the
-talk video once it is published; the LinkedIn card links to the profile
-(`linkedin.com/in/harman-puri`) — point it at specific posts if preferred.
+The TEDx talk (*The Pincode Tax*, TEDx St Pauls College, `data-yt="LPOseQBzSNI"`) is the featured block, using `assets/media/tedx-harman.jpg`; the LinkedIn card links to the profile.
 
 Videos are **click-to-play**: the page shows a YouTube thumbnail and builds the player
 only when a visitor clicks it, using `youtube-nocookie.com`. Nothing is requested from
@@ -178,6 +178,7 @@ Script in `integrations/leads-to-sheet.gs`. The web-app URL lives in one place �
 | College enquiry | `colleges.html` | **Colleges** |
 | University enquiry | `universities.html` | **Universities** |
 | Student application | `programs.html` | **Student applications** |
+| Training application | `trainings.html` | **Training applications** |
 | Intellistudio walkthrough | `intellistudio.html` | **Intellistudio** |
 | GCC feasibility note | `gcc.html` | **GCC enquiries** |
 | Contact form | `contact.html` | **Contact** |
