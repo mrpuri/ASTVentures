@@ -881,7 +881,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .wb-n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:14px;
   font:800 1rem 'Jakarta',sans-serif;color:#062A1D;background:var(--mint)}
 .wb-qr{margin:6px 0 14px}
-.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:250px;aspect-ratio:851/1116;margin:0 auto;
+.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:240px;aspect-ratio:1;margin:0 auto;
   border-radius:16px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--sky-2) 0 10px,#fff 10px 20px);border:1px solid var(--line)}
 .wb-qr-img::before{content:attr(data-label);font:700 .74rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wb-qr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
@@ -947,3 +947,64 @@ html.pop-open{overflow:hidden}
 .badge{font-family:'Jakarta',sans-serif;font-size:.78rem;font-weight:600;color:var(--navy);
   background:var(--sky);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
 .anchor{scroll-margin-top:96px}
+
+/* ---------- Dec 2026: featured delivery, partner grid, certified strip ---------- */
+.feature{margin:46px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.feature-img{position:relative;aspect-ratio:1600/590;background:var(--sky)}
+.feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.feature-img{aspect-ratio:16/9}.feature-img img{object-position:50% 50%}}
+.feature-body{display:grid;grid-template-columns:1fr auto;gap:6px 30px;align-items:center;padding:26px 30px}
+.feature-body .project-head{grid-column:1/-1;margin-bottom:4px}
+.feature-body h3,.feature-body p{grid-column:1;margin:0}
+.feature-body p{color:var(--muted)}
+.feature-body .pm-stats{grid-column:2;grid-row:2/4}
+@media(max-width:760px){.feature-body{grid-template-columns:1fr;padding:22px}.feature-body .pm-stats{grid-column:1;grid-row:auto;margin-top:12px;flex-wrap:wrap}}
+.project-status--done{background:#E6F7EE;color:#0C6D42;border-color:#A7E3C4}
+.projects-more--4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.projects-more--4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.projects-more--4{grid-template-columns:1fr}}
+.certified{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;padding:20px 26px;border-radius:var(--radius);
+  background:linear-gradient(120deg,var(--blue-dark),var(--blue));color:#DCE8FC}
+.certified b{font:800 2.2rem/1 'Jakarta',sans-serif;color:#fff;letter-spacing:-.02em}
+.certified>span{flex:1 1 260px;font-size:1rem}
+.certified a{color:#fff;font:700 .92rem 'Jakarta',sans-serif;white-space:nowrap}
+
+/* Instagram follow band (home, talks & media) + footer link */
+.insta{display:flex;align-items:center;gap:18px;margin-top:24px;padding:20px 24px;border-radius:var(--radius);background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--text);transition:transform .2s,box-shadow .2s}
+.insta:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.insta .ico{flex:0 0 52px;width:52px;height:52px;margin:0;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#F9A13B,#E1306C 55%,#8A3AB9)}
+.insta .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.insta-text{flex:1;font-size:.94rem;color:var(--muted)}
+.insta-text b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy);font-size:1.02rem;margin-bottom:2px}
+@media(max-width:640px){.insta{flex-wrap:wrap}.insta .btn{width:100%}}
+.footer a.fsocial{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-weight:600}
+.fsocial svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* page hero with a photo (GCC) */
+.pagehero--media .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pagehero--media .lead{max-width:none}
+.hero-photo{margin:0;border-radius:var(--radius-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:60% 35%}
+.hero-photo figcaption{padding:14px 18px;font-size:.86rem;color:var(--muted);line-height:1.5}
+.hero-photo figcaption b{color:var(--navy)}
+@media(max-width:900px){.pagehero--media .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* campuses (contact) */
+.campuses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.campus{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.campus b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
+.campus span{font-size:.86rem;color:var(--muted)}
+.campus .hq{display:inline-block;margin-left:6px;font:700 .64rem 'Jakarta',sans-serif;letter-spacing:.12em;color:var(--blue);
+  background:var(--sky);border-radius:100px;padding:3px 8px;vertical-align:2px}
+@media(max-width:560px){.campuses{grid-template-columns:1fr}}
+
+/* webinar: UPI ID under the QR */
+.wb-upi-id{margin:10px 0 0;text-align:center;font-size:.86rem;color:var(--muted)}
+.wb-upi-id code{display:block;width:max-content;max-width:100%;margin:4px auto 0;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--navy);background:var(--sky-2);border-radius:8px;padding:4px 9px;overflow-wrap:anywhere}
+.stat-grid--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.stat-grid--3{grid-template-columns:1fr}}
+.wb-next{color:#C9D6EA;font-size:.95rem}
+@media(min-width:901px){.split--contact{grid-template-columns:.85fr 1.15fr}}

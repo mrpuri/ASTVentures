@@ -1,19 +1,19 @@
 # AST Ventures — website
 
-Static multi-page site for **AST Ventures (AI Skills & Training)**, Jalandhar, Punjab.
+Static multi-page site for **AST Ventures (AI Skills & Training)**, Punjab — HQ in Jalandhar, campuses in Morinda and Ludhiana.
 No build step, no dependencies. Upload the folder to any web host and it runs.
 
 ## Pages
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home — education (schools, colleges, universities) → Intellistudio → GCCs in Punjab → projects, sessions, advisors, media, FAQ |
+| `index.html` | Home — education (schools, colleges, universities) → Intellistudio → GCCs in Punjab → projects (CKD FDP, partners, 750 certified), sessions, media + Instagram, FAQ |
 | `schools.html` | AI Campus-in-a-Box (CBSE 2026–27 mandate) + school enquiry form |
 | `colleges.html` | NEP-aligned AI & blockchain courses for colleges + enquiry form |
 | `universities.html` | Centre for Applied AI + campus enquiry form |
 | `programs.html` | AI Career Program & Young AI Innovators + application form |
 | `webinar.html` | Ad landing page — Agentic & Generative AI live webinar, ₹499 via UPI QR, booking on WhatsApp |
-| `intellistudio.html` | Intellistudio — the AI company brain for manufacturers, with an interactive savings estimator + walkthrough form |
+| `intellistudio.html` | Intellistudio — AST's own AI platform (knowledge brain, agents, document intelligence, workflow automation), with a savings estimator + walkthrough form |
 | `gcc.html` | Start a GCC in Punjab — for companies opening a capability centre + feasibility form |
 | `about.html` | The thesis, convictions, partnerships |
 | `contact.html` | Contact details + general enquiry form |
@@ -21,7 +21,7 @@ No build step, no dependencies. Upload the folder to any web host and it runs.
 The site tells one story, in this order:
 
 1. **AI enablement for education** — schools, colleges and universities (plus career programs for students). These sit under the *Education* menu.
-2. **Practical implementation** — Intellistudio, our platform deployed with manufacturers.
+2. **Practical implementation** — Intellistudio, our AI platform, running real operations for businesses.
 3. **GCCs in Punjab** — capability centres built on a build–operate–transfer basis.
 
 The thesis lives on `about.html` only; the home page does not repeat it.
@@ -42,7 +42,7 @@ assets/
   styles.css          the whole design system
   site.js             nav, scroll reveals, count-ups, photo fallbacks, form handling
   fonts/              self-hosted Plus Jakarta Sans + Inter (woff2)
-  people/             advisor and program-team photos (see below)
+  people/             program-team and speaker photos (see below)
   sessions/           photos from delivered sessions (see below)
 ```
 
@@ -55,9 +55,6 @@ navy tile (sessions) instead of a broken image.
 
 | Drop the file at | Shows as |
 |---|---|
-| `assets/people/rachit-garg.jpg` | Dr. Rachit Garg — advisory board |
-| `assets/people/anita-venaik.jpg` | Anita Venaik — advisory board |
-| `assets/people/ajay.jpg` | Prof. Ajay — advisory board |
 | `assets/people/palakpreet-singh.jpg` | Palakpreet Singh — Chief Coordinator, Atria project |
 | `assets/people/prakash-shelar.jpg` | Prakash Shelar — Trainer, Atria project |
 | `assets/sessions/nift-panchkula.jpg` | AI & Blockchain teacher training, NIFT Panchkula |
@@ -65,20 +62,23 @@ navy tile (sessions) instead of a broken image.
 | `assets/sessions/lpu.jpg` | Blockchain for beginners, LPU |
 | `assets/sessions/nit-patna.jpg` | First global FDP on Blockchain, NIT Patna |
 
-`assets/sessions/gulzar-ggi.jpg` (Gulzar Group of Institutes) is already in place — it is the featured *spotlight* session on the home page.
+Already in place: `assets/sessions/gulzar-ggi.jpg` (Gulzar, the home page spotlight session),
+`assets/sessions/ckd-fdp.jpg` (Chief Khalsa Diwan teacher FDP — home page projects and the colleges page)
+and `assets/gcc/invest-punjab-roundtable.jpg` (Invest Punjab GCC roundtable at NASSCOM — GCC page hero).
 
 People photos: **square**, around 600×600, face centred. Session photos: **landscape
 4:3**, around 1200×800. JPG or PNG (keep the `.jpg` filename or update the `src` in
 `parts/index.html`).
 
-The advisors currently show "Advisor" as their role — add each designation and
-institution in the `person-role` line in `parts/index.html`, then rebuild.
-
 ## Outbound links and video
 
 The **From the field** cards each link to the post about that session, and the
 **Talks & media** section (`#media` on the home page) carries the videos, the TEDx
-announcement, the book and the BRICS CCI keynote. All of it lives in `parts/index.html`.
+announcement, the book, the BRICS CCI keynote, a LinkedIn card and the Instagram follow band
+(`@schoolofai_2026`, also in the footer and on the contact page). All of it lives in `parts/index.html`.
+**Pending:** the TEDx card still points to the "upcoming talk" Instagram post — swap in the
+talk video once it is published; the LinkedIn card links to the profile
+(`linkedin.com/in/harman-puri`) — point it at specific posts if preferred.
 
 Videos are **click-to-play**: the page shows a YouTube thumbnail and builds the player
 only when a visitor clicks it, using `youtube-nocookie.com`. Nothing is requested from
@@ -126,14 +126,14 @@ if the type ever changes. Minimum clear space around the lockup = the height of 
 
 ## Before you publish — replace these placeholders
 
-1. **Address** — `Jalandhar, Punjab 144001, India`
+1. **Addresses** — Jalandhar HQ (144001), Morinda (SCO 67, Opp. Darpan Enclave) and Ludhiana; add the full Ludhiana and Jalandhar street addresses on the contact page
 2. **Forms** — all connected to the Google Sheet (see *Where form submissions go* below).
 3. **NASSCOM wording** — the site says certification is available "in select areas under a
    signed memorandum of understanding". Confirm this matches the executed MoU before
    going live.
 4. **Fees** — deliberately not stated anywhere; all pages say "shared on enquiry".
-5. **Photos** — eight of the slots listed above still show placeholders.
-6. **Advisor designations** — each advisor currently reads just "Advisor".
+5. **Photos** — six of the slots listed above still show placeholders.
+6. **Numbers** — 750 certified students, 100 CKD teachers from 19 schools; update in `parts/index.html`, `about.html` and `programs.html` as they grow.
 7. **Founder attribution** — the Talks & media section credits "our founder, Harman
     Puri". Correct the wording if that is not the right title.
 
@@ -147,15 +147,17 @@ if the type ever changes. Minimum clear space around the lockup = the height of 
 
 ## Webinar page and lead popup
 
-**`webinar.html`** — ad landing page for the 12 Dec 2026 webinar (12 PM / 8 PM IST), built from
+**`webinar.html`** — ad landing page for the regular ₹499 webinar (no fixed date; usual slots 12 PM / 8 PM IST — the date is sent on WhatsApp after reserving), built from
 *AST 30-Day AI Course: Master Reference (Dec 2026)*. The config block is at the top of
 `parts/webinar.html`:
 
-- **Payment QR** — `assets/webinar/payment-qr.jpg`. It decodes to
-  `upi://pay?pa=9876000018@hdfc&pn=AST VENTURES PRIVATE LIMITED`; `data-upi` on `#webinar-pay`
-  uses the same ID for the one-tap "Pay ₹499 with a UPI app" button.
-- **Date and slots** — `data-slots` on `#wb-countdown` drives the countdown; after both slots
-  start it switches to "message us for the next date". Update the chips and radios with it.
+- **Payment QR** — `assets/webinar/payment-qr.png`, cropped and straightened from the HDFC
+  PayZapp stand. It decodes to
+  `upi://pay?pa=Vyapar.179019257404@hdfcbank&pn=Default&mc=8999&tr=STQU179019257404&cu=INR`.
+  `data-upi-uri` on `#webinar-pay` holds that link; the one-tap "Pay with UPI app" button adds
+  `am=499`. The UPI ID is printed under the QR.
+- **Dates** — none on the page. To run a dated campaign again, add the date to the hero pill
+  and the slot cards.
 - **Speaker photo** — `assets/people/harman-puri.jpg`, cropped from the webinar poster (also used on the home page).
 - Items the master reference lists as still open — coach names, 1:1 session counts,
   mock-interview terms, refund and recording policy, the NASSCOM option, competitor prices —

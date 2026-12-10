@@ -28,10 +28,10 @@ const TAIL = ['Page', 'Ad source', 'Ad campaign', 'Status', 'Follow-up notes'];
 // Columns are written in this order — keep it in step with the tab headers if you edit either.
 const FORMS = {
   school: { tab: 'Schools', fields: [['name', 'Name'], ['role', 'Role'], ['school', 'School'], ['city', 'City / district'], ['students', 'Students on roll'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'What they have in place']] },
-  college: { tab: 'Colleges', fields: [['name', 'Name'], ['role', 'Role'], ['institution', 'College'], ['city', 'City / state'], ['type', 'Type'], ['course', 'Course in mind'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Semester & students']] },
+  college: { tab: 'Colleges', fields: [['name', 'Name'], ['role', 'Role'], ['institution', 'College'], ['city', 'City / state'], ['type', 'Type'], ['course', 'Interested in'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'About the college']] },
   university: { tab: 'Universities', fields: [['name', 'Name'], ['role', 'Role'], ['institution', 'Institution'], ['city', 'City / state'], ['size', 'Students per year'], ['departments', 'Departments'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'What they want to solve']] },
   student: { tab: 'Student applications', fields: [['program', 'Program'], ['name', 'Student name'], ['grade', 'Class / qualification'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City'], ['message', 'Notes from student']] },
-  intellistudio: { tab: 'Intellistudio', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['product', 'Manufactures'], ['size', 'Employees'], ['area', 'Where it hurts most'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Anything else']] },
+  intellistudio: { tab: 'Intellistudio', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['product', 'Industry'], ['size', 'Employees'], ['area', 'Where it hurts most'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Anything else']] },
   gcc: { tab: 'GCC enquiries', fields: [['name', 'Name'], ['role', 'Role'], ['company', 'Company'], ['hq', 'Headquartered in'], ['function', 'Functions first'], ['size', 'Year-1 team'], ['email', 'Work email'], ['phone', 'Phone'], ['message', 'Anything else']] },
   general: { tab: 'Contact', fields: [['type', 'Getting in touch as'], ['name', 'Name'], ['org', 'Organisation'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City'], ['message', 'Message']] },
 };

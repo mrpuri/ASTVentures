@@ -5,7 +5,8 @@ import os, re
 SITE = "AST Ventures"
 EMAIL = "akshiya@astventures.in"
 PHONE = "+91 97116 68999"
-ADDRESS = "Jalandhar, Punjab 144001, India"
+ADDRESS = "Jalandhar (HQ) · Morinda · Ludhiana"
+INSTAGRAM = "https://www.instagram.com/schoolofai_2026/"
 
 # Every form on the site posts here: the Apps Script web app on the Webinar-responses sheet
 # (integrations/leads-to-sheet.gs). Leave it empty and forms fall back to WhatsApp / a thank-you note.
@@ -14,9 +15,9 @@ SHEET_URL = "https://script.google.com/macros/s/AKfycbzWII4mlxOafRj2Q-DKgkx9hReg
 NAV = [
     ("Education", [
         ("schools.html", "Schools", "AI labs, curriculum and teachers"),
-        ("colleges.html", "Colleges", "NEP credit courses in AI and blockchain"),
-        ("universities.html", "Universities", "A Centre for Applied AI on campus"),
-        ("programs.html", "Students &amp; Parents", "Career program and weekend batches"),
+        ("colleges.html", "Colleges", "FDPs, incubation and industry links"),
+        ("universities.html", "Universities", "NEP credit courses, FDPs and incubation"),
+        ("programs.html", "Students &amp; Parents", "Trainings, webinars and career programs"),
     ]),
     ("intellistudio.html", "Intellistudio"),
     ("gcc.html", "GCCs in Punjab"),
@@ -45,6 +46,8 @@ ICONS = {
     "growth": '<path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/>',
     "globe": '<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6S14.3 18.2 12 20.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4Z"/>',
     "clock": '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.3V12l3.2 2"/>',
+    "insta": '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    "pin": '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
     "hand": '<path d="M12 21c-4.4 0-7.5-2.7-7.5-6.6V9.2a1.6 1.6 0 0 1 3.2 0V6.1a1.6 1.6 0 0 1 3.2 0V4.8a1.6 1.6 0 0 1 3.2 0v1.7a1.6 1.6 0 0 1 3.2 0v6.1c0 4.8-2 8.4-5.3 8.4Z"/>',
 }
 
@@ -93,12 +96,12 @@ def head(title, desc, page):
     <a class="brand" href="index.html" aria-label="AST Ventures home"><img src="assets/logo.svg" alt="AST Ventures — AI Skills &amp; Training"></a>
     <nav class="nav">{navlinks}</nav>
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="contact.html">Talk to us</a>
+      <a class="btn btn-primary btn-sm" href="contact.html#enquiry">Talk to us</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
-<div class="mobile-nav">{mnavlinks}<a class="btn btn-primary" href="contact.html">Talk to us</a></div>
+<div class="mobile-nav">{mnavlinks}<a class="btn btn-primary" href="contact.html#enquiry">Talk to us</a></div>
 <main>
 """
 
@@ -109,7 +112,8 @@ FOOTER = f"""</main>
     <div class="footer-grid">
       <div>
         <img class="flogo" src="assets/logo-white.svg" alt="AST Ventures">
-        <p class="desc">AI Skills &amp; Training. AI enablement for schools, colleges and universities &mdash; proven in industry through Intellistudio and the GCCs we bring to Punjab.</p>
+        <p class="desc">AI Skills &amp; Training. Certified AI programmes for students, faculty development for teachers, and AI partnerships for schools, colleges and universities across Punjab.</p>
+        <a class="fsocial" href="{INSTAGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["insta"]}</svg>Daily AI updates &middot; @schoolofai_2026</a>
       </div>
       <div>
         <h5>Education</h5>
@@ -121,7 +125,7 @@ FOOTER = f"""</main>
       </div>
       <div>
         <h5>Industry</h5>
-        <a href="intellistudio.html">Intellistudio</a>
+        <a href="intellistudio.html">Intellistudio &middot; our AI platform</a>
         <a href="intellistudio.html#estimate">Savings estimator</a>
         <a href="gcc.html">GCCs in Punjab</a>
         <a href="gcc.html#how">Build&ndash;operate&ndash;transfer</a>
@@ -130,7 +134,6 @@ FOOTER = f"""</main>
         <h5>Company</h5>
         <a href="about.html">About AST</a>
         <a href="index.html#projects">Active projects</a>
-        <a href="index.html#advisors">Advisory board</a>
         <a href="index.html#media">Talks &amp; media</a>
         <a href="contact.html">Contact</a>
       </div>
@@ -138,12 +141,13 @@ FOOTER = f"""</main>
         <h5>Reach us</h5>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
         <a href="tel:+919711668999">{PHONE}</a>
-        <a href="contact.html">{ADDRESS}</a>
+        <a href="contact.html#campuses">{ADDRESS}</a>
+        <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram &middot; @schoolofai_2026</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 AST Ventures. AI Skills &amp; Training. All rights reserved.</span>
-      <span>Built in Jalandhar, Punjab.</span>
+      <span>Campuses in Jalandhar, Morinda and Ludhiana, Punjab.</span>
     </div>
   </div>
 </footer>
@@ -154,26 +158,26 @@ FOOTER = f"""</main>
 
 
 PAGES = [
-    ("index.html", "AST Ventures — AI enablement for schools, colleges and universities",
-     "AST Ventures brings AI to schools, colleges and universities in Punjab and beyond — and proves it in industry with Intellistudio, its AI platform for manufacturers, and global capability centres built in Punjab."),
+    ("index.html", "AST Ventures — AI training for students, teachers and institutions in Punjab",
+     "AST Ventures trains Punjab's students and teachers in AI: certified student programmes, faculty development, and AI partnerships with schools, colleges and universities. Campuses in Jalandhar, Morinda and Ludhiana."),
     ("schools.html", "AI Campus-in-a-Box for Schools | AST Ventures",
      "Meet the CBSE AI mandate properly. AST Ventures installs the lab, the curriculum and the trained teachers, run on our platform — for schools across Punjab."),
-    ("colleges.html", "NEP-aligned AI &amp; Blockchain programs for Colleges | AST Ventures",
-     "Credit-bearing AI and blockchain courses for degree and polytechnic colleges, delivered under NEP 2020 — taught by industry trainers, with faculty enablement built in."),
-    ("universities.html", "Centre for Applied AI for Universities | AST Ventures",
-     "An industry-grade Centre for Applied AI on your campus, badged with your institution. Curriculum, labs, faculty enablement and placement-ready student projects."),
+    ("colleges.html", "Faculty development, incubation and industry links for Colleges | AST Ventures",
+     "AI faculty development programmes, incubation centres and an industry–academia bridge for degree colleges and polytechnics — delivered by AST Ventures."),
+    ("universities.html", "NEP credit courses, FDPs and incubation for Universities | AST Ventures",
+     "NEP credit-bearing AI courses, faculty development programmes, incubation support and entrepreneurship programmes for universities — delivered by AST Ventures."),
     ("programs.html", "AI Career Program &amp; Young AI Innovators | AST Ventures",
-     "Learn at the AST flagship in Jalandhar: a 6-month AI Career Program for graduates and Young AI Innovators weekend batches for school students."),
-    ("webinar.html", "Agentic &amp; Generative AI Webinar — 12 Dec, ₹499 | AST Ventures",
-     "Live webinar on Agentic and Generative AI for BTech and BCA students — Sat 12 Dec 2026, 12 PM or 8 PM IST. ₹499, credited in full to the AST 30-Day AI Course: 60 hours, 4 deployed projects, two tracks."),
-    ("intellistudio.html", "Intellistudio — the AI company brain for manufacturers | AST Ventures",
-     "Intellistudio connects a manufacturer's systems and automates the repetitive work across production, sales, procurement, finance and running account bills. Estimate the hours and money it would save your plant."),
+     "Learn on campus in Jalandhar, Morinda or Ludhiana: a 6-month AI Career Program for graduates and Young AI Innovators weekend batches for school students."),
+    ("webinar.html", "Agentic &amp; Generative AI Live Webinar — ₹499 | AST Ventures",
+     "Live webinars on Agentic and Generative AI for BTech and BCA students, held regularly at 12 PM or 8 PM IST. ₹499, credited in full to the AST 30-Day AI Course: 60 hours, 4 deployed projects, two tracks."),
+    ("intellistudio.html", "Intellistudio — the AI platform by AST Ventures",
+     "Intellistudio is AST Ventures' AI platform: a company knowledge brain, AI agents and workflow automation that run real operations — from manufacturing to sales, finance and billing. Estimate what it would save your team."),
     ("gcc.html", "Start a GCC in Punjab | AST Ventures",
      "Open a Global Capability Centre in Punjab. AST builds and trains the team — feasibility, hiring from partner campuses, pre-hire bootcamps on your stack, launch support and handover."),
-    ("about.html", "About AST Ventures | The thesis behind AI-native education in India",
-     "We are building the operating system for AI-native education in India, starting from Jalandhar, Punjab — where India's AI mandate lands first."),
-    ("contact.html", "Contact AST Ventures | Jalandhar, Punjab",
-     "Talk to the AST Ventures team about school labs, NEP college courses, university centres or student programs."),
+    ("about.html", "About AST Ventures | AI Skills &amp; Training, Punjab",
+     "AST Ventures trains students and teachers in AI, partners with schools, colleges and universities, and builds AI for industry. Headquartered in Jalandhar, with campuses in Morinda and Ludhiana."),
+    ("contact.html", "Contact AST Ventures | Jalandhar · Morinda · Ludhiana",
+     "Talk to the AST Ventures team about AI training for students, faculty development, college and university partnerships, Intellistudio or a GCC in Punjab."),
 ]
 
 

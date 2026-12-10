@@ -293,17 +293,13 @@
     }
   }
 
-  // ---------- webinar: one-tap UPI button, only once a UPI ID is configured ----------
+  // ---------- webinar: one-tap UPI button — the QR's own UPI link, with the amount added ----------
   var pay = document.getElementById('webinar-pay');
-  if (pay && pay.dataset.upi) {
-    var upi = 'upi://pay?pa=' + encodeURIComponent(pay.dataset.upi) +
-              '&pn=' + encodeURIComponent(pay.dataset.payee || '') +
-              '&am=' + encodeURIComponent(pay.dataset.amount) + '&cu=INR' +
-              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+  if (pay && pay.dataset.upiUri) {
     var ub = pay.querySelector('.wb-upi-btn');
-    ub.href = upi; ub.hidden = false;
-    var upiLine = pay.querySelector('.wb-upi');   // optional: only when the QR image doesn't print the ID
-    if (upiLine) { upiLine.querySelector('[data-upi-text]').textContent = pay.dataset.upi; upiLine.hidden = false; }
+    ub.href = pay.dataset.upiUri + '&am=' + encodeURIComponent(pay.dataset.amount) +
+              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+    ub.hidden = false;
   }
 
   // ---------- webinar: agent "terminal" — each step is a real Track A class ----------
@@ -340,26 +336,6 @@
       auto = setInterval(function () { show((cur + 1) % STEPS.length); }, 3800);
   }
 
-  // ---------- webinar: countdown to the next slot ----------
-  var cd = document.getElementById('wb-countdown');
-  if (cd) {
-    var slots = cd.dataset.slots.split(',').map(function (s) { return new Date(s.trim()).getTime(); });
-    var cells = {}; cd.querySelectorAll('[data-cd]').forEach(function (el) { cells[el.dataset.cd] = el; });
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    (function tick() {
-      var now = Date.now(), next = slots.filter(function (t) { return t > now; })[0];
-      if (!next) {   // both slots have started — stop counting, don't show zeros forever
-        cd.querySelector('.wb-count-label').textContent = 'This webinar has started — message us on WhatsApp for the next date';
-        cd.querySelector('.wb-count-cells').hidden = true;
-        return;
-      }
-      var s = Math.floor((next - now) / 1000);
-      cells.d.textContent = pad(Math.floor(s / 86400)); cells.h.textContent = pad(Math.floor(s % 86400 / 3600));
-      cells.m.textContent = pad(Math.floor(s % 3600 / 60)); cells.s.textContent = pad(s % 60);
-      setTimeout(tick, 1000);
-    })();
-  }
-
   // ---------- webinar: track tabs (arrow keys move between them) ----------
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[role=tab]'));
@@ -386,7 +362,7 @@
   function slotNow() { return (document.querySelector('input[name=wb-slot]:checked') || {}).value || ''; }
   function setWa() {
     if (!wa) return;
-    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI live webinar.\n" +
                'Slot: ' + slotNow() + ' IST\nName: ' + held.name +
                (held.phone ? '\nMobile: ' + held.phone : '') + '\n(Payment screenshot attached)';
     wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);

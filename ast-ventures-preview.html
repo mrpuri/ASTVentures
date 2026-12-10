@@ -887,7 +887,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .wb-n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:14px;
   font:800 1rem 'Jakarta',sans-serif;color:#062A1D;background:var(--mint)}
 .wb-qr{margin:6px 0 14px}
-.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:250px;aspect-ratio:851/1116;margin:0 auto;
+.wb-qr-img{position:relative;display:grid;place-items:center;width:100%;max-width:240px;aspect-ratio:1;margin:0 auto;
   border-radius:16px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--sky-2) 0 10px,#fff 10px 20px);border:1px solid var(--line)}
 .wb-qr-img::before{content:attr(data-label);font:700 .74rem 'Jakarta',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wb-qr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
@@ -954,6 +954,67 @@ html.pop-open{overflow:hidden}
   background:var(--sky);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
 .anchor{scroll-margin-top:96px}
 
+/* ---------- Dec 2026: featured delivery, partner grid, certified strip ---------- */
+.feature{margin:46px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.feature-img{position:relative;aspect-ratio:1600/590;background:var(--sky)}
+.feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.feature-img{aspect-ratio:16/9}.feature-img img{object-position:50% 50%}}
+.feature-body{display:grid;grid-template-columns:1fr auto;gap:6px 30px;align-items:center;padding:26px 30px}
+.feature-body .project-head{grid-column:1/-1;margin-bottom:4px}
+.feature-body h3,.feature-body p{grid-column:1;margin:0}
+.feature-body p{color:var(--muted)}
+.feature-body .pm-stats{grid-column:2;grid-row:2/4}
+@media(max-width:760px){.feature-body{grid-template-columns:1fr;padding:22px}.feature-body .pm-stats{grid-column:1;grid-row:auto;margin-top:12px;flex-wrap:wrap}}
+.project-status--done{background:#E6F7EE;color:#0C6D42;border-color:#A7E3C4}
+.projects-more--4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.projects-more--4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.projects-more--4{grid-template-columns:1fr}}
+.certified{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;padding:20px 26px;border-radius:var(--radius);
+  background:linear-gradient(120deg,var(--blue-dark),var(--blue));color:#DCE8FC}
+.certified b{font:800 2.2rem/1 'Jakarta',sans-serif;color:#fff;letter-spacing:-.02em}
+.certified>span{flex:1 1 260px;font-size:1rem}
+.certified a{color:#fff;font:700 .92rem 'Jakarta',sans-serif;white-space:nowrap}
+
+/* Instagram follow band (home, talks & media) + footer link */
+.insta{display:flex;align-items:center;gap:18px;margin-top:24px;padding:20px 24px;border-radius:var(--radius);background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--text);transition:transform .2s,box-shadow .2s}
+.insta:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.insta .ico{flex:0 0 52px;width:52px;height:52px;margin:0;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#F9A13B,#E1306C 55%,#8A3AB9)}
+.insta .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.insta-text{flex:1;font-size:.94rem;color:var(--muted)}
+.insta-text b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy);font-size:1.02rem;margin-bottom:2px}
+@media(max-width:640px){.insta{flex-wrap:wrap}.insta .btn{width:100%}}
+.footer a.fsocial{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-weight:600}
+.fsocial svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* page hero with a photo (GCC) */
+.pagehero--media .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pagehero--media .lead{max-width:none}
+.hero-photo{margin:0;border-radius:var(--radius-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:60% 35%}
+.hero-photo figcaption{padding:14px 18px;font-size:.86rem;color:var(--muted);line-height:1.5}
+.hero-photo figcaption b{color:var(--navy)}
+@media(max-width:900px){.pagehero--media .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* campuses (contact) */
+.campuses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.campus{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.campus b{display:block;font-family:'Jakarta',sans-serif;color:var(--navy)}
+.campus span{font-size:.86rem;color:var(--muted)}
+.campus .hq{display:inline-block;margin-left:6px;font:700 .64rem 'Jakarta',sans-serif;letter-spacing:.12em;color:var(--blue);
+  background:var(--sky);border-radius:100px;padding:3px 8px;vertical-align:2px}
+@media(max-width:560px){.campuses{grid-template-columns:1fr}}
+
+/* webinar: UPI ID under the QR */
+.wb-upi-id{margin:10px 0 0;text-align:center;font-size:.86rem;color:var(--muted)}
+.wb-upi-id code{display:block;width:max-content;max-width:100%;margin:4px auto 0;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--navy);background:var(--sky-2);border-radius:8px;padding:4px 9px;overflow-wrap:anywhere}
+.stat-grid--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.stat-grid--3{grid-template-columns:1fr}}
+.wb-next{color:#C9D6EA;font-size:.95rem}
+@media(min-width:901px){.split--contact{grid-template-columns:.85fr 1.15fr}}
+
 .page[hidden]{display:none}
 .preview-bar{background:#0A2145;color:#BFD6FF;font:600 12px/1 'InterAST',system-ui;
   letter-spacing:.06em;text-transform:uppercase;padding:9px 26px;text-align:center}
@@ -971,28 +1032,28 @@ html.pop-open{overflow:hidden}
 <main><div class="page" data-page="index.html" hidden><section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span> AST Ventures &middot; Jalandhar, Punjab</span>
-      <h1>AI enablement for <span class="grad">schools, colleges and universities</span>.</h1>
-      <p class="lead">AST &mdash; AI Skills &amp; Training &mdash; gives institutions the labs, the curriculum and the trained teachers to teach AI properly. And we practise what we teach: Intellistudio, our AI platform, runs inside manufacturers, and we bring global capability centres to Punjab.</p>
+      <span class="eyebrow"><span class="dot"></span> AST Ventures &middot; AI Skills &amp; Training &middot; Punjab</span>
+      <h1>Hands-on AI training for <span class="grad">students, teachers and institutions</span>.</h1>
+      <p class="lead">We teach people to build with AI, not just use it. Certified programmes for students, faculty development for teachers, and AI courses, incubation and industry projects with schools, colleges and universities &mdash; on campus in Jalandhar, Morinda and Ludhiana, and online.</p>
       <div class="btn-row" style="margin-top:30px">
         <a class="btn btn-primary" href="#education">AI for your institution <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-ghost" href="#intellistudio">See Intellistudio</a>
+        <a class="btn btn-ghost" href="programs.html">Explore trainings</a>
       </div>
       <div class="hero-stats">
-        <div><div class="n">2026&#8209;27</div><div class="l">AI becomes compulsory in CBSE schools</div></div>
-        <div><div class="n"><span data-count="50000">50,000</span></div><div class="l">New tinkering labs funded nationally</div></div>
-        <div><div class="n"><span data-count="10">10</span>M</div><div class="l">Teachers to be trained on AI</div></div>
+        <div><div class="n"><span data-count="750">750</span></div><div class="l">Students certified through our AI programmes</div></div>
+        <div><div class="n"><span data-count="100">100</span></div><div class="l">Teachers from 19 Chief Khalsa Diwan schools trained</div></div>
+        <div><div class="n"><span data-count="3">3</span></div><div class="l">Campuses &mdash; Jalandhar, Morinda, Ludhiana</div></div>
       </div>
     </div>
     <div class="hero-panel reveal">
       <div class="panel-head">
-        <h4>What AST does</h4>
-        <span class="panel-tag">Punjab &middot; India</span>
+        <h4>Who we train</h4>
+        <span class="panel-tag">On campus &middot; Online</span>
       </div>
       <ul class="panel-list">
-        <li><a href="#education"><span class="ico">01</span><div><b>AI enablement for education</b><span>Schools, colleges and universities &mdash; labs, NEP courses, campus centres and trained faculty.</span></div></a></li>
-        <li><a href="#intellistudio"><span class="ico">02</span><div><b>Intellistudio</b><span>Our AI company brain, deployed with manufacturers across production, sales, procurement and finance.</span></div></a></li>
-        <li><a href="#gcc"><span class="ico">03</span><div><b>GCCs in Punjab</b><span>We bring global capability centres to the state &mdash; build, operate, transfer.</span></div></a></li>
+        <li><a href="programs.html"><span class="ico">01</span><div><b>Students</b><span>Certified AI programmes, live webinars and career tracks &mdash; built around projects you can show.</span></div></a></li>
+        <li><a href="#projects"><span class="ico">02</span><div><b>Teachers</b><span>5-day AI Faculty Development Programmes for school and college staff.</span></div></a></li>
+        <li><a href="#education"><span class="ico">03</span><div><b>Schools, colleges &amp; universities</b><span>AI labs, NEP credit courses, incubation and industry projects.</span></div></a></li>
       </ul>
     </div>
   </div>
@@ -1001,7 +1062,7 @@ html.pop-open{overflow:hidden}
 <!-- ============ DELIVERED AT ============ -->
 <section class="strip">
   <div class="wrap">
-    <p class="strip-label">Programs, partnerships and training with</p>
+    <p class="strip-label">Students, teachers and partners at</p>
     <ul class="strip-list">
       <li>DAV University</li>
       <li>DAVIET</li>
@@ -1043,28 +1104,28 @@ html.pop-open{overflow:hidden}
       <div class="card audience reveal">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 7.6h17.2L12 3.2Z"/><path d="M6 10.4v6.4M10 10.4v6.4M14 10.4v6.4M18 10.4v6.4"/><path d="M4.2 16.8h15.6M2.8 20.4h18.4"/></svg></span>
         <div class="tag">For Colleges</div>
-        <h3>AI &amp; blockchain, for credit</h3>
-        <p>Credit-bearing courses inside your degree and diploma programs under NEP 2020, with your faculty trained alongside.</p>
+        <h3>Faculty, incubation and industry</h3>
+        <p>AI faculty development for your staff, an incubation centre for student ideas, and a working bridge between your classrooms and industry.</p>
         <ul>
-          <li>Mapped to your credit and semester structure</li>
-          <li>Blockchain, applied AI and data skills, hands-on</li>
-          <li>Students assessed on what they built</li>
+          <li>5-day AI Faculty Development Programmes</li>
+          <li>Incubation centre set up and mentored on campus</li>
+          <li>Internships, live projects and industry sessions</li>
         </ul>
         <div class="spacer"></div>
-        <a class="btn btn-primary btn-sm" href="colleges.html">The college model <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-primary btn-sm" href="colleges.html">For colleges <span class="arrow">&rarr;</span></a>
       </div>
       <div class="card audience reveal">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.6L12 5l8 4.6V20"/><path d="M9.5 20v-5.2h5V20"/><path d="M2.5 20h19"/></svg></span>
         <div class="tag">For Universities</div>
-        <h3>Centre for Applied AI</h3>
-        <p>An industry-grade AI centre on your campus, badged with your institution and run on our curriculum and platform.</p>
+        <h3>NEP credit courses and incubation</h3>
+        <p>Credit-bearing AI courses under NEP 2020, faculty development, and incubation and entrepreneurship support for student founders.</p>
         <ul>
-          <li>Co-branded centre with applied electives and capstones</li>
-          <li>Faculty development and train-the-trainer tracks</li>
-          <li>Industry projects &mdash; including on Intellistudio</li>
+          <li>NEP credit courses &mdash; running at Atria University</li>
+          <li>FDPs and train-the-trainer tracks for faculty</li>
+          <li>Incubation support and entrepreneurship programmes</li>
         </ul>
         <div class="spacer"></div>
-        <a class="btn btn-primary btn-sm" href="universities.html">The campus model <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-primary btn-sm" href="universities.html">For universities <span class="arrow">&rarr;</span></a>
       </div>
     </div>
 
@@ -1082,7 +1143,7 @@ html.pop-open{overflow:hidden}
       </div>
       <a class="edu-students" href="programs.html">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 7.8 12 12.6l9.2-4.8L12 3Z"/><path d="M6.4 10.2v4.6c0 1.7 2.5 3.1 5.6 3.1s5.6-1.4 5.6-3.1v-4.6"/><path d="M21.2 7.8v5.4"/></svg></span>
-        <span><b>Students &amp; parents</b>The 6-month AI Career Program and Young AI Innovators weekend batches at our Jalandhar flagship.</span>
+        <span><b>Students &amp; parents</b>The 6-month AI Career Program, Young AI Innovators weekend batches and live webinars &mdash; at our campuses in Jalandhar, Morinda and Ludhiana, and online.</span>
         <span class="ext" aria-hidden="true">&rarr;</span>
       </a>
     </div>
@@ -1094,19 +1155,19 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="split">
       <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span> Practical implementation</span>
-        <h2>We don't only teach AI. We run it inside factories.</h2>
-        <p class="lead"><strong style="color:var(--navy)">Intellistudio</strong> is our AI company brain for manufacturers. It connects to the systems a plant already runs, learns how the business works, and takes over the repetitive work people do by hand every day.</p>
-        <p class="lead">It is deployed with manufacturers today &mdash; and every deployment feeds straight back into what we teach.</p>
+        <span class="eyebrow"><span class="dot"></span> Intellistudio &middot; our AI platform</span>
+        <h2>We build AI, not just teach it.</h2>
+        <p class="lead"><strong style="color:var(--navy)">Intellistudio</strong> is our own AI platform &mdash; a company knowledge brain, AI agents and workflow automation that run real operations for businesses, starting with manufacturers.</p>
+        <p class="lead">It connects to the systems a company already uses, learns how the business works, and takes over the repetitive work people do by hand every day.</p>
         <div class="btn-row" style="margin-top:26px">
-          <a class="btn btn-primary" href="intellistudio.html">How Intellistudio works <span class="arrow">&rarr;</span></a>
-          <a class="btn btn-ghost" href="intellistudio.html#estimate">Estimate your savings</a>
+          <a class="btn btn-primary" href="intellistudio.html">Inside Intellistudio <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="intellistudio.html#estimate">Estimate the savings</a>
         </div>
       </div>
       <div class="example reveal">
         <span class="example-tag">Worked example</span>
-        <h3>A plant with 10 people on manual office work</h3>
-        <p class="example-sub">Each spends 15 hours a week on data entry, reports and follow-ups. The plant bills &#8377;50 lakh a month.</p>
+        <h3>A team of 10 people on manual office work</h3>
+        <p class="example-sub">Each spends 15 hours a week on data entry, reports and follow-ups. The business bills &#8377;50 lakh a month.</p>
         <div class="example-row"><span class="xn">~260 hrs</span><span class="xl">freed every month</span></div>
         <div class="example-row"><span class="xn">&#8377;5.25 lakh</span><span class="xl">a year of staff time put back to work</span></div>
         <div class="example-row"><span class="xn">&#8377;8.33 lakh</span><span class="xl">of cash released by billing five days sooner</span></div>
@@ -1115,12 +1176,12 @@ html.pop-open{overflow:hidden}
     </div>
 
     <div class="modules" style="margin-top:44px">
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span><div><b>Production</b><span>Daily reports, plans and downtime logs, compiled without anyone chasing them.</span></div></div>
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><div><b>Sales</b><span>Enquiry to quotation to dispatch, with every follow-up remembered.</span></div></div>
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 6.2h10.6v10.2H2.8z"/><path d="M13.4 9.6h4.2l3.4 3.4v3.4h-7.6"/><circle cx="6.6" cy="17.6" r="1.9"/><circle cx="17" cy="17.6" r="1.9"/></svg></span><div><b>Procurement</b><span>Vendor quotes compared, POs drafted, reorder points watched.</span></div></div>
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M7 9h10"/><path d="M7 4.5h3.6a4.5 4.5 0 0 1 0 9H7l7.6 7"/></svg></span><div><b>Finance</b><span>Reconciliations, receivables and payment follow-ups on autopilot.</span></div></div>
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.6"/></svg></span><div><b>Running account bills</b><span>RA bills prepared from work done and tracked to payment.</span></div></div>
-      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><div><b>Ask the company brain</b><span>Plain-language answers about your own business &mdash; in English, Hindi or Punjabi.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><div><b>Company knowledge brain</b><span>Every document, order and record in one place, answerable in plain language.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span><div><b>AI agents</b><span>Reports compiled, documents drafted, records matched and follow-ups sent.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.6"/></svg></span><div><b>Document intelligence</b><span>Invoices, purchase orders, bills and forms read and entered automatically.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><div><b>Workflow automation</b><span>Sales, procurement, finance and billing run end to end, with people approving.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><div><b>Live dashboards</b><span>The numbers that matter, ready every morning instead of chased all day.</span></div></div>
+      <div class="module reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><div><b>English, Hindi, Punjabi</b><span>Ask the platform in the language you think in.</span></div></div>
     </div>
   </div>
 </section>
@@ -1155,12 +1216,60 @@ html.pop-open{overflow:hidden}
 <section class="section section--sky anchor" id="projects">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Active projects</span>
-      <h2>What we are running right now</h2>
-      <p class="lead">Not a roadmap. These are programs currently being delivered, with named people accountable for them.</p>
+      <span class="eyebrow"><span class="dot"></span> Our work</span>
+      <h2>What we have delivered, and what is running now</h2>
+      <p class="lead">Not a roadmap. These are programmes we have finished or are delivering right now, with named partners.</p>
     </div>
 
-    <div class="project reveal">
+    <figure class="feature reveal">
+      <div class="feature-img">
+        <img src="assets/sessions/ckd-fdp.jpg" alt="Teachers from Chief Khalsa Diwan schools with the AST team after the 5-day AI Faculty Development Programme" loading="lazy" width="1600" height="590">
+      </div>
+      <figcaption class="feature-body">
+        <div class="project-head">
+          <span class="project-status project-status--done">Completed</span>
+          <span class="project-meta">Faculty development &middot; Amritsar</span>
+        </div>
+        <h3>5-day AI Faculty Development Programme with Chief Khalsa Diwan</h3>
+        <p>Teachers from 19 Chief Khalsa Diwan schools have finished our five-day AI FDP &mdash; trained to bring AI into their own classrooms.</p>
+        <div class="pm-stats">
+          <span><b>100</b>teachers</span>
+          <span><b>19</b>schools</span>
+          <span><b>5</b>days</span>
+        </div>
+      </figcaption>
+    </figure>
+
+    <div class="projects-more projects-more--4">
+      <div class="pm reveal">
+        <span class="pm-tag">Partnership</span>
+        <h3>DAV University</h3>
+        <p>Working together to bring AST programmes to the university.</p>
+      </div>
+      <div class="pm reveal">
+        <span class="pm-tag">Partnership</span>
+        <h3>Sant Baba Bhag Singh University</h3>
+        <p>Working with the university on AST programmes for its students.</p>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Onboarding</span>
+        <h3>DAVIET</h3>
+        <p>Student onboarding is running at DAV Institute of Engineering &amp; Technology.</p>
+      </div>
+      <div class="pm reveal">
+        <span class="project-status"><span class="pulse"></span> Onboarding</span>
+        <h3>Gulzar Group of Institutes</h3>
+        <p>Student onboarding is running, following our AI careers session on campus.</p>
+      </div>
+    </div>
+
+    <div class="certified reveal">
+      <b><span data-count="750">750</span></b>
+      <span>students have completed and been certified through our AI programmes.</span>
+      <a href="programs.html">Explore trainings &rarr;</a>
+    </div>
+
+    <div class="project reveal" style="margin-top:20px">
       <div class="project-main">
         <div class="project-head">
           <span class="project-status"><span class="pulse"></span> Live</span>
@@ -1207,35 +1316,6 @@ html.pop-open{overflow:hidden}
       </div>
     </div>
 
-    <div class="projects-more">
-      <div class="pm pm--wide reveal">
-        <div class="project-head">
-          <span class="project-status"><span class="pulse"></span> In progress</span>
-          <span class="project-meta">Faculty development &middot; Amritsar</span>
-        </div>
-        <h3>Faculty Development Program with Chief Khalsa Diwan</h3>
-        <p>A faculty development program for teachers from 19 schools of the Chief Khalsa Diwan group in Amritsar.</p>
-        <div class="pm-stats">
-          <span><b>100</b>teachers</span>
-          <span><b>19</b>schools</span>
-        </div>
-      </div>
-      <div class="pm reveal">
-        <span class="project-status"><span class="pulse"></span> Started</span>
-        <h3>Programs at DAVIET</h3>
-        <p>AST programs now running at DAV Institute of Engineering &amp; Technology.</p>
-      </div>
-      <div class="pm reveal">
-        <span class="project-status"><span class="pulse"></span> Started</span>
-        <h3>Programs at Sant Baba Bhag Singh University</h3>
-        <p>AST programs now running for the university's students.</p>
-      </div>
-      <div class="pm pm--mou reveal">
-        <span class="pm-tag">MOU signed</span>
-        <h3>DAV University</h3>
-        <p>A memorandum of understanding to bring AST programs to the university.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1302,43 +1382,6 @@ html.pop-open{overflow:hidden}
           <span class="shot-where">NIT Patna <span class="ext" aria-hidden="true">&#8599;</span></span>
         </span>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ADVISORS ============ -->
-<section class="section anchor" id="advisors">
-  <div class="wrap">
-    <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Advisory board</span>
-      <h2>The people we take counsel from</h2>
-      <p class="lead">Academics and practitioners who have built programs, run departments and taught the students we are building this for.</p>
-    </div>
-    <!-- Photos: drop files at assets/people/<name>.jpg (square, ~600×600).
-         Until a file exists, the initials placeholder shows automatically.
-         Add each advisor's designation and institution in the person-role line. -->
-    <div class="people" style="margin-top:46px">
-      <div class="person reveal">
-        <span class="person-photo person-photo--lg" data-initials="RG">
-          <img src="assets/people/rachit-garg.jpg" alt="Dr. Rachit Garg" loading="lazy">
-        </span>
-        <b>Dr. Rachit Garg</b>
-        <span class="person-role">Advisor</span>
-      </div>
-      <div class="person reveal">
-        <span class="person-photo person-photo--lg" data-initials="AV">
-          <img src="assets/people/anita-venaik.jpg" alt="Anita Venaik" loading="lazy">
-        </span>
-        <b>Anita Venaik</b>
-        <span class="person-role">Advisor</span>
-      </div>
-      <div class="person reveal">
-        <span class="person-photo person-photo--lg" data-initials="A">
-          <img src="assets/people/ajay.jpg" alt="Prof. Ajay" loading="lazy">
-        </span>
-        <b>Prof. Ajay</b>
-        <span class="person-role">Advisor</span>
-      </div>
     </div>
   </div>
 </section>
@@ -1413,7 +1456,19 @@ html.pop-open{overflow:hidden}
         <span class="linkcard-note">BRICS Chamber of Commerce &amp; Industry</span>
         <span class="linkcard-go" aria-hidden="true">&#8599;</span>
       </a>
+      <a class="linkcard reveal" href="https://www.linkedin.com/in/harman-puri/" target="_blank" rel="noopener">
+        <span class="linkcard-tag">LinkedIn</span>
+        <b>Latest posts from Dr. Harman Puri</b>
+        <span class="linkcard-note">Sessions, partnerships and what we are building</span>
+        <span class="linkcard-go" aria-hidden="true">&#8599;</span>
+      </a>
     </div>
+
+    <a class="insta reveal" href="https://www.instagram.com/schoolofai_2026/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+      <span class="insta-text"><b>Keep up with AI &mdash; follow @schoolofai_2026</b>New tools, what they mean for your career, and highlights from our sessions, on Instagram.</span>
+      <span class="btn btn-primary btn-sm">Follow on Instagram <span class="arrow">&rarr;</span></span>
+    </a>
   </div>
 </section>
 
@@ -1440,8 +1495,10 @@ html.pop-open{overflow:hidden}
       <div class="media-box reveal">
         <h3 style="margin-bottom:18px">At a glance</h3>
         <div class="row"><span class="k">Headquarters</span><span class="v">Jalandhar, Punjab</span></div>
+        <div class="row"><span class="k">Campuses</span><span class="v">Jalandhar · Morinda · Ludhiana</span></div>
+        <div class="row"><span class="k">Certified so far</span><span class="v">750 students · 100 teachers</span></div>
         <div class="row"><span class="k">Education</span><span class="v">Schools · Colleges · Universities</span></div>
-        <div class="row"><span class="k">Industry</span><span class="v">Intellistudio for manufacturers</span></div>
+        <div class="row"><span class="k">Industry</span><span class="v">Intellistudio, our AI platform</span></div>
         <div class="row"><span class="k">GCCs</span><span class="v">Build–operate–transfer in Punjab</span></div>
         <div class="row"><span class="k">Languages</span><span class="v">English · Hindi · Punjabi</span></div>
         <div class="row"><span class="k">Certification</span><span class="v">NASSCOM pathway, select programs</span></div>
@@ -1460,7 +1517,8 @@ html.pop-open{overflow:hidden}
     <div class="faq reveal" style="margin-top:36px">
       <details open><summary>Do we need existing computer labs to start?</summary><div class="body"><p>No. We assess what you have and specify the smallest viable setup that will actually support the curriculum. Many schools start with a single room and expand once teachers are confident.</p></div></details>
       <details><summary>Who teaches the classes &mdash; your staff or ours?</summary><div class="body"><p>Both models exist. For schools we usually train your own teachers and certify them, with our support in the classroom during the first term. For college and university programs, an AST trainer leads the course while your faculty are trained alongside &mdash; as we do on the blockchain course at Atria University.</p></div></details>
-      <details><summary>What is Intellistudio, and who is it for?</summary><div class="body"><p>Our AI platform for manufacturers. It connects to the systems you already use and automates the repetitive work across production, sales, procurement, finance and billing. It works alongside your existing software rather than replacing it. <a href="intellistudio.html">See how it works &rarr;</a></p></div></details>
+      <details><summary>Where are your campuses?</summary><div class="body"><p>Our headquarters is in Jalandhar, with campuses in Jalandhar, Morinda and Ludhiana. Many programmes &mdash; including the live webinars &mdash; also run online, and we deliver institutional programmes on your own campus.</p></div></details>
+      <details><summary>What is Intellistudio?</summary><div class="body"><p>Our own AI platform &mdash; a company knowledge brain, AI agents and workflow automation that run real operations for businesses, starting with manufacturers. It works alongside a company's existing software rather than replacing it. <a href="intellistudio.html">Inside Intellistudio &rarr;</a></p></div></details>
       <details><summary>Can you help us open a centre in Punjab?</summary><div class="body"><p>Yes &mdash; that is what our GCC practice does, usually on a build&ndash;operate&ndash;transfer basis, or as a smaller pilot pod first. <a href="gcc.html">How a Punjab GCC works &rarr;</a></p></div></details>
       <details><summary>What does it cost?</summary><div class="body"><p>It depends on what you need &mdash; an education program, an Intellistudio deployment or a capability centre &mdash; and on what already exists. Tell us where you are and we will send a written proposal with the full breakdown.</p></div></details>
       <details><summary>How does the NASSCOM certification work?</summary><div class="body"><p>NASSCOM issues certificates in select areas under a prior agreement. Which of your programs qualify is confirmed in writing before enrolment opens, so nobody is promised a credential that has not been signed off.</p></div></details>
@@ -1475,7 +1533,7 @@ html.pop-open{overflow:hidden}
       <p>Tell us who you are &mdash; a school, a college, a university, a manufacturer or a company looking at Punjab &mdash; and we will tell you exactly what the first ninety days look like.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="contact.html">Start a conversation <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-outline-light" href="intellistudio.html">See Intellistudio</a>
+        <a class="btn btn-outline-light" href="webinar.html">Join a live webinar</a>
       </div>
     </div>
   </div>
@@ -1653,90 +1711,99 @@ html.pop-open{overflow:hidden}
 </div><div class="page" data-page="colleges.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; For Colleges</div>
-    <span class="eyebrow"><span class="dot"></span> AI &amp; blockchain, for credit</span>
-    <h1>NEP-ready courses your students<br>actually get credit for.</h1>
-    <p class="lead">Degree colleges, autonomous colleges and polytechnics can now run AI and blockchain as credit-bearing courses under NEP 2020. We deliver the course, train your faculty alongside, and assess students on what they build.</p>
+    <span class="eyebrow"><span class="dot"></span> For colleges &amp; polytechnics</span>
+    <h1>Faculty who teach AI. Students who build.<br>Industry that hires them.</h1>
+    <p class="lead">We work with degree colleges, autonomous colleges and polytechnics on three things: AI faculty development programmes for your teachers, an incubation centre for your students' ideas, and a working bridge between your campus and industry.</p>
     <div class="btn-row" style="margin-top:26px">
-      <a class="btn btn-primary" href="#enquire">Discuss a course <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#courses">See the courses</a>
+      <a class="btn btn-primary" href="#enquire">Talk to us <span class="arrow">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#offer">What we run</a>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section anchor" id="offer">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> The gap</span>
-      <h2>NEP opened the door. Most colleges have nobody to teach it.</h2>
-      <p class="lead">Multidisciplinary and skill-based credits are permitted — but AI and blockchain need people who work with these tools, and those people are not usually on a college payroll. That is the part we supply.</p>
+      <span class="eyebrow"><span class="dot"></span> What we run</span>
+      <h2>Three programmes, one goal: graduates industry wants</h2>
+      <p class="lead">Start with one, add the others as they prove themselves. Each is delivered on your campus, to your calendar.</p>
     </div>
     <div class="grid g3" style="margin-top:46px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><h3>Mapped to your credits</h3><p>Courses structured to fit your existing credit and semester framework under NEP 2020 — as a skill enhancement course, an elective or a minor track.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 13.9a3.6 3.6 0 0 0 5.4.4l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4"/><path d="M13.9 10.1a3.6 3.6 0 0 0-5.4-.4l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4"/></svg></span><h3>Taught by practitioners</h3><p>The trainer in the room works with the technology. Students get current tooling and real workflows, not slides written three syllabi ago.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><h3>Your faculty trained too</h3><p>Nominated faculty sit through delivery and get a train-the-trainer track, so by the second or third cohort the course can run in-house.</p></div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span>
+        <div class="tag">Faculty development</div>
+        <h3>AI FDPs for your teachers</h3>
+        <p>Hands-on faculty development programmes that leave your staff able to use AI in their own teaching &mdash; and to guide students who want to go further.</p>
+        <ul>
+          <li>5-day intensive format, on your campus</li>
+          <li>Generative AI, agents and AI tools for teaching</li>
+          <li>Each teacher builds something they can use in class</li>
+          <li>Certificate on completion</li>
+        </ul>
+      </div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span>
+        <div class="tag">Incubation centre</div>
+        <h3>A place for student ideas to become products</h3>
+        <p>We help you set up and run an incubation centre, so students with an idea have mentors, a method and a room to build in.</p>
+        <ul>
+          <li>Centre set-up, structure and calendar</li>
+          <li>Mentoring from people who build AI products</li>
+          <li>Idea-to-prototype sprints and demo days</li>
+          <li>Links to funding programmes and competitions</li>
+        </ul>
+      </div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span>
+        <div class="tag">Industry&ndash;academia bridge</div>
+        <h3>Your students, in front of industry</h3>
+        <p>Live projects, internships and industry sessions that give students real work to show &mdash; and companies a reason to visit your campus.</p>
+        <ul>
+          <li>Live projects on real business problems</li>
+          <li>Internship and placement connections</li>
+          <li>Guest sessions and workshops from practitioners</li>
+          <li>Portfolios reviewed against what employers ask for</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--sky-solid anchor" id="courses">
-  <div class="wrap">
-    <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Courses</span>
-      <h2>What we teach on campus</h2>
-      <p class="lead">Each runs as a credit-bearing course, a semester elective or a short intensive — your academic calendar decides which.</p>
-    </div>
-    <div class="grid g3" style="margin-top:44px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 13.9a3.6 3.6 0 0 0 5.4.4l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4"/><path d="M13.9 10.1a3.6 3.6 0 0 0-5.4-.4l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4"/></svg></span><h3>Blockchain</h3><p>Fundamentals, consensus, smart contracts and deployment. Currently running as a full NEP course at Atria University, Bengaluru.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Applied AI</h3><p>Practical machine learning and generative AI — building, evaluating and deploying, with the judgement to know which tool fits the problem.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 20 6v6.1c0 4.4-3.2 7.4-8 8.7-4.8-1.3-8-4.3-8-8.7V6l8-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span><h3>AI in fraud detection</h3><p>Anomaly detection and risk scoring on financial data — the session we ran for GNA University, available as a full course.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><h3>Data skills</h3><p>The analysis foundation most AI courses assume and few teach properly — data handling, statistics and honest interpretation.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><h3>Faculty development</h3><p>FDP-format programs for your teaching staff, as delivered to teachers at NIFT Panchkula on AI and blockchain.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span><h3>Student workshops</h3><p>Short intensives that open a subject up — like Blockchain for Beginners at Lovely Professional University.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
+<section class="section section--sky-solid">
   <div class="wrap">
     <div class="split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> Proof</span>
-        <h2>Already running under NEP</h2>
-        <p class="lead">Atria University in Bengaluru runs our blockchain course as part of its NEP offering — coordinated by Palakpreet Singh and taught by Prakash Shelar.</p>
+        <h2>100 teachers, 19 schools, 5 days</h2>
+        <p class="lead">Our most recent AI Faculty Development Programme trained 100 teachers from 19 Chief Khalsa Diwan schools in Amritsar. We have also run faculty programmes at NIFT Panchkula and the first global FDP on blockchain at NIT Patna.</p>
         <ul class="checklist">
-          <li>Credit-bearing, delivered inside the university's own framework</li>
-          <li>First principles through smart contracts and deployment</li>
-          <li>Assessed on built projects, not written recall</li>
-          <li>Faculty engaged through the course, not handed a recording</li>
+          <li>Student onboarding running at DAVIET and Gulzar Group of Institutes</li>
+          <li>Working with DAV University and Sant Baba Bhag Singh University</li>
+          <li>750 students certified through our AI programmes so far</li>
         </ul>
         <div class="btn-row" style="margin-top:24px">
-          <a class="btn btn-ghost btn-sm" href="index.html#projects">See the project <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost btn-sm" href="index.html#projects">See our work <span class="arrow">&rarr;</span></a>
         </div>
       </div>
-      <div class="media-box reveal">
-        <h3 style="margin-bottom:18px">How an engagement is structured</h3>
-        <div class="row"><span class="k">Format</span><span class="v">Credit course, elective or intensive</span></div>
-        <div class="row"><span class="k">Duration</span><span class="v">One semester, or a short block</span></div>
-        <div class="row"><span class="k">Cohort size</span><span class="v">30&ndash;120 students typical</span></div>
-        <div class="row"><span class="k">Delivery</span><span class="v">On campus, in your labs</span></div>
-        <div class="row"><span class="k">Faculty</span><span class="v">Train-the-trainer included</span></div>
-        <div class="row"><span class="k">Assessment</span><span class="v">Projects &amp; portfolio</span></div>
-      </div>
+      <figure class="hero-photo reveal">
+        <img src="assets/sessions/ckd-fdp.jpg" alt="Teachers from Chief Khalsa Diwan schools after the 5-day AI Faculty Development Programme" loading="lazy" style="aspect-ratio:16/9;object-position:50% 50%">
+        <figcaption><b>Chief Khalsa Diwan, Amritsar</b> &mdash; teachers from 19 schools after completing the 5-day AI FDP.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="section section--sky">
+<section class="section">
   <div class="wrap">
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Getting started</span>
-      <h2>From first call to first class</h2>
+      <h2>From first call to first session</h2>
     </div>
     <div class="steps" style="margin-top:44px">
-      <div class="step reveal"><span class="num">1</span><div><h4>Academic fit</h4><p>We look at your programs, the credit slots available under NEP and which cohort makes sense to start with. Usually one course, one semester.</p></div></div>
-      <div class="step reveal"><span class="num">2</span><div><h4>Course design</h4><p>You get the syllabus, session plan, lab requirements, assessment scheme and the trainer's profile in writing before anything is approved.</p></div></div>
-      <div class="step reveal"><span class="num">3</span><div><h4>Delivery</h4><p>Our trainer runs the course on your campus to your calendar, with your nominated faculty in the room throughout.</p></div></div>
-      <div class="step reveal"><span class="num">4</span><div><h4>Handover or extend</h4><p>Review the cohort's outcomes, then either certify your faculty to run it in-house or extend to the next course in the track.</p></div></div>
+      <div class="step reveal"><span class="num">1</span><div><h4>A conversation</h4><p>We learn where your college is &mdash; your programmes, your faculty, and where students struggle to get from degree to job.</p></div></div>
+      <div class="step reveal"><span class="num">2</span><div><h4>A written plan</h4><p>You get the FDP schedule, the incubation set-up or the industry plan in writing &mdash; dates, people and costs &mdash; before anything is approved.</p></div></div>
+      <div class="step reveal"><span class="num">3</span><div><h4>Delivery on campus</h4><p>Our team runs it on your campus, to your calendar, with your nominated coordinator involved throughout.</p></div></div>
+      <div class="step reveal"><span class="num">4</span><div><h4>Review and extend</h4><p>We review outcomes together, then extend &mdash; from faculty to students, from one department to the next.</p></div></div>
     </div>
   </div>
 </section>
@@ -1746,9 +1813,9 @@ html.pop-open{overflow:hidden}
     <div class="split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> Next step</span>
-        <h2>Talk to us about a course</h2>
-        <p class="lead">Tell us your programs and the semester you are planning for, and we will come back with a syllabus, a session plan and what it costs.</p>
-        <div class="note" style="margin-top:22px">Start with one course and one cohort. It is far easier to prove the model on a single semester than to negotiate a whole track on a slide.</div>
+        <h2>Talk to us about your college</h2>
+        <p class="lead">Tell us what you are looking for &mdash; an FDP, an incubation centre or industry links &mdash; and we will come back with a written plan and what it costs.</p>
+        <div class="note" style="margin-top:22px">Most colleges start with a faculty development programme. Trained teachers make everything that follows easier.</div>
       </div>
       <div class="form-card reveal">
         <div class="form-success" role="status"></div>
@@ -1764,14 +1831,14 @@ html.pop-open{overflow:hidden}
               <select id="cl-type" name="type"><option>Degree college</option><option>Autonomous college</option><option>Polytechnic</option><option>Affiliated engineering college</option><option>Other</option></select>
             </div>
           </div>
-          <div class="field"><label for="cl-course">Course you have in mind</label>
-            <select id="cl-course" name="course"><option>Blockchain</option><option>Applied AI</option><option>AI in fraud detection</option><option>Data skills</option><option>Faculty development program</option><option>Student workshop</option><option>Not sure yet</option></select>
+          <div class="field"><label for="cl-course">Interested in</label>
+            <select id="cl-course" name="course"><option>AI Faculty Development Programme</option><option>Incubation centre</option><option>Industry&ndash;academia bridge (projects, internships, placements)</option><option>Student workshop</option><option>More than one of these</option><option>Not sure yet</option></select>
           </div>
           <div class="field-row">
             <div class="field"><label for="cl-email">Email</label><input id="cl-email" type="email" name="email" required placeholder="you@college.ac.in"></div>
             <div class="field"><label for="cl-phone">Phone</label><input id="cl-phone" type="tel" name="phone" required placeholder="+91"></div>
           </div>
-          <div class="field"><label for="cl-msg">Which semester, and how many students?</label><textarea id="cl-msg" name="message" placeholder="Tell us the programs, the intake and the semester you are planning for."></textarea></div>
+          <div class="field"><label for="cl-msg">Tell us about your college</label><textarea id="cl-msg" name="message" placeholder="Number of faculty and students, the departments involved, and the timeline you are working to."></textarea></div>
           <button class="btn btn-primary" type="submit" style="width:100%">Send enquiry <span class="arrow">&rarr;</span></button>
           <p class="form-note">We reply within two working days.</p>
         </form>
@@ -1782,12 +1849,12 @@ html.pop-open{overflow:hidden}
 </div><div class="page" data-page="universities.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; For Universities</div>
-    <span class="eyebrow"><span class="dot"></span> Centre for Applied AI</span>
-    <h1>Industry-grade AI education,<br>badged with your institution.</h1>
-    <p class="lead">A Centre for Applied AI on your campus. Your name on the certificate, your students in the room, our curriculum, platform and delivery engine behind it.</p>
+    <span class="eyebrow"><span class="dot"></span> For universities</span>
+    <h1>AI for credit, faculty who can teach it,<br>and founders who build on it.</h1>
+    <p class="lead">We partner with universities on four programmes: NEP credit-bearing AI courses, faculty development, incubation support, and entrepreneurship programmes for students who want to start something of their own.</p>
     <div class="btn-row" style="margin-top:26px">
-      <a class="btn btn-primary" href="#enquire">Discuss a campus centre <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#model">How the centre works</a>
+      <a class="btn btn-primary" href="#enquire">Discuss a partnership <span class="arrow">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#model">What we run</a>
     </div>
   </div>
 </section>
@@ -1795,14 +1862,55 @@ html.pop-open{overflow:hidden}
 <section class="section anchor" id="model">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> The problem</span>
-      <h2>Your graduates are competing with people who have shipped things.</h2>
-      <p class="lead">The distance between a good engineering degree and an AI job is not knowledge — it is evidence. A Centre for Applied AI exists to close that gap inside the degree, not after it.</p>
+      <span class="eyebrow"><span class="dot"></span> What we run</span>
+      <h2>Four programmes, built to fit your university</h2>
+      <p class="lead">Each maps onto your existing structure rather than fighting it &mdash; credits, calendar and departments included.</p>
     </div>
-    <div class="grid g3" style="margin-top:46px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.6L12 5l8 4.6V20"/><path d="M9.5 20v-5.2h5V20"/><path d="M2.5 20h19"/></svg></span><h3>On your campus</h3><p>A physical centre, co-branded with your institution, built to a specification we agree together — labs, project space and a room for industry sessions.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><h3>Inside your programs</h3><p>Applied AI electives, minors, capstone tracks and short certifications that map onto your existing credit structure rather than fighting it.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><h3>With your faculty</h3><p>Faculty development and train-the-trainer tracks, so the capability stays on campus after the first cohort graduates.</p></div>
+    <div class="grid g2" style="margin-top:46px">
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span>
+        <div class="tag">NEP credit courses</div>
+        <h3>AI courses students earn credit for</h3>
+        <p>Credit-bearing courses under NEP 2020 &mdash; as a skill enhancement course, an elective or a minor &mdash; taught by practitioners and assessed on what students build.</p>
+        <ul>
+          <li>Applied AI, generative AI and agents, blockchain</li>
+          <li>Mapped to your credit and semester framework</li>
+          <li>Running now at Atria University, Bengaluru</li>
+        </ul>
+      </div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span>
+        <div class="tag">Faculty development</div>
+        <h3>FDPs that leave faculty able to teach it</h3>
+        <p>Faculty development programmes and train-the-trainer tracks, so the capability stays on campus after the first cohort.</p>
+        <ul>
+          <li>5-day AI FDP format, on campus</li>
+          <li>Faculty sit in on credit courses as co-trainers</li>
+          <li>Certificate on completion</li>
+        </ul>
+      </div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span>
+        <div class="tag">Incubation support</div>
+        <h3>From student idea to working product</h3>
+        <p>Support for your incubation centre: mentoring from people who build AI products, a clear idea-to-prototype method, and demo days.</p>
+        <ul>
+          <li>Mentors for AI and technology start-ups</li>
+          <li>Prototype sprints and product reviews</li>
+          <li>Help preparing for funding programmes</li>
+        </ul>
+      </div>
+      <div class="card audience reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span>
+        <div class="tag">Entrepreneurship programmes</div>
+        <h3>For students who want to start something</h3>
+        <p>Programmes that take students through finding a problem, building with AI, and pitching it &mdash; whether or not they go on to found a company.</p>
+        <ul>
+          <li>Problem discovery and customer interviews</li>
+          <li>Building an AI-powered first version</li>
+          <li>Pitch practice and demo day</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -1811,23 +1919,22 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="split">
       <div class="media-box reveal">
-        <h3 style="margin-bottom:18px">What a centre includes</h3>
-        <div class="row"><span class="k">Co-branded centre</span><span class="v">Your institution + AST</span></div>
-        <div class="row"><span class="k">Curriculum</span><span class="v">Electives, minors, capstones</span></div>
-        <div class="row"><span class="k">Faculty enablement</span><span class="v">Train-the-trainer + certification</span></div>
-        <div class="row"><span class="k">Industry projects</span><span class="v">Live briefs, reviewed work</span></div>
-        <div class="row"><span class="k">Student outcomes</span><span class="v">Portfolios &amp; placement readiness</span></div>
+        <h3 style="margin-bottom:18px">Where we are working</h3>
+        <div class="row"><span class="k">Atria University</span><span class="v">NEP credit course, Bengaluru</span></div>
+        <div class="row"><span class="k">DAV University</span><span class="v">Partnership</span></div>
+        <div class="row"><span class="k">Sant Baba Bhag Singh University</span><span class="v">Partnership</span></div>
+        <div class="row"><span class="k">DAVIET</span><span class="v">Student onboarding</span></div>
+        <div class="row"><span class="k">Gulzar Group of Institutes</span><span class="v">Student onboarding</span></div>
         <div class="row"><span class="k">Certification</span><span class="v">NASSCOM pathway, select areas</span></div>
       </div>
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> What students leave with</span>
         <h2>Evidence, not attendance</h2>
         <ul class="checklist">
-          <li>A public portfolio of applied AI projects, reviewed against industry criteria</li>
-          <li>Capstone work built on real briefs rather than textbook datasets</li>
+          <li>Credits for an AI course built on real tools and real briefs</li>
+          <li>A portfolio of projects they built and can show in an interview</li>
           <li>Certification in select areas through the NASSCOM partnership, under prior agreement</li>
-          <li>Interview preparation grounded in what they actually built</li>
-          <li>A route into the AST network — as trainers, mentors or programme partners</li>
+          <li>For founders: a prototype, a pitch and mentors who have built products</li>
         </ul>
       </div>
     </div>
@@ -1838,13 +1945,13 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Engagement</span>
-      <h2>How a campus partnership is structured</h2>
+      <h2>How a university partnership is structured</h2>
     </div>
     <div class="steps" style="margin-top:44px">
-      <div class="step reveal"><span class="num">1</span><div><h4>Scoping with your leadership</h4><p>We agree the academic fit — which departments, which years, how the centre maps to credits, and what success looks like in cohort one.</p></div></div>
-      <div class="step reveal"><span class="num">2</span><div><h4>Memorandum of understanding</h4><p>Branding, certification scope, commercials, intake numbers and responsibilities are written down before anything is built.</p></div></div>
-      <div class="step reveal"><span class="num">3</span><div><h4>Build and enable</h4><p>Centre fit-out, platform deployment, faculty training and curriculum integration, run to an agreed academic calendar.</p></div></div>
-      <div class="step reveal"><span class="num">4</span><div><h4>Run, review, expand</h4><p>Cohort delivery with termly reviews on progression, project quality and placement outcomes — then scale to more departments.</p></div></div>
+      <div class="step reveal"><span class="num">1</span><div><h4>Scoping with your leadership</h4><p>Which programmes, which departments and years, how courses map to credits, and what success looks like in the first semester.</p></div></div>
+      <div class="step reveal"><span class="num">2</span><div><h4>Memorandum of understanding</h4><p>Scope, certification, commercials, intake numbers and responsibilities are written down before anything starts.</p></div></div>
+      <div class="step reveal"><span class="num">3</span><div><h4>Faculty first</h4><p>An FDP for the faculty involved, then the credit course, incubation or entrepreneurship programme runs to your academic calendar.</p></div></div>
+      <div class="step reveal"><span class="num">4</span><div><h4>Run, review, expand</h4><p>Termly reviews on progression, project quality and student outcomes &mdash; then extend to more departments.</p></div></div>
     </div>
   </div>
 </section>
@@ -1854,9 +1961,9 @@ html.pop-open{overflow:hidden}
     <div class="split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> Next step</span>
-        <h2>Talk to us about a Centre for Applied AI</h2>
-        <p class="lead">Send us the shape of your institution and we will come back with an academic fit note and a proposed structure for cohort one.</p>
-        <div class="note" style="margin-top:22px">Most conversations start with a single department and one cohort. That is deliberate — it is easier to prove the model on one program than to negotiate a campus-wide rollout on a slide.</div>
+        <h2>Talk to us about a university partnership</h2>
+        <p class="lead">Tell us about your university and which programmes interest you &mdash; we will come back with a proposed structure for the first semester.</p>
+        <div class="note" style="margin-top:22px">Most partnerships start with one department: an FDP for its faculty, then a credit course for its students.</div>
       </div>
       <div class="form-card reveal">
         <div class="form-success" role="status"></div>
@@ -1877,7 +1984,7 @@ html.pop-open{overflow:hidden}
             <div class="field"><label for="u-email">Email</label><input id="u-email" type="email" name="email" required placeholder="you@institution.ac.in"></div>
             <div class="field"><label for="u-phone">Phone</label><input id="u-phone" type="tel" name="phone" required placeholder="+91"></div>
           </div>
-          <div class="field"><label for="u-msg">What are you trying to solve?</label><textarea id="u-msg" name="message" placeholder="Placement outcomes, curriculum modernisation, NAAC/NBA requirements, industry linkage — tell us what matters most."></textarea></div>
+          <div class="field"><label for="u-msg">What are you trying to solve?</label><textarea id="u-msg" name="message" placeholder="NEP credit courses, faculty development, incubation, entrepreneurship — tell us what matters most and your timeline."></textarea></div>
           <button class="btn btn-primary" type="submit" style="width:100%">Send enquiry <span class="arrow">&rarr;</span></button>
           <p class="form-note">We reply within two working days.</p>
         </form>
@@ -1888,12 +1995,12 @@ html.pop-open{overflow:hidden}
 </div><div class="page" data-page="programs.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; For Students &amp; Parents</div>
-    <span class="eyebrow"><span class="dot"></span> The Jalandhar flagship</span>
+    <span class="eyebrow"><span class="dot"></span> Trainings &middot; Jalandhar &middot; Morinda &middot; Ludhiana</span>
     <h1>Learn to build with AI —<br>without leaving Punjab.</h1>
-    <p class="lead">Two programs run at our flagship campus. One takes graduates into an AI career in six months. The other gives school students a serious head start on weekends. Both are project-first: you leave with things you built.</p>
+    <p class="lead">750 students have already been certified through our AI programmes. Two run on our campuses in Jalandhar, Morinda and Ludhiana: one takes graduates into an AI career in six months, the other gives school students a serious head start on weekends. Both are project-first: you leave with things you built.</p>
     <div class="btn-row" style="margin-top:26px">
       <a class="btn btn-primary" href="#apply">Apply for a seat <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#career">See the curriculum</a>
+      <a class="btn btn-ghost" href="webinar.html">Start with a ₹499 live webinar</a>
     </div>
   </div>
 </section>
@@ -1913,7 +2020,7 @@ html.pop-open{overflow:hidden}
           <li>Certification pathway in select areas through the NASSCOM partnership</li>
         </ul>
         <div class="badge-row">
-          <span class="badge">6 months</span><span class="badge">Full time</span><span class="badge">On campus, Jalandhar</span><span class="badge">Cohort based</span>
+          <span class="badge">6 months</span><span class="badge">Full time</span><span class="badge">On campus &middot; Jalandhar, Morinda, Ludhiana</span><span class="badge">Cohort based</span>
         </div>
       </div>
       <div class="media-box reveal">
@@ -2039,9 +2146,12 @@ html.pop-open{overflow:hidden}
 </section>
 </div><div class="page" data-page="webinar.html" hidden><!--
   ============ WEBINAR CONFIG — edit these, then rebuild ============
-  Payment QR    : assets/webinar/payment-qr.jpg (decodes to upi://pay?pa=9876000018@hdfc)
-  UPI ID        : data-upi on #webinar-pay — powers the one-tap "Pay with UPI app" button
-  Date & slots  : data-slots on #wb-countdown (ISO times, IST) + the slot chips/radios
+  Payment QR    : assets/webinar/payment-qr.png — cropped from the HDFC PayZapp stand; decodes to
+                  upi://pay?pa=Vyapar.179019257404@hdfcbank&pn=Default&mc=8999&tr=STQU179019257404&cu=INR
+  UPI link      : data-upi-uri on #webinar-pay (the same string) — powers the one-tap
+                  "Pay with UPI app" button, which adds am=499; data-upi is the ID shown under the QR
+  Dates         : none on the page — webinars run regularly and the date is sent on WhatsApp.
+                  Usual slots: 12 PM / 8 PM IST (chips, radios and FAQ)
   WhatsApp      : 97116 68999 — screenshots only, never payments
   Reserve form  : #wb-reserve (step 1) → "Leads" tab of the sheet, before payment
   Source        : "AST 30-Day AI Course: Master Reference (Dec 2026)". Items that PDF lists as
@@ -2054,7 +2164,7 @@ html.pop-open{overflow:hidden}
 <section class="wb-hero2">
   <div class="wrap wb-hero2-grid">
     <div>
-      <span class="wb-pill"><span class="wb-live"></span> Live webinar &middot; Sat 12 Dec 2026</span>
+      <span class="wb-pill"><span class="wb-live"></span> Live webinar &middot; held regularly</span>
       <h1>Learn AI by <span class="wb-hl">building&nbsp;it</span>.<br>Then explain it in any interview.</h1>
       <p class="wb-hero2-lead">A live webinar on <b>Agentic &amp; Generative AI</b> for BTech and BCA students &mdash; what AI agents really are, a live build, and the 30-day course that turns it into four deployed projects.</p>
 
@@ -2069,11 +2179,9 @@ html.pop-open{overflow:hidden}
         <span class="wb-credit"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 20 6v6.1c0 4.4-3.2 7.4-8 8.7-4.8-1.3-8-4.3-8-8.7V6l8-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span><span><b>&#8377;499 credited in full</b> to your course fee</span></span>
       </div>
 
-      <div class="wb-count" id="wb-countdown" data-slots="2026-12-12T12:00:00+05:30,2026-12-12T20:00:00+05:30" aria-live="polite">
-        <span class="wb-count-label">Next slot starts in</span>
-        <span class="wb-count-cells">
-          <span><b data-cd="d">--</b>days</span><span><b data-cd="h">--</b>hrs</span><span><b data-cd="m">--</b>min</span><span><b data-cd="s">--</b>sec</span>
-        </span>
+      <div class="wb-count">
+        <span class="wb-count-label">Next session</span>
+        <span class="wb-next">Reserve your seat and we'll send the date and joining link on WhatsApp.</span>
       </div>
     </div>
 
@@ -2193,8 +2301,8 @@ html.pop-open{overflow:hidden}
     <div class="split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> The webinar &middot; &#8377;499</span>
-        <h2>What happens on 12 December</h2>
-        <p class="lead">One live session, two slots &mdash; pick the one that suits you. Join from a phone or a laptop; no prior AI knowledge needed.</p>
+        <h2>What happens in the webinar</h2>
+        <p class="lead">One live session, run regularly in two slots &mdash; pick the one that suits you. Join from a phone or a laptop; no prior AI knowledge needed.</p>
         <ol class="agenda">
           <li><b>What AI is, and what the course builds</b><span>with one live demo</span></li>
           <li><b>Which track suits you</b><span>Generative &amp; Agentic AI, or Full Stack with AI</span></li>
@@ -2206,11 +2314,11 @@ html.pop-open{overflow:hidden}
       <div class="slots2 reveal">
         <div class="slot2">
           <span class="slot2-ic">&#9728;&#65039;</span>
-          <div><b>Afternoon slot</b><span>Sat 12 Dec &middot; 12:00 PM IST</span></div>
+          <div><b>Afternoon slot</b><span>12:00 PM IST</span></div>
         </div>
         <div class="slot2">
           <span class="slot2-ic">&#127769;</span>
-          <div><b>Evening slot</b><span>Sat 12 Dec &middot; 8:00 PM IST</span></div>
+          <div><b>Evening slot</b><span>8:00 PM IST</span></div>
         </div>
         <div class="slot2 slot2--fee">
           <span class="slot2-ic">&#8377;</span>
@@ -2527,7 +2635,7 @@ html.pop-open{overflow:hidden}
         <span class="price-tag">Step 1 &middot; everyone</span>
         <h3>Live webinar</h3>
         <div class="price-n">&#8377;499</div>
-        <p class="price-sub">12 Dec &middot; 12 PM or 8 PM IST</p>
+        <p class="price-sub">Held regularly &middot; 12 PM or 8 PM IST</p>
         <ul class="checklist">
           <li>Live demo of what the course builds</li>
           <li>Which track suits you</li>
@@ -2626,14 +2734,15 @@ html.pop-open{overflow:hidden}
         </div>
       </div>
 
-      <div class="wb-step reveal" id="webinar-pay" data-upi="9876000018@hdfc" data-payee="AST VENTURES PRIVATE LIMITED" data-amount="499">
+      <div class="wb-step reveal" id="webinar-pay" data-upi="Vyapar.179019257404@hdfcbank" data-upi-uri="upi://pay?pa=Vyapar.179019257404@hdfcbank&amp;pn=Default&amp;mc=8999&amp;tr=STQU179019257404&amp;cu=INR" data-amount="499">
         <span class="wb-n">2</span>
         <h3>Scan &amp; pay &#8377;499</h3>
         <p>Use any UPI app &mdash; Google Pay, PhonePe, Paytm or your bank's app.</p>
         <div class="wb-qr">
           <span class="wb-qr-img" data-label="Payment QR">
-            <img src="assets/webinar/payment-qr.jpg" alt="UPI payment QR code — UPI ID 9876000018@hdfc" loading="lazy">
+            <img src="assets/webinar/payment-qr.png" alt="UPI payment QR code — UPI ID Vyapar.179019257404@hdfcbank" loading="lazy" width="816" height="816">
           </span>
+          <p class="wb-upi-id">UPI ID <code>Vyapar.179019257404@hdfcbank</code></p>
         </div>
         <a class="btn btn-primary btn-sm wb-upi-btn" href="#" hidden>Pay &#8377;499 with a UPI app <span class="arrow">&rarr;</span></a>
         <p class="wb-tip">On your phone? Tap the button above, or screenshot the QR and use <em>Scan from gallery</em> in your UPI app. Check the amount is <b>&#8377;499</b> before you pay.</p>
@@ -2663,7 +2772,7 @@ html.pop-open{overflow:hidden}
       <h2>Frequently asked</h2>
     </div>
     <div class="faq reveal" style="margin-top:36px">
-      <details open><summary>When is the webinar?</summary><div class="body"><p>Saturday, 12 December 2026, with two slots: 12:00 PM or 8:00 PM IST. Choose one when you book; it's the same session either way.</p></div></details>
+      <details open><summary>When is the webinar?</summary><div class="body"><p>We run it regularly, in two slots: 12:00 PM or 8:00 PM IST. Choose your slot when you reserve, and we'll send you the date of the next session and the joining link on WhatsApp. It's the same session either way.</p></div></details>
       <details><summary>How do I pay, and how is my seat confirmed?</summary><div class="body"><p>Enter your name, mobile and slot to hold a seat, then scan the QR code on this page (or tap the UPI button on your phone) and pay &#8377;499. Then send the screenshot, your name and your slot on WhatsApp to +91 97116 68999. We confirm your seat and send the joining link there. Never send money to the WhatsApp number.</p></div></details>
       <details><summary>How does the &#8377;499 credit work?</summary><div class="body"><p>If you enrol in the 30-Day AI Course, the full &#8377;499 is credited against the fee: you pay &#8377;7,500 for the online batch instead of &#8377;7,999, or &#8377;13,001 for the offline batch instead of &#8377;13,500. Keep your payment screenshot.</p></div></details>
       <details><summary>Which track should I choose?</summary><div class="body"><p>Track A, Generative &amp; Agentic AI, if you want to build AI agents and RAG systems in Python. Track B, Full Stack with AI, if you want to build complete web apps with AI features. The webinar covers this in detail, and you can ask in the Q&amp;A.</p></div></details>
@@ -2679,7 +2788,7 @@ html.pop-open{overflow:hidden}
 <section class="section--tight">
   <div class="wrap">
     <div class="cta reveal">
-      <h2>Saturday, 12 December. Two slots. &#8377;499.</h2>
+      <h2>Next session soon. Two slots. &#8377;499.</h2>
       <p>Hold your seat, pay, send your screenshot &mdash; and the &#8377;499 counts towards your course.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="#book">Book my seat <span class="arrow">&rarr;</span></a>
@@ -2690,34 +2799,37 @@ html.pop-open{overflow:hidden}
 </section>
 
 <div class="wb-sticky" aria-hidden="true">
-  <span><b>&#8377;499</b> &middot; 12 Dec &middot; credited to course fee</span>
+  <span><b>&#8377;499</b> &middot; live webinar &middot; credited to course fee</span>
   <a class="btn btn-primary btn-sm" href="#book" tabindex="-1">Book seat</a>
 </div>
 </div><div class="page" data-page="intellistudio.html" hidden><section class="pagehero">
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Intellistudio</div>
-    <span class="eyebrow"><span class="dot"></span> Intellistudio &middot; For manufacturers</span>
-    <h1>An AI company brain<br>for manufacturers.</h1>
-    <p class="lead">Intellistudio connects everything your company already knows &mdash; orders, stock, production, purchases, invoices and bills &mdash; and automates the work your people do by hand every day. Fewer hours lost to data entry and chasing. Faster billing. Answers in seconds instead of a phone call round the plant.</p>
+    <span class="eyebrow"><span class="dot"></span> Intellistudio &middot; the AST AI platform</span>
+    <h1>The AI platform<br>we build and run.</h1>
+    <p class="lead">Intellistudio is our own AI platform: a company knowledge brain, AI agents and workflow automation that do real work inside real businesses. It connects to the systems a company already uses, learns how the business runs, and takes over the repetitive work people do by hand every day.</p>
     <div class="btn-row" style="margin-top:26px">
-      <a class="btn btn-primary" href="#estimate">Estimate your savings <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#enquire">Book a walkthrough</a>
+      <a class="btn btn-primary" href="#platform">What it does <span class="arrow">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#estimate">Estimate the savings</a>
     </div>
   </div>
 </section>
 
-<!-- ============ THE PROBLEM ============ -->
-<section class="section">
+<!-- ============ PLATFORM ============ -->
+<section class="section anchor" id="platform">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Where the hours go</span>
-      <h2>Most of a factory's office work is moving information around.</h2>
-      <p class="lead">The machines are often well run. The paperwork around them usually is not &mdash; and it is where time and cash quietly leak out.</p>
+      <span class="eyebrow"><span class="dot"></span> The platform</span>
+      <h2>Six things Intellistudio does</h2>
+      <p class="lead">The building blocks of modern applied AI, assembled into one platform and running in production.</p>
     </div>
     <div class="grid g3" style="margin-top:46px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.3V12l3.2 2"/></svg></span><h3>Typing the same thing twice</h3><p>An order arrives on WhatsApp, goes into a spreadsheet, then into accounts, then into a dispatch register. Every hop is a person and a chance for a mistake.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><h3>Chasing, not deciding</h3><p>Managers spend their day asking for status &mdash; what's pending, what's dispatched, who hasn't paid &mdash; because the answer lives in five places.</p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M7 9h10"/><path d="M7 4.5h3.6a4.5 4.5 0 0 1 0 9H7l7.6 7"/></svg></span><h3>Billing that runs late</h3><p>Invoices and running account bills wait on measurements, approvals and paperwork. Every day a bill waits is a day your cash sits with the customer.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H19v14.6H6.2A2.2 2.2 0 0 0 4 19.8V5.2Z"/><path d="M4 19.8A2.2 2.2 0 0 0 6.2 22H19"/></svg></span><h3>Company knowledge brain</h3><p>Documents, orders, records and conversations brought into one place and made answerable in plain language &mdash; with the source behind every answer.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9L4.2 10.9 10.1 9 12 3.2Z"/><path d="M18.6 3v3.4M20.3 4.7h-3.4"/></svg></span><h3>AI agents</h3><p>Agents that plan and carry out multi-step work: compiling reports, drafting documents, matching records and sending follow-ups, with people approving what matters.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.6"/></svg></span><h3>Document intelligence</h3><p>Invoices, purchase orders, bills, forms and measurements read, checked and entered automatically &mdash; no retyping.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><h3>Workflow automation</h3><p>Enquiry to quotation to dispatch, purchase to payment, bill to receipt &mdash; run end to end across the systems a business already has.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 19.5V13M11 19.5V8.4M15.5 19.5v-4.6M20 19.5V4.5"/></svg></span><h3>Live dashboards &amp; alerts</h3><p>The numbers that matter, ready every morning, with alerts when something slips &mdash; instead of a round of phone calls.</p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2h-8.4L6.8 19.5v-3.8H4.5V5.5Z"/><path d="M8.5 9.6h7M8.5 12.3h4.5"/></svg></span><h3>In your language</h3><p>Ask questions and approve work in English, Hindi or Punjabi. Technical vocabulary stays in English, where the tools need it.</p></div>
     </div>
   </div>
 </section>
@@ -2733,12 +2845,12 @@ html.pop-open{overflow:hidden}
       <div class="flow-step reveal">
         <span class="flow-n">1</span>
         <h3>Connect</h3>
-        <p>Intellistudio links to the systems you already run &mdash; accounting, ERP, spreadsheets, email and messaging. Nothing is ripped out; nobody learns new software to start.</p>
+        <p>Intellistudio links to the systems a business already runs &mdash; accounting, ERP, spreadsheets, email and messaging. Nothing is ripped out; nobody learns new software to start.</p>
       </div>
       <div class="flow-step reveal">
         <span class="flow-n">2</span>
         <h3>Understand</h3>
-        <p>It builds one picture of the company &mdash; customers, items, vendors, orders, machines, bills &mdash; so every function works from the same facts.</p>
+        <p>It builds one picture of the company &mdash; customers, products, vendors, orders, bills &mdash; so every team works from the same facts.</p>
       </div>
       <div class="flow-step reveal">
         <span class="flow-n">3</span>
@@ -2749,22 +2861,22 @@ html.pop-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ============ FUNCTIONS ============ -->
+<!-- ============ WHERE IT RUNS ============ -->
 <section class="section anchor" id="functions">
   <div class="wrap">
     <div class="center mx reveal">
-      <span class="eyebrow"><span class="dot"></span> Across the business</span>
-      <h2>One brain, every department</h2>
-      <p class="lead">Start with the workflow that hurts most. The same brain then extends to the next one.</p>
+      <span class="eyebrow"><span class="dot"></span> Where it runs</span>
+      <h2>One brain, every team</h2>
+      <p class="lead">Running with manufacturers today &mdash; and built for any business that moves information by hand. Start with the workflow that hurts most; the same brain extends to the next.</p>
     </div>
     <div class="grid g3" style="margin-top:46px">
       <div class="card audience reveal">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span>
-        <div class="tag">Production</div>
-        <h3>The plant, reported for you</h3>
+        <div class="tag">Operations &amp; production</div>
+        <h3>The work, reported for you</h3>
         <ul>
           <li>Daily production and shift reports compiled automatically</li>
-          <li>Plans checked against orders and material in stock</li>
+          <li>Plans checked against orders and stock</li>
           <li>Downtime and quality issues logged and summarised</li>
         </ul>
       </div>
@@ -2774,8 +2886,8 @@ html.pop-open{overflow:hidden}
         <h3>No enquiry left behind</h3>
         <ul>
           <li>Enquiries captured from email and WhatsApp</li>
-          <li>Quotations drafted from your price lists and past deals</li>
-          <li>Order status and dispatch updates sent to customers</li>
+          <li>Quotations drafted from price lists and past deals</li>
+          <li>Order status and updates sent to customers</li>
         </ul>
       </div>
       <div class="card audience reveal">
@@ -2785,7 +2897,7 @@ html.pop-open{overflow:hidden}
         <ul>
           <li>Vendor quotations compared side by side</li>
           <li>Purchase orders drafted for approval</li>
-          <li>Reorder alerts before a line runs short</li>
+          <li>Reorder alerts before stock runs short</li>
         </ul>
       </div>
       <div class="card audience reveal">
@@ -2800,11 +2912,11 @@ html.pop-open{overflow:hidden}
       </div>
       <div class="card audience reveal">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.6"/></svg></span>
-        <div class="tag">Running account bills</div>
-        <h3>RA bills without the backlog</h3>
+        <div class="tag">Billing</div>
+        <h3>Bills without the backlog</h3>
         <ul>
-          <li>Bills prepared from measurements and work completed</li>
-          <li>Each bill tracked against its order and certification</li>
+          <li>Invoices and running account bills prepared from work done</li>
+          <li>Each bill tracked against its order</li>
           <li>Payment status followed through to receipt</li>
         </ul>
       </div>
@@ -2813,9 +2925,9 @@ html.pop-open{overflow:hidden}
         <div class="tag">Management</div>
         <h3>Ask the company brain</h3>
         <ul>
-          <li>"What's pending dispatch this week?" &mdash; answered in seconds</li>
+          <li>"What's pending this week?" &mdash; answered in seconds</li>
           <li>Questions in English, Hindi or Punjabi</li>
-          <li>A morning summary instead of a round of phone calls</li>
+          <li>A morning summary instead of a round of calls</li>
         </ul>
       </div>
     </div>
@@ -2827,7 +2939,7 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> Savings estimator</span>
-      <h2>What would it save your plant?</h2>
+      <h2>What would it save your team?</h2>
       <p class="lead">Move the sliders to match your business. The estimate updates as you go &mdash; and every assumption is on screen.</p>
     </div>
 
@@ -2851,7 +2963,7 @@ html.pop-open{overflow:hidden}
         <div class="est-group">
           <h4>Billing</h4>
           <label class="est-field">
-            <span class="est-label">Monthly invoicing and RA billing <output data-out="billing">&#8377;50 lakh</output></span>
+            <span class="est-label">Monthly invoicing and billing <output data-out="billing">&#8377;50 lakh</output></span>
             <input type="range" min="0" max="1000" step="5" value="50" data-in="billing">
           </label>
           <label class="est-field">
@@ -2886,7 +2998,7 @@ html.pop-open{overflow:hidden}
           <span class="est-l">of cash released by billing sooner &mdash; a one-time working-capital gain</span>
         </div>
         <p class="est-note">An estimate from your inputs, not a quote. It counts only staff time and billing speed &mdash; fewer errors, faster quotations and better decisions are not included. We confirm real numbers in a discovery session.</p>
-        <a class="btn btn-light" href="#enquire" style="width:100%">Get a real number for your plant <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-light" href="#enquire" style="width:100%">Get a real number for your business <span class="arrow">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -2913,7 +3025,7 @@ html.pop-open{overflow:hidden}
         <div class="row"><span class="k">Languages</span><span class="v">English · Hindi · Punjabi</span></div>
         <div class="row"><span class="k">Your systems</span><span class="v">Kept &mdash; Intellistudio works alongside</span></div>
         <div class="row"><span class="k">Approvals</span><span class="v">People sign off; AI does the legwork</span></div>
-        <div class="row"><span class="k">Support</span><span class="v">Local team, Jalandhar</span></div>
+        <div class="row"><span class="k">Support</span><span class="v">Local team in Punjab</span></div>
       </div>
     </div>
   </div>
@@ -2924,12 +3036,12 @@ html.pop-open{overflow:hidden}
   <div class="wrap" style="max-width:900px">
     <div class="center reveal">
       <span class="eyebrow"><span class="dot"></span> Questions</span>
-      <h2>What manufacturers ask first</h2>
+      <h2>What people ask first</h2>
     </div>
     <div class="faq reveal" style="margin-top:36px">
       <details open><summary>Do we have to replace our accounting software or ERP?</summary><div class="body"><p>No. Intellistudio works alongside what you already use and connects to it. Your accounts team keeps working in the tools they know; the retyping between them is what goes away.</p></div></details>
       <details><summary>Do our people need to be technical?</summary><div class="body"><p>No. Staff ask questions and approve work in plain language &mdash; English, Hindi or Punjabi. We train every user as part of the rollout.</p></div></details>
-      <details><summary>What size of manufacturer is this for?</summary><div class="body"><p>It is built for small and mid-sized manufacturers &mdash; the plants where a handful of office staff hold the whole business together and every hour they get back matters.</p></div></details>
+      <details><summary>Who is it for?</summary><div class="body"><p>Small and mid-sized businesses where a handful of office staff hold everything together and every hour they get back matters. It runs with manufacturers today, and the same platform fits trading, services and any business that moves information by hand.</p></div></details>
       <details><summary>Where does our data live, and who can see it?</summary><div class="body"><p>Deployment, access by role and data handling are agreed with you in writing before anything is connected. Your data is used to run your company brain, for your business.</p></div></details>
       <details><summary>How quickly do we see a result?</summary><div class="body"><p>We start with a single workflow precisely so the result is visible early and measurable against how you work today. The discovery session sets the timeline and the yardstick before anything goes live.</p></div></details>
     </div>
@@ -2943,26 +3055,26 @@ html.pop-open{overflow:hidden}
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span> Next step</span>
         <h2>See it on your own workflow</h2>
-        <p class="lead">Tell us what you make and where the hours go. We'll come back with a walkthrough built around one of your actual processes &mdash; not a generic demo.</p>
-        <div class="note" style="margin-top:22px">Most plants start with sales-to-dispatch, receivables or RA billing &mdash; the places where delay costs cash.</div>
+        <p class="lead">Tell us what your business does and where the hours go. We'll come back with a walkthrough built around one of your actual processes &mdash; not a generic demo.</p>
+        <div class="note" style="margin-top:22px">Most businesses start with sales follow-up, receivables or billing &mdash; the places where delay costs cash.</div>
       </div>
       <div class="form-card reveal">
         <div class="form-success" role="status"></div>
         <form data-enquiry="intellistudio">
           <div class="field-row">
             <div class="field"><label for="i-name">Your name</label><input id="i-name" name="name" required placeholder="Full name"></div>
-            <div class="field"><label for="i-role">Your role</label><input id="i-role" name="role" placeholder="Owner, MD, plant head, CFO"></div>
+            <div class="field"><label for="i-role">Your role</label><input id="i-role" name="role" placeholder="Owner, MD, operations head, CFO"></div>
           </div>
           <div class="field-row">
             <div class="field"><label for="i-co">Company</label><input id="i-co" name="company" required placeholder="Company name"></div>
-            <div class="field"><label for="i-make">What you manufacture</label><input id="i-make" name="product" placeholder="e.g. auto components, textiles"></div>
+            <div class="field"><label for="i-make">Your industry</label><input id="i-make" name="product" placeholder="e.g. manufacturing, trading, services"></div>
           </div>
           <div class="field-row">
             <div class="field"><label for="i-size">Employees</label>
               <select id="i-size" name="size"><option>Under 50</option><option>50&ndash;200</option><option>200&ndash;500</option><option>500+</option></select>
             </div>
             <div class="field"><label for="i-area">Where it hurts most</label>
-              <select id="i-area" name="area"><option>Production reporting</option><option>Sales &amp; order follow-up</option><option>Procurement</option><option>Finance &amp; receivables</option><option>Running account bills</option><option>All of the above</option></select>
+              <select id="i-area" name="area"><option>Operations &amp; production reporting</option><option>Sales &amp; follow-up</option><option>Procurement</option><option>Finance &amp; receivables</option><option>Billing</option><option>Documents &amp; data entry</option><option>Several of these</option></select>
             </div>
           </div>
           <div class="field-row">
@@ -2977,16 +3089,22 @@ html.pop-open{overflow:hidden}
     </div>
   </div>
 </section>
-</div><div class="page" data-page="gcc.html" hidden><section class="pagehero">
+</div><div class="page" data-page="gcc.html" hidden><section class="pagehero pagehero--media">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Start a GCC in Punjab</div>
-    <span class="eyebrow"><span class="dot"></span> Global Capability Centres</span>
-    <h1>Start your GCC in Punjab.<br>We'll build the team.</h1>
-    <p class="lead">The talent is here, the cost base is a fraction of a metro's, and the workforce can be trained to your stack before day one. AST helps global companies open and staff a capability centre in Punjab — from the first feasibility conversation to a running, certified team.</p>
-    <div class="btn-row" style="margin-top:26px">
-      <a class="btn btn-primary" href="#enquire">Talk about a GCC <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#how">How it works</a>
+    <div>
+      <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Start a GCC in Punjab</div>
+      <span class="eyebrow"><span class="dot"></span> Global Capability Centres</span>
+      <h1>Start your GCC in Punjab.<br>We'll build the team.</h1>
+      <p class="lead">The talent is here, the cost base is a fraction of a metro's, and the workforce can be trained to your stack before day one. AST helps global companies open and staff a capability centre in Punjab — from the first feasibility conversation to a running, certified team.</p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn-primary" href="#enquire">Talk about a GCC <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
     </div>
+    <figure class="hero-photo">
+      <img src="assets/gcc/invest-punjab-roundtable.jpg" alt="Dr. Harman Puri speaking at the Invest Punjab roundtable on global capability centres at a NASSCOM conference" width="1500" height="1000">
+      <figcaption><b>At the table on Punjab's GCC future.</b> Dr. Harman Puri at the Invest Punjab roundtable on global capability centres, at a NASSCOM conference.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -3108,7 +3226,7 @@ html.pop-open{overflow:hidden}
           <li>Curriculum and trainers in AI, blockchain, data and software — retargeted to your stack in weeks</li>
           <li>Pre-hire bootcamps assessed on real work, so a shortlist arrives already trained</li>
           <li>Instruction and onboarding in English, Hindi and Punjabi</li>
-          <li>On-the-ground presence in Jalandhar and relationships across the state's institutions</li>
+          <li>Campuses in Jalandhar, Morinda and Ludhiana, and relationships across the state's institutions</li>
         </ul>
         <div class="note" style="margin-top:22px">We are the talent and enablement partner. For legal entity, real estate, payroll and compliance we bring in specialist partners and coordinate them — you deal with one team.</div>
       </div>
@@ -3187,8 +3305,8 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About</div>
     <span class="eyebrow"><span class="dot"></span> About AST Ventures</span>
-    <h1>We're building the operating system<br>for AI-native education in India.</h1>
-    <p class="lead">Starting from Jalandhar, Punjab — where India's AI mandate lands first, and where the talent has always been ahead of the infrastructure.</p>
+    <h1>We train Punjab to build with AI.</h1>
+    <p class="lead">AST Ventures &mdash; AI Skills &amp; Training &mdash; runs certified AI programmes for students, faculty development for teachers, and AI partnerships with schools, colleges and universities. Headquartered in Jalandhar, with campuses in Morinda and Ludhiana.</p>
   </div>
 </section>
 
@@ -3200,7 +3318,7 @@ html.pop-open{overflow:hidden}
         <h2>The proof exists.<br>The infrastructure doesn't.</h2>
         <p>China made AI education state infrastructure: mandatory K&ndash;12 AI curriculum and a national network of designated AI base schools. The United States proved the AI-native school model — campuses where AI tutors compress academics into hours and free the rest of the day for building. And China's Squirrel AI proved that physical AI-learning centres scale as a network, thousands of them, in cities most tech companies never visit.</p>
         <p>Now India has issued its own mandate: AI compulsory in CBSE schools from 2026&ndash;27, 50,000 new tinkering labs funded, roughly ten million teachers to be trained. The opportunity is identical — and almost nobody is building the delivery infrastructure for tier-2 and tier-3 India, in its own languages.</p>
-        <p><strong style="color:var(--navy)">We are. Starting in Jalandhar.</strong></p>
+        <p><strong style="color:var(--navy)">We are &mdash; from Jalandhar, Morinda and Ludhiana.</strong></p>
       </div>
       <div class="media-box reveal">
         <h3 style="margin-bottom:18px">What the mandate looks like</h3>
@@ -3210,6 +3328,25 @@ html.pop-open{overflow:hidden}
         <div class="row"><span class="k">Tier 2 &amp; 3</span><span class="v">Where delivery capacity is thinnest</span></div>
         <div class="row"><span class="k">Local languages</span><span class="v">Almost entirely unserved</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sky-solid">
+  <div class="wrap">
+    <div class="center mx reveal">
+      <span class="eyebrow"><span class="dot"></span> So far</span>
+      <h2>What we have delivered</h2>
+    </div>
+    <div class="stat-grid stat-grid--3" style="margin-top:40px">
+      <div class="card card--flat reveal"><h3 style="color:var(--blue);font-size:2.2rem"><span data-count="750">750</span></h3><p>students have completed and been certified through our AI programmes.</p></div>
+      <div class="card card--flat reveal"><h3 style="color:var(--blue);font-size:2.2rem"><span data-count="100">100</span></h3><p>teachers from 19 Chief Khalsa Diwan schools have finished our 5-day AI Faculty Development Programme.</p></div>
+      <div class="card card--flat reveal"><h3 style="color:var(--blue);font-size:2.2rem"><span data-count="4">4</span></h3><p>institutions we are working with: DAV University and Sant Baba Bhag Singh University, with student onboarding at DAVIET and Gulzar Group of Institutes.</p></div>
+    </div>
+    <div class="campuses reveal" style="margin-top:26px">
+      <div class="campus"><b>Jalandhar <span class="hq">HQ</span></b><span>Headquarters and campus</span></div>
+      <div class="campus"><b>Morinda</b><span>Campus &middot; Ropar district</span></div>
+      <div class="campus"><b>Ludhiana</b><span>Campus</span></div>
     </div>
   </div>
 </section>
@@ -3246,11 +3383,11 @@ html.pop-open{overflow:hidden}
     <div class="center mx reveal">
       <span class="eyebrow"><span class="dot"></span> What we do</span>
       <h2>Three practices, one network</h2>
-      <p class="lead">Each feeds the others. Our trainers deploy Intellistudio inside factories, so what we teach is what industry actually runs. The campuses we teach on supply the capability centres we build. And those centres give graduates a reason to stay in Punjab.</p>
+      <p class="lead">Each feeds the others. We build AI as well as teach it &mdash; Intellistudio, our platform, runs inside real businesses. The campuses we teach on supply the capability centres we bring to Punjab. And those centres give graduates a reason to stay.</p>
     </div>
     <div class="grid g3" style="margin-top:46px">
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.4V17c0 1.2 2.2 2.4 5 2.4s5-1.2 5-2.4v-4.6"/><path d="M21 9.5V15"/></svg></span><h3>AI enablement for education</h3><p>Labs and curriculum for schools, NEP credit courses for colleges, Centres for Applied AI for universities &mdash; and career programs for students.</p><p><a href="schools.html">Schools</a> &middot; <a href="colleges.html">Colleges</a> &middot; <a href="universities.html">Universities</a> &middot; <a href="programs.html">Students</a></p></div>
-      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span><h3>Intellistudio</h3><p>Our AI company brain for manufacturers, automating the work across production, sales, procurement, finance and billing.</p><p><a href="intellistudio.html">See the platform &rarr;</a></p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.4V17c0 1.2 2.2 2.4 5 2.4s5-1.2 5-2.4v-4.6"/><path d="M21 9.5V15"/></svg></span><h3>AI training &amp; education</h3><p>Certified programmes for students, 5-day AI FDPs for teachers, labs for schools, FDPs, incubation and industry links for colleges, and NEP credit courses and entrepreneurship programmes for universities.</p><p><a href="schools.html">Schools</a> &middot; <a href="colleges.html">Colleges</a> &middot; <a href="universities.html">Universities</a> &middot; <a href="programs.html">Students</a></p></div>
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span><h3>Intellistudio</h3><p>Our AI platform &mdash; a company knowledge brain, AI agents and workflow automation, running real operations for businesses.</p><p><a href="intellistudio.html">See the platform &rarr;</a></p></div>
       <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M7.9 8.9 10.6 16M16.1 8.9 13.4 16M8.6 7h6.8"/></svg></span><h3>GCCs in Punjab</h3><p>Global capability centres built in the state on a build&ndash;operate&ndash;transfer basis, staffed from the campuses we teach on.</p><p><a href="gcc.html">How it works &rarr;</a></p></div>
     </div>
   </div>
@@ -3265,13 +3402,14 @@ html.pop-open{overflow:hidden}
         <p class="lead">A network is only as strong as what it can certify, and who stands behind it.</p>
         <ul class="checklist">
           <li><strong>NASSCOM</strong> — certification in select areas under a signed memorandum of understanding, confirmed programme by programme before enrolment opens</li>
-          <li><strong>DAV University</strong> — memorandum of understanding signed</li>
-          <li><strong>DAVIET and Sant Baba Bhag Singh University</strong> — AST programs running</li>
-          <li><strong>Chief Khalsa Diwan</strong> — a faculty development program for 100 teachers from 19 schools in Amritsar</li>
-          <li><strong>Schools and school groups</strong> — long-term lab, curriculum and teacher-training partnerships</li>
-          <li><strong>Universities</strong> — co-branded Centres for Applied AI</li>
-          <li><strong>Colleges and polytechnics</strong> — credit-bearing AI and blockchain courses under NEP 2020</li>
-          <li><strong>Manufacturers</strong> — Intellistudio deployments across the plant and the back office</li>
+          <li><strong>DAV University and Sant Baba Bhag Singh University</strong> — working together on AST programmes</li>
+          <li><strong>DAVIET and Gulzar Group of Institutes</strong> — student onboarding running</li>
+          <li><strong>Chief Khalsa Diwan</strong> — 100 teachers from 19 schools in Amritsar have finished our 5-day AI Faculty Development Programme</li>
+          <li><strong>Atria University, Bengaluru</strong> — an NEP credit course in blockchain</li>
+          <li><strong>Schools and school groups</strong> — labs, curriculum and teacher training</li>
+          <li><strong>Colleges and polytechnics</strong> — faculty development, incubation centres and industry links</li>
+          <li><strong>Universities</strong> — NEP credit courses, FDPs, incubation support and entrepreneurship programmes</li>
+          <li><strong>Businesses</strong> — Intellistudio, our AI platform, running real operations</li>
           <li><strong>Global companies</strong> — capability centres built and staffed in Punjab</li>
         </ul>
       </div>
@@ -3293,7 +3431,7 @@ html.pop-open{overflow:hidden}
       <p>Not by moving talent out, but by building the infrastructure it deserves — one lab, one campus, one centre at a time.</p>
       <div class="btn-row btn-row--center" style="margin-top:26px">
         <a class="btn btn-light" href="contact.html">Work with AST <span class="arrow">&rarr;</span></a>
-        <a class="btn btn-outline-light" href="index.html#projects">See what we're running</a>
+        <a class="btn btn-outline-light" href="index.html#projects">See our work</a>
       </div>
     </div>
   </div>
@@ -3309,24 +3447,33 @@ html.pop-open{overflow:hidden}
 
 <section class="section">
   <div class="wrap">
-    <div class="split" style="grid-template-columns:.85fr 1.15fr">
+    <div class="split split--contact">
       <div class="reveal">
         <h2>Reach us directly</h2>
         <div class="media-box" style="margin-top:22px">
           <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a></span></div>
           <div class="row"><span class="k">Phone</span><span class="v"><a href="tel:+919711668999">+91 97116 68999</a></span></div>
-          <div class="row"><span class="k">Campus</span><span class="v">Jalandhar, Punjab 144001</span></div>
+          <div class="row"><span class="k">Headquarters</span><span class="v">Jalandhar, Punjab 144001</span></div>
           <div class="row"><span class="k">Hours</span><span class="v">Mon&ndash;Sat, 9:00&ndash;18:00 IST</span></div>
+          <div class="row"><span class="k">Instagram</span><span class="v"><a href="https://www.instagram.com/schoolofai_2026/" target="_blank" rel="noopener">@schoolofai_2026</a></span></div>
+        </div>
+        <div class="anchor" id="campuses">
+          <h3 style="margin-top:28px;font-size:1.15rem">Our campuses</h3>
+          <div class="campuses">
+            <div class="campus"><b>Jalandhar <span class="hq">HQ</span></b><span>Jalandhar, Punjab 144001</span></div>
+            <div class="campus"><b>Morinda</b><span>SCO 67, Opp. Darpan Enclave, near Morinda&ndash;Chunni Bypass, Morinda (Ropar)</span></div>
+            <div class="campus"><b>Ludhiana</b><span>Ludhiana, Punjab</span></div>
+          </div>
         </div>
         <div class="grid" style="margin-top:26px;gap:16px">
           <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.4V17c0 1.2 2.2 2.4 5 2.4s5-1.2 5-2.4v-4.6"/><path d="M21 9.5V15"/></svg></span><h3>Schools</h3><p>Site assessments and rollout proposals for the 2026&ndash;27 mandate. <a href="schools.html">School program &rarr;</a></p></div>
           <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 7.8 12 12.6l9.2-4.8L12 3Z"/><path d="M6.4 10.2v4.6c0 1.7 2.5 3.1 5.6 3.1s5.6-1.4 5.6-3.1v-4.6"/><path d="M21.2 7.8v5.4"/></svg></span><h3>Admissions</h3><p>Seats, fees, batch dates and campus visits. <a href="programs.html">Student programs &rarr;</a></p></div>
-          <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 7.6h17.2L12 3.2Z"/><path d="M6 10.4v6.4M10 10.4v6.4M14 10.4v6.4M18 10.4v6.4"/><path d="M4.2 16.8h15.6M2.8 20.4h18.4"/></svg></span><h3>Colleges &amp; campuses</h3><p>NEP course delivery, faculty development and campus centres. <a href="colleges.html">College model &rarr;</a></p></div>
-          <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span><h3>Manufacturers &amp; companies</h3><p>Intellistudio walkthroughs and GCC feasibility. <a href="intellistudio.html">Intellistudio &rarr;</a> &nbsp;<a href="gcc.html">GCCs &rarr;</a></p></div>
+          <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 7.6h17.2L12 3.2Z"/><path d="M6 10.4v6.4M10 10.4v6.4M14 10.4v6.4M18 10.4v6.4"/><path d="M4.2 16.8h15.6M2.8 20.4h18.4"/></svg></span><h3>Colleges &amp; campuses</h3><p>Faculty development, incubation centres, industry links and NEP credit courses. <a href="colleges.html">Colleges &rarr;</a> &nbsp;<a href="universities.html">Universities &rarr;</a></p></div>
+          <div class="card card--flat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V10.2l5 3v-3l5 3v-3l5 3V4h3v16.5H3Z"/><path d="M6.5 17h2M11 17h2M15.5 17h2"/></svg></span><h3>Manufacturers &amp; companies</h3><p>Intellistudio, our AI platform, and GCC feasibility. <a href="intellistudio.html">Intellistudio &rarr;</a> &nbsp;<a href="gcc.html">GCCs &rarr;</a></p></div>
         </div>
       </div>
 
-      <div class="form-card reveal">
+      <div class="form-card reveal anchor" id="enquiry">
         <h2 style="font-size:1.6rem">Send us a message</h2>
         <div class="form-success" role="status"></div>
         <form data-enquiry="general">
@@ -3365,7 +3512,7 @@ html.pop-open{overflow:hidden}
   <div class="wrap">
     <div class="cta reveal">
       <h2>Prefer to visit?</h2>
-      <p>The flagship campus in Jalandhar is open to schools, parents and prospective partners. Send us a message and we will arrange a time.</p>
+      <p>Our campuses in Jalandhar, Morinda and Ludhiana are open to schools, parents, students and prospective partners. Send us a message and we will arrange a time.</p>
       <div class="btn-row btn-row--center" style="margin-top:24px">
         <a class="btn btn-light" href="mailto:akshiya@astventures.in">Email the team <span class="arrow">&rarr;</span></a>
       </div>
@@ -3379,7 +3526,7 @@ html.pop-open{overflow:hidden}
       <p class="desc">AI Skills &amp; Training. We build the delivery infrastructure for AI education in Punjab and tier-2 and tier-3 India — labs, curriculum, teachers and career programs.</p></div>
     <div><h5>Work with us</h5><a href="schools.html">For Schools</a><a href="colleges.html">For Colleges</a><a href="universities.html">For Universities</a><a href="programs.html">For Students &amp; Parents</a></div>
     <div><h5>Company</h5><a href="about.html">About AST</a><a href="about.html">Our thesis</a><a href="contact.html">Contact</a></div>
-    <div><h5>Reach us</h5><a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a><a href="#">+91 97116 68999</a><a href="contact.html">Jalandhar, Punjab 144001, India</a></div>
+    <div><h5>Reach us</h5><a href="mailto:akshiya@astventures.in">akshiya@astventures.in</a><a href="#">+91 97116 68999</a><a href="contact.html">Jalandhar (HQ) · Morinda · Ludhiana</a></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 AST Ventures. AI Skills &amp; Training. All rights reserved.</span><span>Built in Jalandhar, Punjab.</span></div>
 </div></footer>
@@ -3712,17 +3859,13 @@ html.pop-open{overflow:hidden}
     }
   }
 
-  // ---------- webinar: one-tap UPI button, only once a UPI ID is configured ----------
+  // ---------- webinar: one-tap UPI button — the QR's own UPI link, with the amount added ----------
   var pay = document.getElementById('webinar-pay');
-  if (pay && pay.dataset.upi) {
-    var upi = 'upi://pay?pa=' + encodeURIComponent(pay.dataset.upi) +
-              '&pn=' + encodeURIComponent(pay.dataset.payee || '') +
-              '&am=' + encodeURIComponent(pay.dataset.amount) + '&cu=INR' +
-              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+  if (pay && pay.dataset.upiUri) {
     var ub = pay.querySelector('.wb-upi-btn');
-    ub.href = upi; ub.hidden = false;
-    var upiLine = pay.querySelector('.wb-upi');   // optional: only when the QR image doesn't print the ID
-    if (upiLine) { upiLine.querySelector('[data-upi-text]').textContent = pay.dataset.upi; upiLine.hidden = false; }
+    ub.href = pay.dataset.upiUri + '&am=' + encodeURIComponent(pay.dataset.amount) +
+              '&tn=' + encodeURIComponent('Agentic & Generative AI webinar');
+    ub.hidden = false;
   }
 
   // ---------- webinar: agent "terminal" — each step is a real Track A class ----------
@@ -3759,26 +3902,6 @@ html.pop-open{overflow:hidden}
       auto = setInterval(function () { show((cur + 1) % STEPS.length); }, 3800);
   }
 
-  // ---------- webinar: countdown to the next slot ----------
-  var cd = document.getElementById('wb-countdown');
-  if (cd) {
-    var slots = cd.dataset.slots.split(',').map(function (s) { return new Date(s.trim()).getTime(); });
-    var cells = {}; cd.querySelectorAll('[data-cd]').forEach(function (el) { cells[el.dataset.cd] = el; });
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    (function tick() {
-      var now = Date.now(), next = slots.filter(function (t) { return t > now; })[0];
-      if (!next) {   // both slots have started — stop counting, don't show zeros forever
-        cd.querySelector('.wb-count-label').textContent = 'This webinar has started — message us on WhatsApp for the next date';
-        cd.querySelector('.wb-count-cells').hidden = true;
-        return;
-      }
-      var s = Math.floor((next - now) / 1000);
-      cells.d.textContent = pad(Math.floor(s / 86400)); cells.h.textContent = pad(Math.floor(s % 86400 / 3600));
-      cells.m.textContent = pad(Math.floor(s % 3600 / 60)); cells.s.textContent = pad(s % 60);
-      setTimeout(tick, 1000);
-    })();
-  }
-
   // ---------- webinar: track tabs (arrow keys move between them) ----------
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[role=tab]'));
@@ -3805,7 +3928,7 @@ html.pop-open{overflow:hidden}
   function slotNow() { return (document.querySelector('input[name=wb-slot]:checked') || {}).value || ''; }
   function setWa() {
     if (!wa) return;
-    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI webinar on 12 Dec.\n" +
+    var text = "Hi, I've paid ₹499 for the Agentic & Generative AI live webinar.\n" +
                'Slot: ' + slotNow() + ' IST\nName: ' + held.name +
                (held.phone ? '\nMobile: ' + held.phone : '') + '\n(Payment screenshot attached)';
     wa.href = 'https://wa.me/919711668999?text=' + encodeURIComponent(text);
