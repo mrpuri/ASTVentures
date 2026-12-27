@@ -19,6 +19,21 @@ No build step, no dependencies. Upload the folder to any web host and it runs.
 | `about.html` | The thesis, convictions, partnerships |
 | `contact.html` | Contact details + general enquiry form |
 
+### Information pages (SEO and AI search)
+
+The **Information** menu is a 3 x 3 grid of nine search-focused pages. Their text lives in `info_pages.py`, not in `parts/`.
+
+| Courses in Jalandhar | Find your fit | Guides |
+|---|---|---|
+| `ai-course-in-jalandhar.html` | `ai-course-after-12th-bca-btech-mba.html` | `ai-vs-machine-learning-vs-data-science.html` |
+| `machine-learning-data-science-course-jalandhar.html` | `learn-ai-without-coding.html` | `is-an-ai-course-worth-it.html` |
+| `generative-ai-course-jalandhar.html` | `ai-course-fees-punjab.html` | `ai-jobs-salary-india.html` |
+
+- Each section opens with a 30–60 word answer; outside figures carry a source link.
+- `python3 build_site.py` renders them with matching JSON-LD (Article, FAQPage, Course, BreadcrumbList, organisation) and writes `sitemap.xml` and `robots.txt`.
+- Every 90 days: re-check fees, the AmbitionBox salary table and the source links, then change `UPDATED` in `info_pages.py` and rebuild. Only change the date when the content was really reviewed.
+- Canonical host is `https://www.astventures.in` (`BASE_URL` in `build_site.py`).
+
 The site tells one story, in this order:
 
 1. **AI enablement for education** — schools, colleges and universities (plus career programs for students). These sit under the *Education* menu.

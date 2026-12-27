@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Assemble the AST Ventures static site from shared shell + page bodies."""
-import os, re
+import html as htmllib, json, os, re
+
+import info_pages as info
 
 SITE = "AST Ventures"
+BASE_URL = "https://www.astventures.in"   # the host the live site redirects to
 EMAIL = "akshiya@astventures.in"
 PHONE = "+91 97116 68999"
 ADDRESS = "Jalandhar (HQ) · Morinda · Ludhiana"
@@ -22,6 +25,7 @@ NAV = [
     ]),
     ("intellistudio.html", "Intellistudio"),
     ("gcc.html", "GCCs in Punjab"),
+    ("Information", "info"),          # 3 x 3 menu, content in info_pages.py
     ("about.html", "About"),
     ("contact.html", "Contact"),
 ]
@@ -57,10 +61,148 @@ def icon(name):
     return f'<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg></span>'
 
 
+def esc(t):
+    return htmllib.escape(t, quote=False)
+
+
+def plain(t):
+    """Tags out, entities decoded: the text version used in JSON-LD."""
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+
+def url(page):
+    return BASE_URL + "/" + ("" if page == "index.html" else page)
+
+
+ORG_ID = BASE_URL + "/#organization"
+ORG = {
+    "@type": "EducationalOrganization", "@id": ORG_ID, "name": SITE, "url": BASE_URL + "/",
+    "logo": BASE_URL + "/assets/logo.png", "email": EMAIL, "telephone": PHONE.replace(" ", ""),
+    "description": "AST Ventures trains students and teachers in AI and works with schools, colleges and universities in Punjab, India.",
+    "address": {"@type": "PostalAddress", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"},
+    "location": [
+        {"@type": "Place", "name": "AST Ventures, Jalandhar", "address": {"@type": "PostalAddress", "streetAddress": "Opposite the Jalandhar bus stand", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"}},
+        {"@type": "Place", "name": "AST Ventures, Morinda", "address": {"@type": "PostalAddress", "streetAddress": "SCO 67, Opp. Darpan Enclave, near Morinda-Chunni Bypass", "addressLocality": "Morinda", "addressRegion": "Punjab", "addressCountry": "IN"}},
+        {"@type": "Place", "name": "AST Ventures, Ludhiana", "address": {"@type": "PostalAddress", "addressLocality": "Ludhiana", "addressRegion": "Punjab", "addressCountry": "IN"}},
+    ],
+    "founder": [
+        {"@type": "Person", "name": "Dr. Harmanpreet Singh Puri", "alternateName": "Harman Puri", "jobTitle": "Director & Co-founder"},
+        {"@type": "Person", "name": "Adv. Manpreet Singh Gaba", "jobTitle": "Director & Co-founder", "sameAs": "https://www.linkedin.com/in/manpreet-singh-gaba/"},
+    ],
+    "sameAs": [INSTAGRAM],
+}
+COURSES = {
+    "30": {
+        "@type": "Course", "name": "AST 30-Day AI Course", "url": url("webinar.html"),
+        "description": "A 60-hour, project-first AI course with two tracks: Generative and Agentic AI, or Full Stack with AI. Four deployed projects.",
+        "provider": {"@id": ORG_ID},
+        "offers": [{"@type": "Offer", "category": "Paid", "name": "Online", "price": 7999, "priceCurrency": "INR"},
+                   {"@type": "Offer", "category": "Paid", "name": "In person, Morinda", "price": 13500, "priceCurrency": "INR"}],
+        "hasCourseInstance": [{"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT60H"},
+                              {"@type": "CourseInstance", "courseMode": "Onsite", "courseWorkload": "PT60H", "location": "Morinda, Punjab"}],
+    },
+    "career": {
+        "@type": "Course", "name": "AI Career Program", "url": url("programs.html"),
+        "description": "A six-month, full-time program for graduates: Python, machine learning, generative AI, a capstone and placement support.",
+        "provider": {"@id": ORG_ID},
+        "hasCourseInstance": [{"@type": "CourseInstance", "courseMode": "Onsite", "duration": "P6M", "location": "Jalandhar, Morinda and Ludhiana, Punjab"}],
+    },
+}
+
+
+def json_ld(page, title, desc):
+    """Organization on the home page; Article + FAQPage + breadcrumbs (+ Course) on the information pages."""
+    if page == "index.html":
+        graph = [ORG, {"@type": "WebSite", "@id": BASE_URL + "/#website", "url": BASE_URL + "/", "name": SITE, "publisher": {"@id": ORG_ID}}]
+    elif page in info.BY_FILE:
+        p = info.BY_FILE[page]
+        graph = [
+            ORG,
+            {"@type": "Article", "headline": plain(p["h1"]), "description": plain(desc), "mainEntityOfPage": url(page), "inLanguage": "en-IN",
+             "datePublished": info.PUBLISHED, "dateModified": info.UPDATED, "image": BASE_URL + "/assets/sessions/gulzar-ggi.jpg",
+             "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
+             **({"citation": [info.SRC[k][1] for k in p["sources"]]} if p["sources"] else {})},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in p["faqs"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": plain(p["nav"]), "item": url(page)}]},
+        ] + [COURSES[c] for c in p["courses"]]
+    else:
+        return ""
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{data}</script>\n'
+
+
+def info_body(p):
+    """One information page: answer first, facts, question sections, FAQ, sources, next steps."""
+    ids = [re.sub(r"[^a-z0-9]+", "-", plain(q).lower()).strip("-") for q, _, _ in p["sections"]]
+    updated = "{2} {1} {0}".format(info.UPDATED[:4], MONTHS[int(info.UPDATED[5:7])], int(info.UPDATED[8:]))
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["facts"])
+    toc = "".join(f'<li><a href="#{i}">{q}</a></li>' for i, (q, _, _) in zip(ids, p["sections"]))
+    secs = "".join(f'<section class="info-sec anchor" id="{i}"><h2>{q}</h2><p class="info-a">{a}</p>{body}</section>'
+                   for i, (q, a, body) in zip(ids, p["sections"]))
+    faqs = "".join(f'<details{" open" if n == 0 else ""}><summary>{q}</summary><div class="body"><p>{a}</p></div></details>' for n, (q, a) in enumerate(p["faqs"]))
+    sources = ""
+    if p["sources"]:
+        items = "".join(f'<li><a href="{info.SRC[k][1]}" target="_blank" rel="noopener">{info.SRC[k][0]}</a></li>' for k in p["sources"])
+        sources = f'<section class="info-sec info-src anchor" id="sources"><h2>Sources</h2><p>Each source was opened and checked on {updated}.</p><ul>{items}</ul></section>'
+    rel = "".join(f'<a class="info-next" href="{f}">{icon(info.BY_FILE[f]["icon"])}<b>{esc(info.BY_FILE[f]["nav"])}</b><span>{esc(info.BY_FILE[f]["blurb"])}</span></a>' for f in p["related"])
+    return f"""<section class="pagehero info-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Information &nbsp;/&nbsp; {esc(p["nav"])}</nav>
+    <h1>{p["h1"]}</h1>
+    <p class="info-answer">{p["answer"]}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{info.SEAT}">Apply for a seat <span class="arrow">&rarr;</span></a>
+      <a class="btn btn-ghost" href="{info.WEB}">Try the &#8377;499 webinar</a>
+    </div>
+    <p class="info-meta">By AST Ventures, Jalandhar &middot; Updated <time datetime="{info.UPDATED}">{updated}</time></p>
+  </div>
+</section>
+<div class="wrap info-wrap">
+  <aside class="info-side">
+    <nav aria-label="On this page"><h2>On this page</h2><ol>{toc}<li><a href="#faq">Common questions</a></li></ol></nav>
+  </aside>
+  <article class="info-main">
+    <dl class="info-facts" aria-label="Key facts">{facts}</dl>
+    {secs}
+    <section class="info-sec anchor" id="faq"><h2>Common questions</h2><div class="faq">{faqs}</div></section>
+    {sources}
+  </article>
+</div>
+<section class="section section--tight section--sky-solid">
+  <div class="wrap">
+    <h2 class="info-rel-h">Read next</h2>
+    <div class="info-rel">{rel}</div>
+    <div class="info-cta">
+      <div><b>Not sure which course fits?</b><span>Tell us what you study or do, and we will suggest one. We reply within two working days.</span></div>
+      <a class="btn btn-light" href="https://wa.me/919711668999" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn btn-outline-light" href="contact.html#enquiry">Send a message</a>
+    </div>
+  </div>
+</section>
+"""
+
+
+MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
 def head(title, desc, page):
     navlinks, mnavlinks = [], []
     for item in NAV:
-        if isinstance(item[1], list):
+        if item[1] == "info":
+            cols = ""
+            for key, heading in info.GROUPS:
+                links = "".join(f'<a href="{p["file"]}">{icon(p["icon"])}<span class="mega-t"><b>{esc(p["nav"])}</b><span>{esc(p["blurb"])}</span></span></a>'
+                                for p in info.PAGES if p["group"] == key)
+                cols += f'<div class="mega-col"><span class="mega-h">{heading}</span>{links}</div>'
+            navlinks.append(
+                f'<div class="nav-group nav-group--mega"><button class="nav-trigger" type="button" aria-expanded="false">'
+                f'{item[0]}<span class="caret" aria-hidden="true"></span></button>'
+                f'<div class="nav-menu nav-mega">{cols}</div></div>')
+            mnavlinks.append(f'<details class="mnav-more"><summary>{item[0]}</summary>' +
+                             "".join(f'<a class="mnav-sub" href="{p["file"]}">{esc(p["nav"])}</a>' for p in info.PAGES) + '</details>')
+        elif isinstance(item[1], list):
             label, children = item
             menu = "".join(f'<a href="{h}"><b>{t}</b><span>{d}</span></a>' for h, t, d in children)
             navlinks.append(
@@ -83,14 +225,18 @@ def head(title, desc, page):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if page in info.BY_FILE else 'website'}">
+<meta property="og:url" content="{url(page)}">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:image" content="{BASE_URL}/assets/sessions/gulzar-ggi.jpg">
+<link rel="canonical" href="{url(page)}">
 <meta name="theme-color" content="#1F6FEB">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo-mark.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
-</head>
+{json_ld(page, title, desc)}</head>
 <body data-sheet="{SHEET_URL}">
 <header class="header">
   <div class="wrap header-inner">
@@ -147,6 +293,7 @@ FOOTER = f"""</main>
         <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram &middot; @schoolofai_2026</a>
       </div>
     </div>
+    <nav class="footer-info" aria-label="Information"><h5>Information</h5>{"".join(f'<a href="{p["file"]}">{esc(p["nav"])}</a>' for p in info.PAGES)}</nav>
     <div class="footer-bottom">
       <span>&copy; 2026 AST Ventures. AI Skills &amp; Training. All rights reserved.</span>
       <span>Campuses in Jalandhar, Morinda and Ludhiana, Punjab.</span>
@@ -191,14 +338,27 @@ def render(body):
     return re.sub(r"\{\{icon:([a-z]+)\}\}", sub, body)
 
 
+def write(filename, title, desc, body):
+    html = head(title, desc, filename) + body + FOOTER
+    with open(filename, "w") as f:
+        f.write(html)
+    print("wrote", filename, f"{len(html)/1024:.1f} KB")
+
+
 def main():
     for filename, title, desc in PAGES:
         with open(os.path.join("parts", filename)) as f:
-            body = render(f.read())
-        html = head(title, desc, filename) + body + FOOTER
-        with open(filename, "w") as f:
-            f.write(html)
-        print("wrote", filename, f"{len(html)/1024:.1f} KB")
+            write(filename, title, desc, render(f.read()))
+    for p in info.PAGES:
+        write(p["file"], p["title"], p["desc"], info_body(p))
+
+    rows = [f"  <url><loc>{url(f)}</loc></url>" for f, _, _ in PAGES]
+    rows += [f"  <url><loc>{url(p['file'])}</loc><lastmod>{info.UPDATED}</lastmod></url>" for p in info.PAGES]
+    with open("sitemap.xml", "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
+    with open("robots.txt", "w") as f:   # source fragments and the one-file preview are duplicates of real pages
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /parts/\nDisallow: /ast-ventures-preview.html\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+    print("wrote sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":
