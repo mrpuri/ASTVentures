@@ -9,6 +9,7 @@ No build step, no dependencies. Upload the folder to any web host and it runs.
 |---|---|
 | `index.html` | Home — education (schools, colleges, universities) → Intellistudio → GCCs in Punjab → projects (CKD FDP, partners, 750 certified), sessions, media + Instagram, FAQ |
 | `schools.html` | AI Campus-in-a-Box (CBSE 2026–27 mandate) + school enquiry form |
+| `cbse-ai-curriculum-punjab-schools.html` | Guide for principals: CBSE AI curriculum, Classes 3 to 8 |
 | `colleges.html` | NEP-aligned AI & blockchain courses for colleges + enquiry form |
 | `universities.html` | Centre for Applied AI + campus enquiry form |
 | `trainings.html` | **Trainings** (first in the nav) — industrial and job-skill training in Agentic & Generative AI, Full Stack with AI, Cybersecurity and Blockchain; PTU-aligned; career counselling and personality development; centres (Jalandhar opp. bus stand, near Chandigarh University, on campus); limited seats, first come first served; **"Apply for a seat" popup** (name, university, phone, track, preferred location → ₹500 booking QR + WhatsApp screenshot; seat confirmed once the booking amount is verified) |

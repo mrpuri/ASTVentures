@@ -6,8 +6,8 @@ import info_pages as info
 
 SITE = "AST Ventures"
 BASE_URL = "https://www.astventures.in"   # the host the live site redirects to
-EMAIL = "akshiya@astventures.in"
-PHONE = "+91 97116 68999"
+EMAIL = "harman@astventures.in"
+PHONE = "+91 78887 03873"
 ADDRESS = "Jalandhar (HQ) · Morinda · Ludhiana"
 INSTAGRAM = "https://www.instagram.com/schoolofai_2026/"
 
@@ -74,19 +74,20 @@ def url(page):
     return BASE_URL + "/" + ("" if page == "index.html" else page)
 
 
+CBSE = "cbse-ai-curriculum-punjab-schools.html"   # guide for principals, linked from schools.html
 ORG_ID = BASE_URL + "/#organization"
 ORG = {
     "@type": "EducationalOrganization", "@id": ORG_ID, "name": SITE, "url": BASE_URL + "/",
     "logo": BASE_URL + "/assets/logo.png", "email": EMAIL, "telephone": PHONE.replace(" ", ""),
     "description": "AST Ventures trains students and teachers in AI and works with schools, colleges and universities in Punjab, India.",
-    "address": {"@type": "PostalAddress", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"},
+    "address": {"@type": "PostalAddress", "streetAddress": "SCO-6, Second Floor, Gaba Building, Opposite Bus Stand", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"},
     "location": [
-        {"@type": "Place", "name": "AST Ventures, Jalandhar", "address": {"@type": "PostalAddress", "streetAddress": "Opposite the Jalandhar bus stand", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"}},
+        {"@type": "Place", "name": "AST Ventures, Jalandhar", "address": {"@type": "PostalAddress", "streetAddress": "SCO-6, Second Floor, Gaba Building, Opposite Bus Stand", "addressLocality": "Jalandhar", "addressRegion": "Punjab", "postalCode": "144001", "addressCountry": "IN"}},
         {"@type": "Place", "name": "AST Ventures, Morinda", "address": {"@type": "PostalAddress", "streetAddress": "SCO 67, Opp. Darpan Enclave, near Morinda-Chunni Bypass", "addressLocality": "Morinda", "addressRegion": "Punjab", "addressCountry": "IN"}},
         {"@type": "Place", "name": "AST Ventures, Ludhiana", "address": {"@type": "PostalAddress", "addressLocality": "Ludhiana", "addressRegion": "Punjab", "addressCountry": "IN"}},
     ],
     "founder": [
-        {"@type": "Person", "name": "Dr. Harmanpreet Singh Puri", "alternateName": "Harman Puri", "jobTitle": "Director & Co-founder"},
+        {"@type": "Person", "name": "Dr. Harmanpreet Singh Puri", "alternateName": "Harman Puri", "@id": "https://www.harmanpuri.com/#person", "url": "https://www.harmanpuri.com/", "jobTitle": "Director & Co-founder"},
         {"@type": "Person", "name": "Adv. Manpreet Singh Gaba", "jobTitle": "Director & Co-founder", "sameAs": "https://www.linkedin.com/in/manpreet-singh-gaba/"},
     ],
     "sameAs": [INSTAGRAM],
@@ -127,6 +128,11 @@ def json_ld(page, title, desc):
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
                 {"@type": "ListItem", "position": 2, "name": plain(p["nav"]), "item": url(page)}]},
         ] + [COURSES[c] for c in p["courses"]]
+    elif page == CBSE:
+        graph = [ORG, {"@type": "Article", "headline": "CBSE's AI curriculum for Classes 3 to 8: what schools in Punjab need to plan",
+                       "description": plain(desc), "mainEntityOfPage": url(page), "inLanguage": "en-IN",
+                       "datePublished": "2026-12-27", "dateModified": "2026-12-27", "image": BASE_URL + "/assets/sessions/ckd-fdp.jpg",
+                       "author": {"@id": "https://www.harmanpuri.com/#person"}, "publisher": {"@id": ORG_ID}}]
     else:
         return ""
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
@@ -176,7 +182,7 @@ def info_body(p):
     <div class="info-rel">{rel}</div>
     <div class="info-cta">
       <div><b>Not sure which course fits?</b><span>Tell us what you study or do, and we will suggest one. We reply within two working days.</span></div>
-      <a class="btn btn-light" href="https://wa.me/919711668999" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn btn-light" href="https://wa.me/917888703873" target="_blank" rel="noopener">WhatsApp us</a>
       <a class="btn btn-outline-light" href="contact.html#enquiry">Send a message</a>
     </div>
   </div>
@@ -225,7 +231,7 @@ def head(title, desc, page):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="{'article' if page in info.BY_FILE else 'website'}">
+<meta property="og:type" content="{'article' if page in info.BY_FILE or page == CBSE else 'website'}">
 <meta property="og:url" content="{url(page)}">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:image" content="{BASE_URL}/assets/sessions/gulzar-ggi.jpg">
@@ -265,6 +271,7 @@ FOOTER = f"""</main>
       <div>
         <h5>Education</h5>
         <a href="schools.html">Schools</a>
+        <a href="cbse-ai-curriculum-punjab-schools.html">CBSE AI curriculum guide</a>
         <a href="colleges.html">Colleges</a>
         <a href="universities.html">Universities</a>
         <a href="programs.html">Students &amp; Parents</a>
@@ -288,7 +295,7 @@ FOOTER = f"""</main>
       <div>
         <h5>Reach us</h5>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
-        <a href="tel:+919711668999">{PHONE}</a>
+        <a href="tel:+917888703873">{PHONE}</a>
         <a href="contact.html#campuses">{ADDRESS}</a>
         <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram &middot; @schoolofai_2026</a>
       </div>
@@ -319,6 +326,8 @@ PAGES = [
      "NEP credit-bearing AI courses, faculty development programmes, incubation support and entrepreneurship programmes for universities — delivered by AST Ventures."),
     ("programs.html", "AI Career Program &amp; Young AI Innovators | AST Ventures",
      "Learn on campus in Jalandhar, Morinda or Ludhiana: a 6-month AI Career Program for graduates and Young AI Innovators weekend batches for school students."),
+    (CBSE, "CBSE AI Curriculum for Classes 3 to 8: Guide for Schools",
+     "What CBSE's AI curriculum asks of Classes 3 to 8: hours, who teaches it, what equipment you need, and four things a school can do this term."),
     ("webinar.html", "Agentic &amp; Generative AI Live Webinar — ₹499 | AST Ventures",
      "Live webinars on Agentic and Generative AI for BTech and BCA students, held regularly at 12 PM or 8 PM IST. ₹499, credited in full to the AST 30-Day AI Course: 60 hours, 4 deployed projects, two tracks."),
     ("intellistudio.html", "Intellistudio — the AI platform by AST Ventures",

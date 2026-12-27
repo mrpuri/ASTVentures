@@ -1320,3 +1320,15 @@ html.pop-open{overflow:hidden}
   .info-facts div{padding:13px 14px}
   .info-main .tbl{min-width:520px}
 }
+
+/* ---------- guide article ---------- */
+.article{max-width:800px}
+.article h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-top:1.6em}
+.article ol{padding-left:1.3em}
+.article li{margin-bottom:.6em}
+.article .table-scroll{margin-bottom:16px}
+.article p a:not(.btn),.article li a{text-decoration:underline;text-underline-offset:3px}
+
+/* "Read next" icons on the information pages */
+.info-next .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--sky);margin:0 0 10px}
+.info-next .ico svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

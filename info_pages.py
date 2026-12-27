@@ -92,7 +92,7 @@ PAGES = [
              P("See what employers pay at each stage in our <a href='ai-jobs-salary-india.html'>AI jobs and salary guide</a>.")),
             ("Where is the Jalandhar centre?",
              "The AST Ventures training centre in Jalandhar is opposite the city bus stand, so students can arrive directly by bus from nearby towns. If you are coming from Model Town, BMC Chowk or the PIMS area, give the bus stand as your landmark. The office is open Monday to Saturday, 9:00 to 18:00.",
-             P("Call or WhatsApp <a href='tel:+919711668999'>+91 97116 68999</a> before you visit, so someone from admissions is free to meet you.")),
+             P("Call or WhatsApp <a href='tel:+917888703873'>+91 78887 03873</a> before you visit, so someone from admissions is free to meet you.")),
         ],
         "faqs": [
             ("Which is the best AI institute in Jalandhar?", "The best institute for you is one that shows you recent student projects, names its trainers, publishes its fee and syllabus, and lets you try a session first. Ask every institute, including us, for those four things. Our guide on choosing an AI course has a full checklist."),
@@ -138,7 +138,7 @@ PAGES = [
             ("Is there a short Python or machine learning course in Jalandhar?", "Industrial training in Jalandhar covers four tracks: Agentic and Generative AI, Full Stack with AI, Cybersecurity and Blockchain. Python is taught in the Agentic and Generative AI track. Machine learning as a subject sits in the 6-month program."),
             ("Do I need maths for machine learning?", "Class 12 level maths is enough to start: averages, probability, basic algebra and reading graphs. You need more linear algebra and calculus only if you move towards research or building new model types."),
             ("Can arts or commerce graduates join?", "Yes. The AI Career Program accepts graduates from any stream and uses an aptitude test at admission. Expect to work hard at code, because the program is full time and assessed on your portfolio."),
-            ("Where are classes held near Model Town or PIMS?", "The Jalandhar training centre is opposite the city bus stand. Batch locations are confirmed at admission, so check with the team on +91 97116 68999 before you plan travel."),
+            ("Where are classes held near Model Town or PIMS?", "The Jalandhar training centre is opposite the city bus stand. Batch locations are confirmed at admission, so check with the team on +91 78887 03873 before you plan travel."),
         ],
         "sources": [], "courses": ["career"],
         "related": ["ai-vs-machine-learning-vs-data-science.html", "generative-ai-course-jalandhar.html", "ai-jobs-salary-india.html"],

@@ -140,7 +140,7 @@
         form.reset();
       }, function () {
         btn.disabled = false;
-        err.textContent = 'Could not send — please check your connection and try again, or call +91 97116 68999.';
+        err.textContent = 'Could not send — please check your connection and try again, or call +91 78887 03873.';
         err.hidden = false;
       });
     });
